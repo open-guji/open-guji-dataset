@@ -10,6 +10,7 @@
 |---|---|---|---|---|---|---|
 | `layout` | 史記 `988g3f0wsu` | 05、20、40 | line_ok_rate = 1.0 | 11 | 0.9.17.dev132+g4496cefa28ab | `layout/988g3f0wsu/20261128-111629-b093f30a` |
 | `decide` | 史記 `988g3f0wsu` | 03 | wrong_admit = 0 | 2951 | 0.9.17.dev142+g437b14ba3d6c | `decide/988g3f0wsu/20261128-132116-1c60d2b0` |
+| `decide` | 殿本（四庫全書總目） `96mid1ogzk` | vol01 | wrong_admit = 1（护栏要求 0，status=regressed） | 1114 | dev+gdcdac92abf69 | `decide/96mid1ogzk/20261128-133305-4651cb1d` |
 | `decide-gate` | 史記 `988g3f0wsu` | 03 | detect_rate = None | 2937 | 0.9.17.dev142+g437b14ba3d6c | `decide-gate/988g3f0wsu/20261128-145229-ab1da97c` |
 | `decide-gate` | 殿本（四庫全書總目） `96mid1ogzk` | vol01 | detect_rate = 0.0 | 1026 | 0.9.17.dev144+gb7a637c72400 | `decide-gate/96mid1ogzk/20261128-162236-12b5da89` |
 | `llm-context` | 殿本（四庫全書總目） `96mid1ogzk` |  | llm_accuracy = 0.27 | 100 | 0.9.17.dev142+g437b14ba3d6c | `llm-context/96mid1ogzk/20261128-162113-66190f59` |
@@ -19,5 +20,6 @@
 备注：
 - 史記 decide-gate 本册没有错收，detect_rate 为空，守 false_alarm_rate（0）。
 - 殿本 confusable-lm、context-correction 要带 `--vol vol01` 才跑（plan 缺默认册，已交对应线补）。
-- 殿本 decide（CV4 重跑）、rough（`decide --arg set=rough`，语料 v23 漂移＋放行后卡死，已交负责线）未在此列。
+- 殿本 decide（CV4 11-28 在 manager v0.7.12 上重跑，人裁已关）：唯一放错是 vol01:88:6:9b 管→總，根因是书钉 g24 的字形库残留实例（CV3 确认，非成批）；b4 文意精度本机不可信（SIKU-BERT 加载失败），补跑单 #18365 在执行机。
+- rough（`decide --arg set=rough`）11-28 重冻结后的第一份基线在 `rough-bench/report.json`（本机跑，文意通道弃权）；发布到 bench_runs 的 run_id 待补。
 - 史記的 llm-context、confusable-lm、context-correction 在登记表里没有这本书的金标，不适用。
