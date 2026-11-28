@@ -1,0 +1,88 @@
+{
+ "bench": "layout",
+ "schema": 1,
+ "book": "988g3f0wsu",
+ "vols": [
+  "05",
+  "20",
+  "40"
+ ],
+ "n": 11,
+ "primary": {
+  "name": "line_ok_rate",
+  "value": 1.0
+ },
+ "metrics": {
+  "line_ok_rate": 1.0,
+  "recall@0.05": 1.0,
+  "lines_gold": 99,
+  "lines_missed": 0,
+  "lines_extra": 0,
+  "lines_gt5px": 0,
+  "lines_gt10px": 0,
+  "lines_gt20px": 0,
+  "top_frame_p95_px": 0.02873529411766142,
+  "bottom_frame_p95_px": 10.306639999999515,
+  "frame_kind_acc": 0.8636363636363636,
+  "n_cols_acc": 1.0,
+  "policy_acc": 1.0,
+  "wrong_skip": 0,
+  "wrong_keep": 0,
+  "pages": 11,
+  "pages_missing": 0,
+  "worst": [
+   [
+    "sj20:78",
+    3.42922953476974
+   ],
+   [
+    "sj40:13",
+    3.0303550492945326
+   ],
+   [
+    "sj20:73",
+    2.618867711379343
+   ],
+   [
+    "sj05:58",
+    2.6104761876549207
+   ],
+   [
+    "sj40:138",
+    2.483670230921015
+   ]
+  ]
+ },
+ "guards": [
+  {
+   "metric": "wrong_skip",
+   "dir": "max",
+   "limit": 0,
+   "value": 0,
+   "status": "ok"
+  },
+  {
+   "metric": "flip_worse",
+   "dir": "max",
+   "limit": 0,
+   "value": null,
+   "status": "n/a"
+  }
+ ],
+ "status": "ok",
+ "seconds": 46.3,
+ "run_id": "layout/988g3f0wsu/20261128-111629-b093f30a",
+ "env": {
+  "cv": "0.9.17.dev132+g4496cefa28ab",
+  "manager": "0.7.9",
+  "cv_git": "4496cefa28ab657256b794c6a866820f0502930a",
+  "dataset": "dd7f0791e812529017f953d5fc10c4c4dea83483",
+  "book_repo": "002d5c326e9ca9b345827594c38f9fdb586746b9",
+  "central": "988g3f0wsu@main:1624263",
+  "args": {},
+  "glyph_pin": null,
+  "pin_warnings": [
+   "册钉 cv_version 0.7.115、0.7.98，本机 cv 0.9.17.dev132+g4496cefa28ab：结果量的是本机 cv"
+  ]
+ }
+}

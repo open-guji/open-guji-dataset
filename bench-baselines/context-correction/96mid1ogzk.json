@@ -1,0 +1,48 @@
+{
+ "bench": "context-correction",
+ "schema": 1,
+ "book": "96mid1ogzk",
+ "vols": [
+  "vol01"
+ ],
+ "n": 1681,
+ "primary": {
+  "name": "top1_gain",
+  "value": 0.0131
+ },
+ "metrics": {
+  "top1_gain": 0.0131,
+  "top1": 0.6883,
+  "baseline_top1": 0.6752,
+  "rescued": 26,
+  "harmed": 4,
+  "harmful_flip_rate": 0.0035,
+  "glyph_layer_immutable": 1,
+  "n": 1681
+ },
+ "guards": [
+  {
+   "metric": "glyph_layer_immutable",
+   "dir": "min",
+   "limit": 1,
+   "value": 1,
+   "status": "ok"
+  }
+ ],
+ "status": "ok",
+ "seconds": 19.5,
+ "run_id": "context-correction/96mid1ogzk/20261128-165031-8fb52175",
+ "env": {
+  "cv": "0.9.17.dev144+gb7a637c72400",
+  "manager": "0.7.16",
+  "cv_git": "b7a637c7240045c4384cfbb2c548a13dab0fd7fd",
+  "dataset": "c19675fbf5f98a5fcd92cafcb4e6e9dc9120b861",
+  "book_repo": "397586c828df8d7120444215b19a4d2883a79b3f+dirty",
+  "central": "siku-zongmu@main:1624401",
+  "args": {},
+  "glyph_pin": null,
+  "pin_warnings": [
+   "册钉 cv_version 0.7.105，本机 cv 0.9.17.dev144+gb7a637c72400：结果量的是本机 cv"
+  ]
+ }
+}
