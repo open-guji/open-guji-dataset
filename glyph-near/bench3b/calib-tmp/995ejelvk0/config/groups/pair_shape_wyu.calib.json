@@ -1,0 +1,49 @@
+{
+ "format": "near-calib/1",
+ "version": "tmp-2026-11-28.1",
+ "temporary": true,
+ "use": "只给排序展示，不用于自动放行（Sheldon 11-28）",
+ "method": "pair_shape",
+ "group": "wyu",
+ "book": "995ejelvk0",
+ "fit_on": {
+  "vol": "031",
+  "n": 114,
+  "n_pos": 6,
+  "labels": "seed_admit 放行字（去掉 3b 方法自己的放行通道）＋人裁",
+  "algo": "保序回归 PAV，段值 (正例+0.5)/(n+1)",
+  "ece_in_sample": 0.0081
+ },
+ "knots": {
+  "玉": [
+   [
+    0.0,
+    0.0131,
+    0.9999,
+    1.0
+   ],
+   [
+    0.0046,
+    0.0046,
+    0.9286,
+    0.9286
+   ]
+  ]
+ },
+ "in_rate": {
+  "r": 0.3024,
+  "n": 377,
+  "r_top": 0.9957,
+  "r_off": 0.0019,
+  "n_top": 114,
+  "n_off": 263,
+  "why": "fit 册真字落在 pos／neg 两类的比例（r_top＝3a 首位是这两类之一的格，r_off＝不是的格，(在+0.5)/(n+1)）；收尾开 oog_norm 时组内 p 乘对应那档"
+ },
+ "holdout": {
+  "vol": "046",
+  "n": 152,
+  "n_pos": 35,
+  "ece": 0.0364,
+  "brier": 0.0462
+ }
+}
