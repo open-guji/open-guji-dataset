@@ -1,0 +1,33 @@
+{
+ "labels": 223,
+ "variants": {
+  "A": {
+   "cells_body": 30974,
+   "review_body": 139,
+   "review_rate_body": 0.004488,
+   "labelled_judged": 223,
+   "wrong_admits": 16,
+   "wrong_cells": [
+    "vol05:73:1:14",
+    "vol05:97:2:5",
+    "vol06:10:3:19",
+    "vol06:12:5:19",
+    "vol06:23:6:18",
+    "vol06:44:6:6",
+    "vol06:50:3:7",
+    "vol06:51:5:3",
+    "vol06:76:4:8",
+    "vol06:96:2:7",
+    "vol06:96:8:6",
+    "vol07:26:9:21",
+    "vol08:6:6:21",
+    "vol09:145:3:13",
+    "vol09:3:1:5",
+    "vol10:35:2:16"
+   ],
+   "label_drift": 0,
+   "label_missing": 0
+  }
+ },
+ "note": "2026-11-28 重冻结后的第一份基线（CV4）：cv dev＋manager v0.7.12 起，本机 SIKU-BERT 加载失败、文意通道弃权，送审率偏低；错放 16 格是基线已知错。"
+}
