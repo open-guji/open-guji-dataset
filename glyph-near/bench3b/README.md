@@ -26,6 +26,7 @@
 | `<书>/<册>/img/` | `<key>.p.png`＝`char_patch`（灰度原样）；`<key>.r.png`＝原图按 `bbox_page` 裁的块（只给挂了 `patch: raw` 方法的组，即殿本 gong） |
 | `<书>/<册>/meta.json` | 包标签、cv 版本、页数、格数、触发数、标签数 |
 | `baseline.json` | 2026-11-28 基线报告（`eval_near.py --fit-calib`，含 `temp_calib` 一节） |
+| `calib-tmp/<工作区 id>/config/groups/*.calib.json` | 3b 方法的**临时**校准表（`near-calib/1`，`temporary: true`，版本 `tmp-2026-11-28.1`），2026-11-28 冻结：全唐文 rr_shape、pair_shape_dt、pair_shape_wyu，史記 pair_shape_zhy。**金标还没标，这不是正式校准**：由 cv `scripts/eval_near.py --fit-calib` 在 fit 册上拟合（标签是 silver＝第四步放行字（去掉 3b 方法自己的放行通道）＋人裁），test 册留出报 ECE（`holdout`）；带 `in_rate`（真字落在表能分的字里的比例，按 3a 候选首位在不在组里分 `r_top`／`r_off`，收尾 `oog_norm` 用）。只给 cv `read-final` 算 ECE(临时表) 用（缺省读这里，`--arg calib_dir=` 可盖），不推中心库、不用于自动放行；正式校准等金标（每组 test 金标 30–50 格）另出 |
 | `vis3e/answers.jsonl` | 3e `glyph_vis` 最小测试集（cv `read-3e-vis`：各书 test 册按缺省参数触发、有标签的格，人裁优先按 id 取前 50；史記只触发 4 格）的看图大模型答案，**冻结**：2026-11-28 经 Sheldon 同意在线问一遍，共 104 格（殿本 50、全唐文 50、史記 4），不再重问。每行 `{id, img_sha, cands, char, other, conf, why, model, prompt, prompt_sha, patch, asked_at, tok}`；`id`＝`书:册:页:列:格`（同 cells.jsonl.gz 的格 id 加书前缀），`img_sha`＝送给模型那张 char_patch 的 `vis_img.img_sha`。`read-3e-vis` 缺省读这份（格、图、提示词、候选都对上才算），本机看图缓存只当补充 |
 
 ## 纪律与已知偏差
