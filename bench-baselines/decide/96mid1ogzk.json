@@ -1,0 +1,148 @@
+{
+ "bench": "decide",
+ "schema": 1,
+ "book": "96mid1ogzk",
+ "vols": [
+  "vol01"
+ ],
+ "n": 1114,
+ "primary": {
+  "name": "wrong_admit",
+  "value": 1
+ },
+ "metrics": {
+  "wrong_admit": 1,
+  "variant_admit": 17,
+  "admit_rate": 0.8752,
+  "review_top1_ok": 0.1583,
+  "missing": 0,
+  "missing_rate": 0.0,
+  "outcomes": {
+   "放对": 957,
+   "拦住·首选错": 117,
+   "放成异体": 17,
+   "拦住·首选对": 22,
+   "放错字": 1
+  },
+  "a4_misaligned": 0,
+  "a4_misaligned_rate": 0.0,
+  "b4_context_n": 53,
+  "b4_context_precision": 0.5472,
+  "c4_missed_char": 9,
+  "c4_marked_admitted": 7,
+  "c4_excluded_in": 77,
+  "d4_group_n": 141,
+  "d4_group_wrong_admit": 0,
+  "d4_group_wrong": 1,
+  "final_top1_ok": 0.8941,
+  "errloc": {
+   "收尾": 25,
+   "上游3": 15,
+   "排除名单": 77,
+   "4d": 1
+  },
+  "d4_human_checked": 118,
+  "d4_human_mismatch": 115,
+  "d4_human_drift": 114,
+  "d4_human_mismatch_real": 1
+ },
+ "guards": [
+  {
+   "metric": "wrong_admit",
+   "dir": "max",
+   "limit": 0,
+   "value": 1,
+   "status": "regressed"
+  },
+  {
+   "metric": "missing_rate",
+   "dir": "max",
+   "limit": 0.01,
+   "value": 0.0,
+   "status": "ok"
+  },
+  {
+   "metric": "flip_worse",
+   "dir": "max",
+   "limit": 0,
+   "value": null,
+   "status": "n/a"
+  }
+ ],
+ "status": "regressed",
+ "reason": "",
+ "env": {
+  "cv": "dev+gdcdac92abf69",
+  "manager": "0.7.12",
+  "cv_git": "dcdac92abf69fb38fcb6587494913875d05a915a",
+  "book": "96mid1ogzk",
+  "dataset": "dd7f0791e812529017f953d5fc10c4c4dea83483+dirty",
+  "book_repo": "397586c828df8d7120444215b19a4d2883a79b3f+dirty",
+  "central": "siku-zongmu@main:1624378",
+  "pin_warnings": [
+   "册钉 cv_version 0.7.105，本机 cv dev+gdcdac92abf69：结果量的是本机 cv"
+  ],
+  "corpus": {
+   "vol01": {
+    "pin": 19,
+    "items": 98,
+    "digest": "9e8e8d3024093406"
+   },
+   "vol02": {
+    "pin": 19,
+    "items": 98,
+    "digest": "9e8e8d3024093406"
+   },
+   "vol04": {
+    "pin": 23,
+    "items": 98,
+    "digest": "9e8e8d3024093406"
+   },
+   "vol05": {
+    "pin": 21,
+    "items": 98,
+    "digest": "9e8e8d3024093406"
+   },
+   "vol06": {
+    "pin": 21,
+    "items": 98,
+    "digest": "9e8e8d3024093406"
+   },
+   "vol07": {
+    "pin": 24,
+    "items": 98,
+    "digest": "9e8e8d3024093406"
+   },
+   "vol08": {
+    "pin": 24,
+    "items": 98,
+    "digest": "9e8e8d3024093406"
+   },
+   "vol09": {
+    "pin": 24,
+    "items": 98,
+    "digest": "9e8e8d3024093406"
+   },
+   "vol10": {
+    "pin": 24,
+    "items": 98,
+    "digest": "9e8e8d3024093406"
+   }
+  },
+  "glyph_pin": {
+   "vol01": 24,
+   "vol02": 24,
+   "vol04": 24,
+   "vol05": 24,
+   "vol06": 24,
+   "vol07": 24,
+   "vol08": 24,
+   "vol09": 24,
+   "vol10": 24
+  },
+  "raw_pulled": 0,
+  "args": {}
+ },
+ "seconds": 577.5,
+ "run_id": "decide/96mid1ogzk/20261128-133305-4651cb1d"
+}
