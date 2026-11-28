@@ -1,0 +1,90 @@
+{
+ "bench": "decide",
+ "schema": 1,
+ "book": "988g3f0wsu",
+ "vols": [
+  "03"
+ ],
+ "n": 2951,
+ "primary": {
+  "name": "wrong_admit",
+  "value": 0
+ },
+ "metrics": {
+  "wrong_admit": 0,
+  "variant_admit": 16,
+  "admit_rate": 0.9946,
+  "review_top1_ok": 0.25,
+  "missing": 0,
+  "missing_rate": 0.0,
+  "outcomes": {
+   "放对": 2919,
+   "拦住·首选错": 12,
+   "放成异体": 16,
+   "拦住·首选对": 4
+  },
+  "a4_misaligned": 0,
+  "a4_misaligned_rate": 0.0,
+  "b4_context_n": 159,
+  "b4_context_precision": 0.8616,
+  "c4_missed_char": 0,
+  "c4_marked_admitted": 3,
+  "c4_excluded_in": 0,
+  "d4_group_n": 179,
+  "d4_group_wrong_admit": 0,
+  "d4_group_wrong": 2,
+  "final_top1_ok": 0.9959,
+  "errloc": {
+   "上游3": 2,
+   "收尾": 8,
+   "4d": 2
+  },
+  "d4_human_checked": 0,
+  "d4_human_mismatch": 0,
+  "d4_human_drift": 0,
+  "d4_human_mismatch_real": 0
+ },
+ "guards": [
+  {
+   "metric": "wrong_admit",
+   "dir": "max",
+   "limit": 0,
+   "value": 0,
+   "status": "ok"
+  },
+  {
+   "metric": "missing_rate",
+   "dir": "max",
+   "limit": 0.01,
+   "value": 0.0,
+   "status": "ok"
+  },
+  {
+   "metric": "flip_worse",
+   "dir": "max",
+   "limit": 0,
+   "value": null,
+   "status": "n/a"
+  }
+ ],
+ "status": "ok",
+ "seconds": 5465.7,
+ "run_id": "decide/988g3f0wsu/20261128-132116-1c60d2b0",
+ "env": {
+  "cv": "0.9.17.dev142+g437b14ba3d6c",
+  "manager": "0.7.11",
+  "cv_git": "437b14ba3d6c9678501cfe418b7971f4a61463bb",
+  "dataset": "9aff447012b57f3f5d4309f152fd003e532e292a",
+  "book_repo": "002d5c326e9ca9b345827594c38f9fdb586746b9",
+  "central": "988g3f0wsu@main:1624343",
+  "args": {},
+  "glyph_pin": {
+   "03": 28,
+   "01": 28,
+   "02": 28
+  },
+  "pin_warnings": [
+   "册钉 cv_version 0.7.98，本机 cv 0.9.17.dev142+g437b14ba3d6c：结果量的是本机 cv"
+  ]
+ }
+}

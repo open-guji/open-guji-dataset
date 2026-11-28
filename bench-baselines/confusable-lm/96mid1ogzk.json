@@ -1,0 +1,37 @@
+{
+ "bench": "confusable-lm",
+ "schema": 1,
+ "book": "96mid1ogzk",
+ "vols": [
+  "vol01"
+ ],
+ "n": 154,
+ "primary": {
+  "name": "acc_hard",
+  "value": 0.875
+ },
+ "metrics": {
+  "accuracy": 0.9481,
+  "acc_hard": 0.875,
+  "acc_easy": 0.9672,
+  "n": 154,
+  "n_hard": 32
+ },
+ "guards": [],
+ "status": "ok",
+ "seconds": 56.5,
+ "run_id": "confusable-lm/96mid1ogzk/20261128-164832-448ec942",
+ "env": {
+  "cv": "0.9.17.dev144+gb7a637c72400",
+  "manager": "0.7.16",
+  "cv_git": "b7a637c7240045c4384cfbb2c548a13dab0fd7fd",
+  "dataset": "c19675fbf5f98a5fcd92cafcb4e6e9dc9120b861",
+  "book_repo": "397586c828df8d7120444215b19a4d2883a79b3f+dirty",
+  "central": "siku-zongmu@main:1624401",
+  "args": {},
+  "glyph_pin": null,
+  "pin_warnings": [
+   "册钉 cv_version 0.7.105，本机 cv 0.9.17.dev144+gb7a637c72400：结果量的是本机 cv"
+  ]
+ }
+}

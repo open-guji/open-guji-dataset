@@ -1,0 +1,53 @@
+{
+ "bench": "decide-gate",
+ "schema": 1,
+ "book": "988g3f0wsu",
+ "vols": [
+  "03"
+ ],
+ "n": 2937,
+ "primary": {
+  "name": "detect_rate",
+  "value": null
+ },
+ "metrics": {
+  "wrong_admit_cells": 0,
+  "detect_rate": null,
+  "detect_rate_any": null,
+  "right_cells": 2937,
+  "false_alarm_rate": 0.0,
+  "false_alarm_rate_any": 0.0082,
+  "pages": 231,
+  "pages_fail": 0,
+  "fail_page_rate": 0.0
+ },
+ "guards": [
+  {
+   "metric": "false_alarm_rate",
+   "dir": "max",
+   "limit": 0.005,
+   "value": 0.0,
+   "status": "ok"
+  }
+ ],
+ "status": "ok",
+ "seconds": 5312.4,
+ "run_id": "decide-gate/988g3f0wsu/20261128-145229-ab1da97c",
+ "env": {
+  "cv": "0.9.17.dev142+g437b14ba3d6c",
+  "manager": "0.7.11",
+  "cv_git": "437b14ba3d6c9678501cfe418b7971f4a61463bb",
+  "dataset": "c19675fbf5f98a5fcd92cafcb4e6e9dc9120b861",
+  "book_repo": "002d5c326e9ca9b345827594c38f9fdb586746b9",
+  "central": "988g3f0wsu@main:1624401",
+  "args": {},
+  "glyph_pin": {
+   "03": 28,
+   "01": 28,
+   "02": 28
+  },
+  "pin_warnings": [
+   "册钉 cv_version 0.7.98，本机 cv 0.9.17.dev142+g437b14ba3d6c：结果量的是本机 cv"
+  ]
+ }
+}

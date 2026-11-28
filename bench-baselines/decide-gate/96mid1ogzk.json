@@ -1,0 +1,59 @@
+{
+ "bench": "decide-gate",
+ "schema": 1,
+ "book": "96mid1ogzk",
+ "vols": [
+  "vol01"
+ ],
+ "n": 1026,
+ "primary": {
+  "name": "detect_rate",
+  "value": 0.0
+ },
+ "metrics": {
+  "wrong_admit_cells": 1,
+  "detect_rate": 0.0,
+  "detect_rate_any": 0.0,
+  "right_cells": 1025,
+  "false_alarm_rate": 0.0,
+  "false_alarm_rate_any": 0.3063,
+  "pages": 204,
+  "pages_fail": 1,
+  "fail_page_rate": 0.0049
+ },
+ "guards": [
+  {
+   "metric": "false_alarm_rate",
+   "dir": "max",
+   "limit": 0.005,
+   "value": 0.0,
+   "status": "ok"
+  }
+ ],
+ "status": "ok",
+ "seconds": 621.2,
+ "run_id": "decide-gate/96mid1ogzk/20261128-162236-12b5da89",
+ "env": {
+  "cv": "0.9.17.dev144+gb7a637c72400",
+  "manager": "0.7.16",
+  "cv_git": "b7a637c7240045c4384cfbb2c548a13dab0fd7fd",
+  "dataset": "c19675fbf5f98a5fcd92cafcb4e6e9dc9120b861",
+  "book_repo": "397586c828df8d7120444215b19a4d2883a79b3f",
+  "central": "siku-zongmu@main:1624401",
+  "args": {},
+  "glyph_pin": {
+   "vol01": 24,
+   "vol02": 24,
+   "vol04": 24,
+   "vol05": 24,
+   "vol06": 24,
+   "vol07": 24,
+   "vol08": 24,
+   "vol09": 24,
+   "vol10": 24
+  },
+  "pin_warnings": [
+   "册钉 cv_version 0.7.105，本机 cv 0.9.17.dev144+gb7a637c72400：结果量的是本机 cv"
+  ]
+ }
+}

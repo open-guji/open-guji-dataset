@@ -1,0 +1,43 @@
+{
+ "bench": "llm-context",
+ "schema": 1,
+ "book": "96mid1ogzk",
+ "vols": [],
+ "n": 100,
+ "primary": {
+  "name": "llm_accuracy",
+  "value": 0.27
+ },
+ "metrics": {
+  "llm_accuracy": 0.27,
+  "rescued": 27,
+  "cache_miss": 0,
+  "cache_miss_rate": 0.0,
+  "in_candidates_rate": 0.98,
+  "n": 100,
+  "current_strategy_accuracy": 0.0
+ },
+ "guards": [
+  {
+   "metric": "cache_miss_rate",
+   "dir": "max",
+   "limit": 0.0,
+   "value": 0.0,
+   "status": "ok"
+  }
+ ],
+ "status": "ok",
+ "seconds": 0.1,
+ "run_id": "llm-context/96mid1ogzk/20261128-162113-66190f59",
+ "env": {
+  "cv": "0.9.17.dev142+g437b14ba3d6c",
+  "manager": "0.7.11",
+  "cv_git": "437b14ba3d6c9678501cfe418b7971f4a61463bb",
+  "dataset": "c19675fbf5f98a5fcd92cafcb4e6e9dc9120b861",
+  "book_repo": null,
+  "central": null,
+  "args": {},
+  "glyph_pin": null,
+  "pin_warnings": null
+ }
+}
