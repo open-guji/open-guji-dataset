@@ -1,6 +1,6 @@
 {
  "name": "glyph-near/bench3b",
- "version": "1.0.0",
+ "version": "1.1.0",
  "schema_version": 1,
  "format": "near-bench/1",
  "description": "3b 形近字组（glyph_near）整体 benchmark：三书各一册 test＋一册 fit，冻结 3a 记录、放行字／人裁标签、被触发格的字块图；评触发量、覆盖率、方法间一致率、准确率／弃权率、ECE、每格耗时、方法指纹，并按册留出拟合临时校准表。",
@@ -25,5 +25,6 @@
   "96mid1ogzk/vol06": {"pack": "cv0.7.105-c21-g24-m3-u-on-a2", "pages": 148, "cells": 23461, "triggered_frozen": 457, "admit": 23452, "gold": 1228}
  },
  "images": 9741,
- "label_origin": "seed_admit 放行字（去掉 bench.json labels.circular_channels 里 3b 方法自己的通道）＋人裁（human 通道；殿本另有 char-groups/labels/unified.jsonl 按格 id 对上）"
+ "label_origin": "seed_admit 放行字（去掉 bench.json labels.circular_channels 里 3b 方法自己的通道）＋人裁（human 通道；殿本另有 char-groups/labels/unified.jsonl 按格 id 对上）",
+ "vis3e": {"file": "vis3e/answers.jsonl", "n": 104, "model": "claude-opus-5-5", "prompt": "vis-img-1", "asked": "2026-11-28", "approved_by": "Sheldon 2026-11-28（只问这一次）", "eval": "open-guji-cv `guji bench run read-3e-vis`"}
 }

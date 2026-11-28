@@ -26,6 +26,7 @@
 | `<书>/<册>/img/` | `<key>.p.png`＝`char_patch`（灰度原样）；`<key>.r.png`＝原图按 `bbox_page` 裁的块（只给挂了 `patch: raw` 方法的组，即殿本 gong） |
 | `<书>/<册>/meta.json` | 包标签、cv 版本、页数、格数、触发数、标签数 |
 | `baseline.json` | 2026-11-28 基线报告（`eval_near.py --fit-calib`，含 `temp_calib` 一节） |
+| `vis3e/answers.jsonl` | 3e `glyph_vis` 最小测试集（cv `read-3e-vis`：各书 test 册按缺省参数触发、有标签的格，人裁优先按 id 取前 50；史記只触发 4 格）的看图大模型答案，**冻结**：2026-11-28 经 Sheldon 同意在线问一遍，共 104 格（殿本 50、全唐文 50、史記 4），不再重问。每行 `{id, img_sha, cands, char, other, conf, why, model, prompt, prompt_sha, patch, asked_at, tok}`；`id`＝`书:册:页:列:格`（同 cells.jsonl.gz 的格 id 加书前缀），`img_sha`＝送给模型那张 char_patch 的 `vis_img.img_sha`。`read-3e-vis` 缺省读这份（格、图、提示词、候选都对上才算），本机看图缓存只当补充 |
 
 ## 纪律与已知偏差
 
