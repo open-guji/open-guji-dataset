@@ -1,6 +1,6 @@
 {
   "name": "cut-frame",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "schema_version": 1,
   "description": "字与框切分评测集 v0.1：史記 42、全唐文 053 每列首字、尾字（上下版框处）的字紧框金标；左右不看。ok 格＝算法 cell_shrink 紧框经人审未标错，fixed 格＝人标错后 CV2 手修，excluded＝字被截断（归字间方向）或无效卡。",
   "created": "2026-11-26",
@@ -9,7 +9,9 @@
   "sample_unit": "格（列首、列尾端格；夹注 a/b 各一格）",
   "books": {
     "shiji": "史記 42（988g3f0wsu）",
-    "qtw": "全唐文 053（995ejelvk0）"
+    "qtw": "全唐文 053（995ejelvk0）",
+    "mbj": "朱楓林集册 1（98y6h42f41）",
+    "hanshu": "汉书（文渊阁写本）02、26（988g89tszv）"
   },
   "coord": "raw_page_px@top-right，tight=[x0,y0,x1,y1]，与 cell_shrink bbox_page 同空间；原图见 cut-bench 冻结（ai-team domain/CV/A22/cut-bench/）",
   "splits": {
@@ -18,6 +20,8 @@
   },
   "build": "ai-team domain/CV/A22/cut-bench/cutframe-1126/（pick.py 抽样、items_ends.py 出卡、mk_gold_ends.py 收回人审结果；cv dev 现役 cell_shrink，不带人钉）",
   "changelog": [
-    "0.2.0（2026-11-27 CV2）：全唐文 7 个 ok 格金标换成 end_dash_row 新紧框（原金标是旧算法框，带内框线毛边；Sheldon 11-27 人审 28 格全对），tags 加 rechecked_1127"
+    "0.2.0（2026-11-27 CV2）：全唐文 7 个 ok 格金标换成 end_dash_row 新紧框（原金标是旧算法框，带内框线毛边；Sheldon 11-27 人审 28 格全对），tags 加 rechecked_1127",
+    "0.3.0（2026-11-29 CV2）：加朱楓林集册 1 共 63 格：主包 v0.9.12 列端字碰框（touch_ends.py 册 1 共 595 处，按粘连深度、每页至多 2）56＋不碰框对照 7（stratum tb／ctl，tags touch／ctl）；Sheldon 人审坏 6（列首 1:110:4、64:6、64:8 框压上框线或切顶笔，列尾 71:3 愈、72:6 地、85:9 德 切掉底笔），CV2 重画框，Sheldon 11-29 12:49 确认 7/7 对（tags fix_confirmed_1129），status fixed；algo_tight＝主包框",
+    "0.3.0 同版（2026-11-29 CV2）：补进汉书 2e 三版人审 248 格（Sheldon 11-28～29：v2 列首尾 120 卡、v3 难例 49 卡、v4 碰框 21 卡，tags review_v2／v3／v4）：ok 238 格的 tight＝当时卡上的框（v2/v3＝cut-bench/hanshu 草稿 cv dev 3a8afab，v4＝整册包 job18170／18172，tags box_from）；人判坏或看不出 10 格 status excluded、tags human_bad＋原因（6 格是框吞内细框线，cv #2174 已修，待补 fixed 框）"
   ]
 }
