@@ -90,7 +90,7 @@
 | | | [human-review/qtw-995ejelvk0](human-review/qtw-995ejelvk0) v1 | 1,844（active 1,783） | 全唐文 | Sheldon 人审页定字金标，按 u＋页图坐标＋页图 sha 挂锚；快审页与逐格卡分层报；3c/4b 可读 |
 | | | [human-review/qtw-995ejelvk0-pairs](human-review/qtw-995ejelvk0-pairs) v1 | 1,204 | 全唐文 | Sheldon 字对人标（形近／异体：隷隸、寇𡨥、望朢 等；遙遥见码位线），按 (册, u) 挂锚，口径按刻形；3b 分类器训练与验收可读 |
 | （旧）生僻字候选 | `rare_candidates` | [rare-char](rare-char)、[rare-char/qtw-995ejelvk0](rare-char/qtw-995ejelvk0) | 21／69 | 殿本、全唐文 | 退役中，读口改读 3c |
-| 3d 其他特征 | `cell_traits` | 无 | — | — | 缺金标 |
+| 3d 其他特征 | `cell_traits` | [cell-traits](cell-traits) | border／residue／stain 各 60、cut 54 格 | 史記、殿本 | 人裁金标 v1（11-29）；merged 待补收、blank 未出 |
 | 3e 看图大模型 | `glyph_vis` | 无 | — | — | 缺触发量、答对率的金标 |
 | 识字收尾 | `glyph_analyzer` | 无 | — | — | 缺：未定格前 1／前 10、ECE |
 
@@ -132,7 +132,7 @@
 
 ## 缺口一览（对照 cv 验收标准 S12）
 
-- **没有任何分片的小步**：1a、1c、3d、3e、识字收尾、定字 gate（4c 只有起步分片，缺 seal／occluded／seg_bad）。
+- **没有任何分片的小步**：1a、1c、3e、识字收尾、定字 gate（4c 只有起步分片，缺 seal／occluded／seg_bad）。
 - **只有殿本的小步**：1b 闸·页型、3b（字组主集；3b 整体 bench3b 已有三书）、4b。验收标准要求「写明覆盖了哪几部书、缺哪部」，补别的书时在上表「覆盖的书」一列改掉。
 - 金标锚定：殿本两次换图源后，`touching-cuts` 等按旧图列图坐标记的分片对不上现行图，现行图用 `-rev5` 等迁移过的版本；新分片一律锚在原图页面坐标或字块指纹上（见 [README](README.md)「统一金标信封」）。
 
