@@ -1,14 +1,23 @@
 {
   "name": "cut-bench",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "schema_version": 1,
-  "description": "第二步切字整步固定样本集：四书 155 页、人核 1384 列的字数（L1）与格四边形（L2）金标；按页一个 jsonl，测试集分 random／hard。",
+  "description": "第二步切字整步固定样本集：五书 185 页、人核 1614 列的字数（L1）与格四边形（L2）金标；按页一个 jsonl，测试集分 random／hard。",
   "created": "2026-11-23",
   "status": "可用",
   "owner": "CV2",
   "sample_unit": "列",
-  "books": {"shiji": "史記 42", "qtw": "全唐文 053", "dianben": "四库总目殿本 vol01", "maijing": "脉经 01"},
+  "books": {
+    "shiji": "史記 42",
+    "qtw": "全唐文 053",
+    "dianben": "四库总目殿本 vol01",
+    "maijing": "脉经 01",
+    "hanshu": "汉书（文渊阁写本）26、02"
+  },
   "coord": "raw_page_px@top-right",
   "scorer": "cv open_guji_cv/eval/cut_bench.py（score：2d；gate：出口闸 cut_gate）",
-  "changelog": ["1.0.0（2026-11-28 CV2）：从 ai-team domain/CV/A22/cut-bench/gold/ 搬来，内容不改"]
+  "changelog": [
+    "1.0.0（2026-11-28 CV2）：从 ai-team domain/CV/A22/cut-bench/gold/ 搬来，内容不改",
+    "1.1.0（2026-11-29 CV2）：加汉书 hanshu/（册 26、02 各 15 页，random 10＋hard 5；草稿＝cv dev 3a8afab 切字，Sheldon 11-28 整列抽查 239 列：230 列 checked（checked_level count）、9 列 needs_fix 不计分；26:10、02:2 是卷首页）"
+  ]
 }
