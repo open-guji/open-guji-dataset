@@ -1,6 +1,6 @@
 {
   "name": "cut-lattice",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "schema_version": 1,
   "description": "切分多备选（候选切线、挑路）评测集 v1.3：cut-bench 四本书现役切错的列与对照好列，金标切线经 Sheldon 人审确认（L2）；v1.2 加 L3 折线（polylines.jsonl，覆盖文件）；v1.3 史記 49 条直线金标按人审换成实际折线，score.py 加 --actual 按实际切线量",
   "created": "2026-11-25",
@@ -46,6 +46,7 @@
     "polylines.jsonl": "L3 折线（v1.2 起，按 key+track+k 覆盖对应 L2 线；v1.3 加 origin seam_ok 49 条）"
   },
   "changelog": [
-    "1.3.1（2026-11-29 CV2）：脉经 57 列 vol 01→1（统一册号位数），加 history；key（maijing:01:…）不改，与 polylines.jsonl 对键，打分按 vol 取产物"
+    "1.3.1（2026-11-29 CV2）：脉经 57 列 vol 01→1（统一册号位数），加 history；key（maijing:01:…）不改，与 polylines.jsonl 对键，打分按 vol 取产物",
+    "1.3.2（2026-11-29 CV0）：殿本 20 列 vol vol01→01（统一册号位数），加 history；key（dianben:vol01:…）不改，与 polylines.jsonl 对键"
   ]
 }
