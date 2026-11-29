@@ -1,0 +1,32 @@
+{
+ "name": "human-review/qtw-995ejelvk0",
+ "version": "1.0.0",
+ "schema_version": 1,
+ "created": "2026-11-29",
+ "description": "全唐文（995ejelvk0）Sheldon 在人审页（冷启动快审 char_grid、低把握逐格卡 char_card）上点选的定字，按 u＋页图坐标＋页图 sha256 挂锚，不挂旧格号",
+ "total_samples": 1844,
+ "sample_unit": "字格",
+ "status_counts": {
+  "active": 1783,
+  "stale": 61
+ },
+ "labeled_via": {
+  "char_card": 1505,
+  "char_grid": 339
+ },
+ "volumes": 85,
+ "pages": 1152,
+ "label_origin": "human",
+ "labeler": "Sheldon",
+ "date_range": [
+  "2026-11-09",
+  "2026-11-26"
+ ],
+ "notes": [
+  "只收「确认/选字」（有定字）；点坏、认不出、切分有问题、没点的格不是金标，不在本集。",
+  "labeled_via=char_grid 的是快审页（含「本页都对」整页放行），比逐格卡弱，评测时可分层报或只用 char_card。",
+  "anchor.bbox_xywh 与 page_image_sha256 取自 book-text dev 的 cord.json（原图像素，左上原点，[x,y,w,h]），切分重跑后用 u 找回原格。",
+  "status=stale：格已不在 book-text 现行切分或该册尚未入库 book-text，保留 cell_key_at_labeling 备查，评测默认跳过。"
+ ],
+ "build_command": "python scripts/build_qtw_human_review.py --events <events> --book-text <book-text> --ms3 <层2-Sheldon点选结果.tsv> --out human-review/qtw-995ejelvk0/v1"
+}
