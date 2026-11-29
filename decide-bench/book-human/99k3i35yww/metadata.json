@@ -1,0 +1,19 @@
+{
+  "name": "decide-bench/book-human/99k3i35yww",
+  "version": "0.1.0",
+  "book": "脉经（内阁文库藏明翻刻宋何大任本）",
+  "ws": "99k3i35yww",
+  "created": "2026-11-29",
+  "by": "MJ（脉经项目会话）",
+  "labeler": "Sheldon",
+  "steps": ["3a glyph_match", "4 char_decide（定字收尾）", "2d/2e 切分错标记（seg）"],
+  "subsets": {
+    "v2-quick-1129": {"items": 40, "key": "(book=2, u)", "labeled": "2026-11-29", "source": "https://claude.ai/artifact/78FBPdYTmadgTKSojM3W83 labels 集合快照（2026-11-29 20:5x UTC）"},
+    "vol1-u": {"items": 1558, "key": "(book=1, u)", "labeled": "2026-11-18 ~ 2026-11-27", "source": "中心库 events（level=human，带 u）"},
+    "events-no-u": {"items": 2084, "key": "patch_sha（2037）／仅旧格号（47）", "labeled": "2026-11-18 ~ 2026-11-20", "source": "中心库 events（level=human，无 u）"},
+    "glyph-human": {"items": 3515, "key": "patch_sha", "labeled": "2026-11-18 ~ 2026-11-27", "source": "中心库 glyph_instances（label_status=human）"},
+    "artifact-only": {"items": 217, "key": "仅旧格号（status=stale）", "labeled": "2026-11-18 ~ 2026-11-20", "source": "16 张标注页里有、中心库按格号找不到的标注"},
+    "artifacts-raw": {"files": 16, "source": "16 张标注页数据库原样导出＋项目文件夹 2 份人审 json"}
+  },
+  "random_sample": false
+}
