@@ -1,0 +1,34 @@
+{
+ "name": "human-review/qtw-995ejelvk0-pairs",
+ "version": "1.0.0",
+ "schema_version": 1,
+ "created": "2026-11-29",
+ "description": "全唐文（995ejelvk0）Sheldon 在字对标注页（聚类一页定夺、遙遥、寇𡨥、望朢、口径未定字对页）上点选的定字，挂 u（册内唯一），不挂旧格号",
+ "total_samples": 1479,
+ "sample_unit": "字格",
+ "status_counts": {
+  "active": 1467,
+  "uncertain": 12
+ },
+ "by_source": {
+  "cluster-1127": 604,
+  "yao-1127": 275,
+  "kou-1127": 460,
+  "wang-1127": 54,
+  "pairs-1129": 86
+ },
+ "volumes": 60,
+ "label_origin": "human",
+ "labeler": "Sheldon",
+ "date_range": [
+  "2026-11-27",
+  "2026-11-29"
+ ],
+ "notes": [
+  "u 只在册内唯一，键是 (anchor.book, anchor.u)；cell_key_at_labeling 只供参照，切分变了不能用。",
+  "口径是按刻形记字（不是整理本或文意）；寇𡨥 宼并入𡨥；望朢 全作望；褎襃 记裦；胄冑 码位归一胄（cluster 里的胄冑标签是刻形原始记录）。",
+  "status=uncertain：Sheldon 标『都不是』（多为切分问题），不是定字，评测跳过。",
+  "同一格在不同来源可有多条（按 source_page 区分），不去重，读者取日期最晚。",
+  "raw/ 放各标注页后台导出的原始点选结果与训练标签文件，供回溯。"
+ ]
+}
