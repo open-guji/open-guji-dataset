@@ -9,7 +9,7 @@
 脚本：cv `python -m open_guji_cv.eval.cut_ink build --bench <bench 根> --books shiji,qtw --out <本仓>/char-segmentation`（seed 1128，每列至多 3 格，每书约 150 格）。
 
 ## 覆盖
-史記 42：150 格（tune 95／blind 55），全唐文 053：151 格（tune 110／blind 41）。殿本、脉经不收（11-25 Sheldon 定殿本尽量不动；脉经待补）。
+史記 42：150 格（tune 95／blind 55），全唐文 053：151 格（tune 110／blind 41），朱楓林集册 1：152 格，汉书 02、26：150 格（tune 104／blind 46）。殿本、脉经不收（11-25 Sheldon 定殿本尽量不动；脉经待补）。
 干净格只占列中格的 15%（史記，写本笔画多粘连）～47%（全唐文），**难例（粘连、贴界行）不在本集**，那部分看 cut-lattice 的折线与 cut-frame。
 
 ## 字段（items.jsonl 一行一格）
@@ -35,3 +35,6 @@
 
 ## 11-29 人看（v0.2.0）
 按难例挑 69 格给 Sheldon 看（现切框与金标不一致 40、框外丢墨点 28、只贴切线抽 20、对照 10；脚本 ai-team domain/CV/A22/切字标注页-2026-11-29/scripts/mine_ink.py）：坏 1（史記 102:2:19「歷」，cut-bench 格界偏高、上字尾笔落进本格，已改框 status fixed），其余 tags reviewed_1129。另加朱楓林集册 1 152 格（未经人看）。
+
+## 汉书、第二轮人看（v0.3.0，11-29）
+加汉书 02、26 共 150 格（cut-bench/hanshu 人核列推出，2d 判坏的 9 列不取）。按难例挑 60 卡（汉书 49、朱楓林集 11：现切框与金标不一致、框外丢墨点等可疑 52＋对照 8）给 Sheldon 看，全对，tags reviewed_1129b。band-ink 同时加汉书 30 列（未经人看）。
