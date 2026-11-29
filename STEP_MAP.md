@@ -107,6 +107,7 @@
 | 定字收尾 | `char_decide`（旧名 `seed_admit`） | [decide-bench/small](decide-bench) **主集** | 9,422 格 | 全唐文 004、史記 03、殿本 vol01 | 只跑第四步、关人裁；错放字必须为 0 |
 | | | [decide-bench/large](decide-bench) | 11,355 格 | 史記 01–02、全唐文 005、殿本 vol02、脉经 01 等 | 同上，大样本 |
 | | | [rough-bench](rough-bench) | 972 格／196 页 | 殿本 | 粗校基准：送审率变化、新增错放必须为 0 |
+| | | [decide-bench/book-human/98y6h42f41](decide-bench/book-human/98y6h42f41)（v0.1.0） | 327 格／136 页 | 朱楓林集 1–2 册 | 按书人裁金标（Artifact＋网站票）；stale 69 格待重键 |
 | 定字 gate | `decide_gate` | 无（事故回归例在 ai-team） | — | — | 缺：搬进本仓的回归分片 |
 
 ## 不归 cv 四大步的分片
