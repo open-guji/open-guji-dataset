@@ -1,6 +1,6 @@
 {
   "name": "cut-frame",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "schema_version": 1,
   "description": "字与框切分评测集 v0.1：史記 42、全唐文 053 每列首字、尾字（上下版框处）的字紧框金标；左右不看。ok 格＝算法 cell_shrink 紧框经人审未标错，fixed 格＝人标错后 CV2 手修，excluded＝字被截断（归字间方向）或无效卡。",
   "created": "2026-11-26",
@@ -22,6 +22,7 @@
   "changelog": [
     "0.2.0（2026-11-27 CV2）：全唐文 7 个 ok 格金标换成 end_dash_row 新紧框（原金标是旧算法框，带内框线毛边；Sheldon 11-27 人审 28 格全对），tags 加 rechecked_1127",
     "0.3.0（2026-11-29 CV2）：加朱楓林集册 1 共 63 格：主包 v0.9.12 列端字碰框（touch_ends.py 册 1 共 595 处，按粘连深度、每页至多 2）56＋不碰框对照 7（stratum tb／ctl，tags touch／ctl）；Sheldon 人审坏 6（列首 1:110:4、64:6、64:8 框压上框线或切顶笔，列尾 71:3 愈、72:6 地、85:9 德 切掉底笔），CV2 重画框，Sheldon 11-29 12:49 确认 7/7 对（tags fix_confirmed_1129），status fixed；algo_tight＝主包框",
-    "0.3.0 同版（2026-11-29 CV2）：补进汉书 2e 三版人审 248 格（Sheldon 11-28～29：v2 列首尾 120 卡、v3 难例 49 卡、v4 碰框 21 卡，tags review_v2／v3／v4）：ok 238 格的 tight＝当时卡上的框（v2/v3＝cut-bench/hanshu 草稿 cv dev 3a8afab，v4＝整册包 job18170／18172，tags box_from）；人判坏或看不出 10 格 status excluded、tags human_bad＋原因（6 格是框吞内细框线，cv #2174 已修，待补 fixed 框）"
+    "0.3.0 同版（2026-11-29 CV2）：补进汉书 2e 三版人审 248 格（Sheldon 11-28～29：v2 列首尾 120 卡、v3 难例 49 卡、v4 碰框 21 卡，tags review_v2／v3／v4）：ok 238 格的 tight＝当时卡上的框（v2/v3＝cut-bench/hanshu 草稿 cv dev 3a8afab，v4＝整册包 job18170／18172，tags box_from）；人判坏或看不出 10 格 status excluded、tags human_bad＋原因（6 格是框吞内细框线，cv #2174 已修，待补 fixed 框）",
+    "0.3.1（2026-11-29 CV2）：汉书 8 格（6 列）框吞内细框线：开 cv #2174 cell_shrink.inner_frame_cross_stop 重跑，5 格框底收到内细框线上沿（02:97:3、157:8、97:7、121:4 尾，82:7 尾 21b），status fixed、tight＝修后框、tags fix_confirmed_1129；3 格开关不改框（02:82:7 尾 21a、146:7 尾第 8 字夹注 a/b），复看原框不吞线，status ok、tags recheck_ok_1129。Sheldon 11-29 13:21 确认页 6/6 全对。"
   ]
 }
