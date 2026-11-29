@@ -1,0 +1,13 @@
+# char-groups/gold：字组定向金标（史記，CV4，2026-11-29 起）
+
+来源：SJ 形近字线 2026-11-29 整理（ai-team `domain/史記/史記-形近字看图判定-2026-11-29/`）。字段：`book vol u cell char group src split by at note`（`u` 是该册内格的稳定号，`cell` 是 册:页:列:格）。
+
+| 文件 | 含义 | 能干什么 |
+|---|---|---|
+| `items.jsonl` | **金标**：`src=human`，Sheldon 看图页核对模式逐格确认（jisi 15、riyue 15，AI 判字 30/30 对） | 当 test 金标，量放错字 |
+| `silver.jsonl` | **银标**：`src=vis`，Claude 放大看图判（sui 44、guanm 16、riyue 66 的「字」＝当时字＝参校字），非人确认 | 只作 dev 参考与翻转清单里的对照，**不进 test、不当金标报准确率**；guanm 把握中等，待 Sheldon 抽查 |
+| `undecided.jsonl` | 肉眼分不出刻形（yinv 12、can 13），`char` 为空 | 只记格号，不当标签 |
+
+- riyue 66 格没有逐格人判，`char` 是当时字（＝参校字），仅「按整理本走的候选」，别当金标。
+- Sheldon 11-26 暂归一 歲／關／陰／參，11-27 日曰、己已巳只做文意不做字形区分：这些组的刻形标签暂不用于字形判法，用来量「退出 group_flow 后按整理本走」是否更对。
+- 人确认的格再攒到每组 30–50 格才能出 test（整体方案第十一节）；标注暂停中（Sheldon 11-27），本目录只收已有的。
