@@ -16,3 +16,7 @@
 - `wu/items.jsonl` 48 格、`ci/items.jsonl` 50 格：`src=human`，全唐文 001–030（v0.1 册），split 留空。机器银标（seed_admit）与人裁 100% 一致；「其他」类 char 是干扰字（鴻、鴨、利、羽、則）。
 - 每行带 `stratum`、`stratum_weight`（层内总数／抽中数，可估总体）和 `silver`。`u` 暂空：全唐文没有 u 账，补 u 时按 `cell` 回填。
 - 卡与原始裁决：ai-team `domain/CV/CV3/标注页-2026-11-29/`。
+
+## 全唐文 hou 候侯𠋫（CV3 标注页，Sheldon 人裁，2026-11-29 入）
+- `hou/items.jsonl` 50 格（全唐文 031/046，split 按 bench3b：046=test、031=dev），`src=human`，`u` 暂空。组内 39 格银标对 38，046:95:9:13 银标𠋫、人裁候。
+- 候 只有 6 格，不足 10，待补；俟等其他字作干扰（char 为实际字）。徒徙 tx 只标 14/64 未入库；之矣 Sheldon 认为不是形近字，不入 gold。
