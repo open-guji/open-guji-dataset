@@ -114,6 +114,7 @@
 | | AI 放行 | [decide-bench/ai-release/988g3f0wsu](decide-bench/ai-release/988g3f0wsu)（v0.1.0，银标） | 27 格 | 史記 | AI 两路盲读放行门槛 |
 | 3a 字形库匹配 | 库例贴错图核查 | [glyph-match/library-misattach/988g3f0wsu](glyph-match/library-misattach/988g3f0wsu)（v0.1.0） | 2,833 库例 | 史記 | 贴错 4、存疑 7 |
 | | | [rough-bench](rough-bench) | 972 格／196 页 | 殿本 | 粗校基准：送审率变化、新增错放必须为 0 |
+| | | [decide-bench/book-human/98y6h42f41](decide-bench/book-human/98y6h42f41)（v0.1.0） | 327 格／136 页 | 朱楓林集 1–2 册 | 按书人裁金标（Artifact＋网站票）；stale 69 格待重键 |
 | 定字 gate | `decide_gate` | 无（事故回归例在 ai-team） | — | — | 缺：搬进本仓的回归分片 |
 
 ## 不归 cv 四大步的分片
