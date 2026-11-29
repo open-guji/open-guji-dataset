@@ -38,3 +38,6 @@
 
 ## 汉书（0.3.0，11-29）
 Sheldon 11-28～29 三版人审（v2 列首尾 60 列 120 卡、v3 按列端横线挑的难例 49 卡、v4 真碰框 21 卡）。框的来源写在 tags `box_from:`。坏 10 格（框吞内细框线 6、空列切出格 1、卷首底纹页 2d 问题 2、御印 1）先 excluded；框吞线那 6 列 8 格 0.3.1 已收：开 cv #2174（inner_frame_cross_stop）重跑，改了框的 5 格 status fixed（tags fix_confirmed_1129），开关不改框的 3 格（82:7 尾 21a、146:7 尾第 8 字 a/b）复看不吞线、status ok（tags recheck_ok_1129）；Sheldon 11-29 确认页 6/6 全对。现汉书 ok 241、fixed 5、excluded 2。挑样脚本与原始标签：ai-team domain/CV/A22/写本切字适配-2026-11-29/。
+
+## 脉经、殿本（0.4.0，11-29）
+Sheldon 11-29 要补脉经、殿本列端（推翻 11-26「殿本不动、脉经不做」）。cut-bench 冻结页（脉经册 1 35 页、殿本 01 40 页）上 cv dev 现跑 cell_shrink，`touch_ends.py` 挑列端字碰框难例（脉经 45 处、每页至多 2 取 29；殿本 18 处全取）＋对照各 7。人审：脉经坏 1、殿本坏 7（多是尾字框切掉底笔；87:4 框压下框线，129:2 带框渣），先 excluded＋human_bad（原因写在 tags），CV2 重画框经确认后改 fixed。挑样与原始标签：ai-team domain/CV/A22/切字标注页-2026-11-29/（pick-ends-*.json）。
