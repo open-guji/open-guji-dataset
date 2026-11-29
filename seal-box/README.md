@@ -13,3 +13,6 @@ CV1，2026-11-28。评测：open-guji-cv `open_guji_cv/eval/seal_bench.py`。`ex
 
 ## 人核印章页（11-29，CV1）
 Sheldon 在标注页逐页核：殿本 14、脈經 9、汉书 9、无印对照 5，共 37 页（21 页有印、16 页无印），`stratum` 为 `keben|seal`、`mj|seal`、`wyg|seal`（无印页加 `_none`）。算法框原样接受或手改；覆盖原 vol01:1、mj01:3 两条 draft。脈經 mj01:1 算法判大印，人核无印（误报）；汉书 02:193 御印、脈經 mj05:5（5 方）为算法漏认或漏框的页。
+
+## 来源与键（11-29，CV1）
+本节各条人核金标：标注人 Sheldon，日期 2026-11-29，页数见上节；全唐文 17 页框来自 QTW 书级 overrides，QTW 11-29 核过。金标挂在 `anchor.book`＋`anchor.page`＋`anchor.sha256`（原图文件 sha256，换图源后可据此判金标是否失效）上；bench 只读本分片冻结的这份，不读标注页。史記 40 方的条目沿用 SJ 清单，未补 sha。
