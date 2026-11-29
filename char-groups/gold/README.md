@@ -20,3 +20,23 @@
 ## 全唐文 hou 候侯𠋫（CV3 标注页，Sheldon 人裁，2026-11-29 入）
 - `hou/items.jsonl` 50 格（全唐文 031/046，split 按 bench3b：046=test、031=dev），`src=human`，`u` 暂空。组内 39 格银标对 38，046:95:9:13 银标𠋫、人裁候。
 - 候 只有 6 格，不足 10，待补；俟等其他字作干扰（char 为实际字）。徒徙 tx 只标 14/64 未入库；之矣 Sheldon 认为不是形近字，不入 gold。
+
+## 存档口径与版本（CV3，2026-11-29，Sheldon 定金标存档要求）
+- 标注页（Artifact）只是收集工具，**本目录才是存档**；bench 读这里冻结的版本，不读本机临时文件。
+- 每行除旧字段外加：`anchor`（不随切分变的键：`book vol page page_img content_sha`＝原图页 sha256、`space: raw_page_px@top-right`＋`bbox`＝原图像素框，x 从页右边量；`cut_pack`／`cell_at_cut` 只记当时是哪次切分的哪一格，重切后不作身份）、`label_origin`、`status`、`labeled_at`（逐格点选时刻，UTC）、`version`。史記另有 `u`。
+- 版本：wu、ci、hou **v1.1**（v1＝CV4 #145／#147 入的原样，v1.1 只补上述字段，`char` 一个没改）；tx **v1**。
+
+| 组 | 书／册 | 格数 | 谁标、何时 | 状态 |
+|---|---|---|---|---|
+| wu 嗚鳴 | 全唐文 001–030 | 48 | Sheldon，2026-11-29 | 组内银标 100% 对 |
+| ci 刺剌 | 全唐文 001–030 | 50 | Sheldon，2026-11-29 | 组内银标 100% 对 |
+| hou 候侯𠋫 | 全唐文 031（dev）／046（test） | 50 | Sheldon，2026-11-29 | 组内 38/39；候 6 格待补 |
+| tx 徒徙 | 史記 04（dev）／05（test） | 14（页上 64 格只标了 14） | Sheldon，2026-11-29 | 组内 9/9；不够出 test，待续标 |
+
+## 全唐文以外：史記 tx 徒徙（CV3 标注页，Sheldon 人裁，2026-11-29 入，v1）
+- `tx/items.jsonl` 14 格：组内 徙 7、徒 2，全对；「其他」5 格（银标 従 3、役 1、從 1）。`u` 有值。
+- 裁图修过一次（原先左右各放宽 12% 带进界栏竖线，改为左右不放宽），14 格裁决在修前修后都保留。
+
+## 不在 gold 的同批标注
+- 之矣 23 格：`char-groups/labels/zhiyi-shape-2026-11-29/`，之矣已移出形近字组（cv #2199），只备查。
+- 殿本 unified 按页重绑抽样 50 张：`char-groups/labels/unified-rebind-check-2026-11-29/`。
