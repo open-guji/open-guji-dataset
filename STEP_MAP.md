@@ -106,6 +106,7 @@
 | 4d 字组 | `group_decision` | [char-groups](char-groups) | 见 3b | 殿本 | 字组定向金标先从全唐文三组起步 |
 | 定字收尾 | `char_decide`（旧名 `seed_admit`） | [decide-bench/small](decide-bench) **主集** | 9,422 格 | 全唐文 004、史記 03、殿本 vol01 | 只跑第四步、关人裁；错放字必须为 0 |
 | | | [decide-bench/large](decide-bench) | 11,355 格 | 史記 01–02、全唐文 005、殿本 vol02、脉经 01 等 | 同上，大样本 |
+| 定字收尾 | `human_changed` 守卫 | [decide-bench/human-rulings/988g3f0wsu](decide-bench/human-rulings/988g3f0wsu)（v0.1.0） | 11,805 格 | 史記 01–42 册 | 人裁格最终字≠人裁字要 0；人裁非全对，见 README |
 | | | [rough-bench](rough-bench) | 972 格／196 页 | 殿本 | 粗校基准：送审率变化、新增错放必须为 0 |
 | 定字 gate | `decide_gate` | 无（事故回归例在 ai-team） | — | — | 缺：搬进本仓的回归分片 |
 
