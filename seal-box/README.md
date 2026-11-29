@@ -7,3 +7,6 @@ CV1，2026-11-28。评测：open-guji-cv `open_guji_cv/eval/seal_bench.py`。`ex
 ## 史記大印（11-29，CV1）
 `sj<册>:<页>` 40 方，来源 SJ 跑批线整理的册 yaml `params.seal_detect.overrides` 人核框（`ai-team domain/史記/bench取数-2026-11-29/史記大印清单.tsv`）。`stratum: wyg|big_seal`。
 **注意**：这些框本来就是书级 overrides，现跑 `seal_detect` 会整页以 overrides 为准，recall 必为 1，没意义。跑 bench 时要把 overrides 清空：运行层参数 `{"seal_detect":{"overrides":{}}}`。卷首第 2 页的印走 `stain_pages` 自动检出，不在这份里。
+
+## 全唐文（11-29，CV1）
+`qtw<册>:<页>` 17 页 32 框（005、030、060、090、120 册抽样），来源 QTW 书级 `seal_detect.overrides`，QTW 11-29 逐页核过：28 框准，补 120:3、120:87 各 1 框。`stratum: qtw|manual_seal`。其余页（全书 469 页 875 框）等 QTW 逐册核完再收（脚本 ai-team `domain/CV/脚本/qtw_seal_overrides_to_seal_box.py`）。bench 现跑同样要清空 overrides。
