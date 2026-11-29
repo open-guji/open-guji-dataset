@@ -1,6 +1,6 @@
 {
   "name": "cut-lattice",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "schema_version": 1,
   "description": "切分多备选（候选切线、挑路）评测集 v1.3：cut-bench 四本书现役切错的列与对照好列，金标切线经 Sheldon 人审确认（L2）；v1.2 加 L3 折线（polylines.jsonl，覆盖文件）；v1.3 史記 49 条直线金标按人审换成实际折线，score.py 加 --actual 按实际切线量",
   "created": "2026-11-25",
@@ -11,7 +11,7 @@
     "shiji": "史記 42（988g3f0wsu）",
     "dianben": "殿本 vol01（siku-zongmu）",
     "qtw": "全唐文 053（995ejelvk0）",
-    "maijing": "脉经 01（99k3i35yww）"
+    "maijing": "脉经 1（99k3i35yww；键里仍写 01，见 1.3.1）"
   },
   "coord": "lines[].page_ends＝raw_page_px@top-right（同 quad_page，[右端点, 左端点]，以此为准）；lines[].y_col＝列图 y（COLUMN_PX，只在 col_img_sha 对得上时直接用）",
   "splits": {
@@ -44,5 +44,8 @@
   "files": {
     "items.jsonl": "列与 L2 金标",
     "polylines.jsonl": "L3 折线（v1.2 起，按 key+track+k 覆盖对应 L2 线；v1.3 加 origin seam_ok 49 条）"
-  }
+  },
+  "changelog": [
+    "1.3.1（2026-11-29 CV2）：脉经 57 列 vol 01→1（统一册号位数），加 history；key（maijing:01:…）不改，与 polylines.jsonl 对键，打分按 vol 取产物"
+  ]
 }
