@@ -1,9 +1,9 @@
 {
   "name": "decide-bench/cell-state",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "schema_version": 1,
   "created": "2026-11-28",
-  "status": "起步（只有 char 与 non_char）",
+  "status": "起步（char、non_char、seal／occluded_char 人标 92 格）",
   "owner": "CV4",
   "sample_unit": "格",
   "books": {
@@ -21,7 +21,10 @@
     },
     "siku-zongmu": {
       "non_char": 38,
-      "char": 1114
+      "char": 1114,
+      "human_1129_seal": 16,
+      "human_1129_occluded_char": 52,
+      "human_1129_char": 24
     }
   },
   "label_origin_values": [
@@ -46,5 +49,12 @@
     }
   ],
   "random_vs_hard": "char 层是人裁定字的格（易格偏多）；non_char 层是人标的难例；两者都不是随机样本，不能估全册率",
-  "known_gaps": "无 seal／occluded／seg_bad／blank 金标；non_char 只有殿本 vol01、vol02，且无 bbox；史記、全唐文无 non_char。Sheldon 11-28 起标注暂停，补标等恢复后由 CV4 用 review-pages 做。"
+  "known_gaps": "无 seal／occluded／seg_bad／blank 金标；non_char 只有殿本 vol01、vol02，且无 bbox；史記、全唐文无 non_char。Sheldon 11-28 起标注暂停，补标等恢复后由 CV4 用 review-pages 做。",
+  "changelog": [
+    {
+      "version": "0.2.0",
+      "date": "2026-11-29",
+      "change": "殿本 vol01 追加 92 格人标（Sheldon，review-artifact 标注页，分层抽样）"
+    }
+  ]
 }

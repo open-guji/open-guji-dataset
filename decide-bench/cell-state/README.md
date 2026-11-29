@@ -19,3 +19,7 @@
 - 没有 seal／occluded／seg_bad／blank 的金标；史記、全唐文没有 non_char；non_char 无 bbox。
 - 11-28 起 Sheldon 定标注暂停，补标等恢复后用 guji-manager review-pages 做，由 CV4 负责。
 - 打分接入：`score.py` 现从 seed_admit evidence 反推 4c 漏字，待 4c 独立产物（cell_state）接上后读本分片的 `expected.state`。
+
+## 2026-11-29 人标补充（殿本 vol01，92 格）
+
+**版本 0.2.0。来源：Sheldon 本人在 review-artifact 标注页上逐格标注，2026-11-29，共 92 格；标注页由 CV4 出，卡片原件 cards.jsonl 与逐格结果 verdicts.jsonl 存 ai-team 项目文件 a24/4c-label-1129/。** 键：页号＋bbox（原图坐标、右上原点）＋页图 sha256（`anchor.source`），不随切分变；`cell_id` 仅供参考。`siku-zongmu/items.jsonl` 追加 92 条 `cs:h1129:*`（`expected.human_verdict`：ok→state=char，pressed→state=occluded_char（被印压但字可辨，算字），seal→seal）。分层抽样（印章 16 全收、遮挡 52 自 93、随机有字 24 自约 1,100，带 `stratum_weight`），不是随机样本。结果：机器 seal 16/16 对；机器 occluded 52/52 人认是被压但可辨的字（与 11-29 CV0 定的 covered 口径一致）；机器 char 24 格里 3 格人认为被压（漏检、不致漏字）；人标无切坏、无空白。史記、全唐文及 seg_bad／non_char 仍缺。
