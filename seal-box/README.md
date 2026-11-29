@@ -10,3 +10,6 @@ CV1，2026-11-28。评测：open-guji-cv `open_guji_cv/eval/seal_bench.py`。`ex
 
 ## 全唐文（11-29，CV1）
 `qtw<册>:<页>` 17 页 32 框（005、030、060、090、120 册抽样），来源 QTW 书级 `seal_detect.overrides`，QTW 11-29 逐页核过：28 框准，补 120:3、120:87 各 1 框。`stratum: qtw|manual_seal`。其余页（全书 469 页 875 框）等 QTW 逐册核完再收（脚本 ai-team `domain/CV/脚本/qtw_seal_overrides_to_seal_box.py`）。bench 现跑同样要清空 overrides。
+
+## 人核印章页（11-29，CV1）
+Sheldon 在标注页逐页核：殿本 14、脈經 9、汉书 9、无印对照 5，共 37 页（21 页有印、16 页无印），`stratum` 为 `keben|seal`、`mj|seal`、`wyg|seal`（无印页加 `_none`）。算法框原样接受或手改；覆盖原 vol01:1、mj01:3 两条 draft。脈經 mj01:1 算法判大印，人核无印（误报）；汉书 02:193 御印、脈經 mj05:5（5 方）为算法漏认或漏框的页。
