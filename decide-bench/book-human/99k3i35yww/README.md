@@ -1,0 +1,36 @@
+# decide-bench/book-human/99k3i35yww：《脉经》人标金标收存（v0.1.0）
+
+量的是 **3a 字形库匹配**和**定字收尾 `char_decide`**（字对不对），另带切分错标记（`seg`，给 2d／2e 参考）。只有《脉经》一部书（ws `99k3i35yww`，内阁文库藏明翻刻宋嘉定何大任本）。
+
+**来源与口径**：Sheldon 本人在 MJ 项目各张 Artifact 标注页上点的人裁（2026-11-18 至 11-29），以及这些标注回流进中心库后的人裁事件、人裁字形刻例。2026-11-29 按用户新规（金标当天进 dataset、键挂不随切分变的键）由 MJ 一次补存。**都不是随机样本**：快审页按「待审」「补字形例」挑格，只能比较算法、不能估全册错率。
+
+## 子目录
+
+| 目录 | 条数 | 稳定键 | 内容 |
+|---|---|---|---|
+| `v2-quick-1129/` | 40 | `(book=2, u)` | 第 2 册快审页（[artifact](https://claude.ai/artifact/78FBPdYTmadgTKSojM3W83)，`labels` 集合）当前快照：字 23、切分错 14、看不清 3。`raw-labels.jsonl` 是 42 条原件 |
+| `vol1-u/` | 1,558 | `(book=1, u)` | 中心库第 1 册人裁事件里带 u 的（`*~u` 迁移批＋网站校对票＋11-27 亲裁），同一 u 取最后一条；`source_events` 列出全部事件 |
+| `events-no-u/` | 2,084 | `patch_sha`（2,037）／仅旧格号（47） | 中心库无 u 的老人裁：第 2–6 册 11-18 快审与码位组（`H-cold-0N-1118q`、`H-cp-*`、`H-cpq-*`），加第 1 册没迁上 u 的 57 条 |
+| `glyph-human/` | 3,515 | `patch_sha` | 中心库本书字形库 `glyph_instances` 里 `label_status=human` 的刻例（字块图按 sha 存 R2） |
+| `artifact-only/` | 217 | 仅旧格号 | 标注页里有、但中心库人裁事件按格号找不到的标注：多是「不对」（`wrong` 77）、「切分错」（`seg` 51），以及 11-20 字形快审表 77 格整页确认（[QJtDPdiT…](https://claude.ai/artifact/QJtDPdiTn3i1S5Fh8Z8uhR)）没落事件 |
+| `artifacts-raw/` | 16 份 | — | 16 张标注页数据库原样导出（`index.json` 是每页文档数与回流对照）；`project-files/` 是项目文件夹里的码位页人审 143 格、聚类不对 69 格 |
+
+`build_core.py`、`build_art.py` 是生成脚本（读本机从中心库、Artifact 拉下的快照，不能直接重跑，留作口径说明）。
+
+## 字段与键
+
+- 统一信封：`id`、`anchor`、`input`、`expected`、`label_origin=human`、`stratum`、`status`、`source_events`／`source`、`history`。
+- `expected.verdict`：`char`／`confirm`（`char` 为人定的字）、`seg`／`seg_defect`（切分错，不给字）、`unclear`、`wrong`（人点「不对」，只知道机器字 `machine_char_rejected` 错）、`not_a_char`。
+- **u**：字格永久编号，**册内唯一**，配对一律按 `(book, u)`。`anchor.bbox_xywh` 是字格身份账 `boxes`（cord 空间，左上原点，`[x,y,w,h]`），`ledger_row` 是取框那一行账，`key_now` 是取数时的现行格号，只作参考。
+- **patch_sha**：入库字块图的 sha256，不随切分变；对现行格要重新比字块或 IoU。
+- 第 1–6 册旧格号的册号是两位旧写法（`01`…`06`）；11-27 起册名改为 `1`、`2`…（第 2 册重切后格号也变了），所以旧格号不能直接对现行格。
+
+## status
+
+- `v2-quick-1129`：29 格 `uncertain`。其中 27 格是 19:4x UTC 换图（官方 crop）后标注页加了「图已更正，请复核」，Sheldon 可能还在复核；另 3 格「看不清」。**下一版按最新标注追加，不改本版已有行**。19:11:12b（u 18435）此后被钉子切分作废（`u_status=retired`），标的是「切分错」。
+- `events-no-u` 47 条、`artifact-only` 全部：只有旧格号，`stale`，等第 2–6 册有身份账后按字块或 IoU 补 u。
+- 第 2 册快审这 40 格**还没回流进中心库人裁事件**（库里册 2 没有 human 事件），回流由第 2 册线程做。
+
+## 版本
+
+- 0.1.0（2026-11-29）：首版，MJ 收存。
