@@ -40,3 +40,7 @@
 ## 不在 gold 的同批标注
 - 之矣 23 格：`char-groups/labels/zhiyi-shape-2026-11-29/`，之矣已移出形近字组（cv #2199），只备查。
 - 殿本 unified 按页重绑抽样 50 张：`char-groups/labels/unified-rebind-check-2026-11-29/`。
+## 全唐文 ci 刺剌 全量网格 480 格（字形线，Sheldon 人裁，2026-11-24 标、11-29 入）
+- 并入 `ci/items.jsonl`（与 CV3 抽样 50 格重叠的 38 格字一致，不重复）：全唐文 003–030 册里 剌（19）、刺（461）**全部 480 格**，Sheldon 在聚类网格页逐格确认，464 格＝格下标的字，16 格不对（剌刺二选一，改成对方字：13 刺→剌、3 剌→刺）。`stratum=全量网格`、`stratum_weight=1.0`（全量，不是抽样），`silver` 是格上原标的字。
+- `u` 来自 `guji uid table <册>`（旧格号→u，全唐文已有 u 账）；cell 仍保留作人读。
+- 原始标注 JSON：QTW 项目共享盘 `qtw-tools/异体组刻形-5a-1124/剌刺-Sheldon网格标注-480格.json`（ok／bad／bad_to）。
