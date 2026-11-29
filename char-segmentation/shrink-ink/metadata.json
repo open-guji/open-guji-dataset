@@ -20,6 +20,6 @@
   "build": "cv open_guji_cv/eval/cut_ink.py build（seed 1128）",
   "scorer": "cv open_guji_cv/eval/cut_frame.py --junk-tol 6",
   "changelog": [
-    "0.2.0（2026-11-29 CV2）：①Sheldon 人看 69 格（现切框与金标不一致 40、框外丢墨点 28 等可疑 59＋对照 10），坏 1：shiji:42:102:2:19「歷」金标圈进上字「之」的尾笔（cut-bench 该列只核到字数，格界偏高），改框 status fixed；其余 68 格 tags reviewed_1129。②加朱楓林集 152 格（cut_ink build --books mbj）"
+    "0.2.0（2026-11-29 CV2）：①Sheldon 人看 69 格（现切框与金标不一致 40、框外丢墨点 28 等可疑 59＋对照 10），坏 1：shiji:42:102:2:19「歷」金标圈进上字「之」的尾笔（cut-bench 该列只核到字数，格界偏高），改框 status fixed（Sheldon 11-29 确认）；其余 68 格 tags reviewed_1129。②加朱楓林集 152 格（cut_ink build --books mbj）"
   ]
 }
