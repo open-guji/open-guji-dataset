@@ -87,6 +87,7 @@
 | | | [glyph-near/bench3b](glyph-near/bench3b) | 6 册 162,710 格（触发冻图 9,614） | 全唐文、史記、殿本 | 3b 整体：各组触发量、覆盖率、方法间一致率、准确率／弃权、ECE、耗时；每书 test＋fit 两册，fit 册给临时校准按册留出 |
 | 3c 按图候选 | `glyph_candidate` | [char-candidates](char-candidates) **主集** | 7,873 | 殿本 4,206、全唐文 2,162、史記 1,505 | 甲层前 1、前 50 命中；4b 也用 |
 | | | [human-review/qtw-995ejelvk0](human-review/qtw-995ejelvk0) v1 | 1,844（active 1,783） | 全唐文 | Sheldon 人审页定字金标，按 u＋页图坐标＋页图 sha 挂锚；快审页与逐格卡分层报；3c/4b 可读 |
+| | | [human-review/qtw-995ejelvk0-pairs](human-review/qtw-995ejelvk0-pairs) v1 | 1,479 | 全唐文 | Sheldon 字对人标（形近／异体：隷隸、寇𡨥、遙遥、望朢 等），按 (册, u) 挂锚，口径按刻形；3b 分类器训练与验收可读 |
 | （旧）生僻字候选 | `rare_candidates` | [rare-char](rare-char)、[rare-char/qtw-995ejelvk0](rare-char/qtw-995ejelvk0) | 21／69 | 殿本、全唐文 | 退役中，读口改读 3c |
 | 3d 其他特征 | `cell_traits` | 无 | — | — | 缺金标 |
 | 3e 看图大模型 | `glyph_vis` | 无 | — | — | 缺触发量、答对率的金标 |
