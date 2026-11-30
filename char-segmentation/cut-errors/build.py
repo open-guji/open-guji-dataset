@@ -42,6 +42,12 @@ for r in rd(f):
     pos = True if (not human or "真切分问题" in r["备注"]) else None
     add("hanshu", r["book_id"], r["册"], r["页"], r["列"], slot_of(r["格号"]), r["u"], "cell", r["错误类型"], r["来源"],
         "Sheldon" if human else "WYG", human, pos, note=r["备注"], raw=f)
+# 史記（SJ）
+f = "史記-切分错误正例.tsv"
+for r in rd(f):
+    human = "human" in r["标注者"]
+    add("shiji", "988g3f0wsu", r["册"], r["页"], r["列"], slot_of(r["格号"]) if r["格号"] else None, r["u"], "cell" if r["格号"] else "col",
+        r["错误类型"], r["来源"], "Sheldon／网站读者" if human else "SJ", human, True, note=r["备注"], raw=f)
 for o in out:
     o["id"] = f"{o['book']}:{o['vol']}:{o['page']}:{o['col']}" + (f":{o['slot']}" if o["slot"] else "") + "#" + hashlib.sha1((o["source"] or "").encode()).hexdigest()[:6]
 seen = {}
