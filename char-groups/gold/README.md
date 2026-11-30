@@ -54,3 +54,10 @@
 | dt 大太 | 全唐文 031（dev）／046（test） | 50（大 22、太 20、其他 8） | 42/42 | 图用 bench3b 冻结 char_patch |
 - 「看不清」记 `char: null`、`status: uncertain`，不进准确率。「其他」类 `char` 记「其他」（页上没让写实际字）。
 - 卡与原始点选：ai-team `domain/CV/CV3/标注页-2026-11-29/`；成员格数：rr 八 10、guan 宫 9（差 1 到 10）。
+
+## 补准入：dt 大太、guan 官宫（CV3 补准入标注页，Sheldon 人裁，2026-11-30 入，v1.1）
+- 为凑够正式校准表准入（每组 test ≥30、成员各 ≥10）补标，行 `version: v1.1`，原 v1 行一个没改。
+- dt：全唐文 046 补 12 格（大 6、太 6），全部 `split: test`；dt 共 62 格，test 组内 40（大 20、太 20）。
+- guan：殿本 06 补 7 格（官 4、宫 3），`split: test`。06 是 bench3b 的 fit 册，这 7 格拟合时排除、只进 test；guan 共 47 格，test 组内 36（宫 12、官 24）。
+- 19 格人裁与银标（seed_admit）全一致；图用 bench3b 冻结图（dt 046 char_patch、guan vol06 原图块 r.png），已排除已在 gold 里的格。
+- 卡、出页脚本与原始点选：ai-team `domain/CV/CV3/标注页-2026-11-30/`。
