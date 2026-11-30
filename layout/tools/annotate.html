@@ -25,6 +25,7 @@ aside h4{margin:12px 0 6px;font-size:13px;color:var(--mute);font-weight:600}.row
  <button data-mode="new" title="依次点线上的点，Enter 或双击结束">新线</button>
  <button data-mode="gap" title="选中一条线后，点断口的起止两处">断口</button>
  <button id="fit">适应窗口</button>
+ <button id="pm" title="触屏：开着才能拖动画面，关着只拖线和点">平移</button>
  <button id="simp" title="把近乎直线的折线化简成少数几个点（容差 1.5px），拐点保留">简化折点</button>
  <button id="done" class="pri">标完 ✓</button><button id="export">导出 items.jsonl</button>
  <span id="msg"></span>
@@ -111,7 +112,7 @@ function redraw(){
     ctx.setLineDash([]);ctx.beginPath();ln.pts.forEach((p,k)=>{const [x,y]=toS(p[0],p[1]);k?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
     if(dashGaps&&ln.gaps)for(const g of ln.gaps){ctx.strokeStyle="#ffb300";ctx.lineWidth=5;ctx.globalAlpha=.7;ctx.beginPath();
       const ys=[g[0],g[1]];const xs=ys.map(y=>xAt(ln.pts,y));const a=toS(xs[0],ys[0]),b=toS(xs[1],ys[1]);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.globalAlpha=1}
-    if(selected){ctx.fillStyle=col;ln.pts.forEach((p,k)=>{const [x,y]=toS(p[0],p[1]);ctx.beginPath();ctx.arc(x,y,k===sel.pt?7:5,0,7);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=1.5;ctx.setLineDash([]);ctx.stroke()})}};
+    if(selected){ctx.fillStyle=col;ln.pts.forEach((p,k)=>{const [x,y]=toS(p[0],p[1]);ctx.beginPath();ctx.arc(x,y,k===sel.pt?PTR+2:PTR,0,7);ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=1.5;ctx.setLineDash([]);ctx.stroke()})}};
   lines().forEach((l,i)=>draw(l,l.state==="intact"||!l.state?"#e53935":l.state==="faint"?"#fb8c00":"#8e24aa",sel.kind==="v"&&sel.i===i,true));
   draw(cur.doc.top,"#1e88e5",sel.kind==="t");draw(cur.doc.bottom,"#1e88e5",sel.kind==="b");
   SIDES.forEach(s=>{const f=(cur.doc.frame||{})[s];if(f&&f.kind==="double")draw(f.outer,"#2e7d32",sel.kind==="o"&&sel.i===s)});
@@ -119,21 +120,23 @@ function redraw(){
 }
 function xAt(pts,y){const q=[...pts].sort((a,b)=>a[1]-b[1]);if(y<=q[0][1])return q[0][0];for(let k=1;k<q.length;k++){if(y<=q[k][1]){const t=(y-q[k-1][1])/((q[k][1]-q[k-1][1])||1);return q[k-1][0]+t*(q[k][0]-q[k-1][0])}}return q[q.length-1][0]}
 function segDist(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy||1;let t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L;t=Math.max(0,Math.min(1,t));return[Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy),t]}
-function hitLine(dp){let best=null;const test=(ln,kind,i)=>{if(!ln||!ln.pts)return;for(let k=1;k<ln.pts.length;k++){const[d,t]=segDist(dp,ln.pts[k-1],ln.pts[k]);if(d*view.s<9&&(!best||d<best.d))best={d,kind,i,seg:k,t}}};
+function hitLine(dp){let best=null;const test=(ln,kind,i)=>{if(!ln||!ln.pts)return;for(let k=1;k<ln.pts.length;k++){const[d,t]=segDist(dp,ln.pts[k-1],ln.pts[k]);if(d*view.s<HITL&&(!best||d<best.d))best={d,kind,i,seg:k,t}}};
   lines().forEach((l,i)=>test(l,"v",i));test(cur.doc.top,"t",0);test(cur.doc.bottom,"b",0);SIDES.forEach(s=>{const f=(cur.doc.frame||{})[s];if(f&&f.kind==="double")test(f.outer,"o",s)});return best}
-function hitPt(dp){const ln=target();if(!ln)return-1;for(let k=0;k<ln.pts.length;k++){if(Math.hypot((ln.pts[k][0]-dp[0])*view.s,(ln.pts[k][1]-dp[1])*view.s)<9)return k}return-1}
-let pan=null;
+function hitPt(dp){const ln=target();if(!ln)return-1;let bk=-1,bd=HITP;for(let k=0;k<ln.pts.length;k++){const d=Math.hypot((ln.pts[k][0]-dp[0])*view.s,(ln.pts[k][1]-dp[1])*view.s);if(d<bd){bd=d;bk=k}}return bk}
+function hitAnyPt(dp){let best=null,bd=HITP;const chk=(ln,kind,i)=>{if(!ln||!ln.pts)return;ln.pts.forEach((q,k)=>{const d=Math.hypot((q[0]-dp[0])*view.s,(q[1]-dp[1])*view.s);if(d<bd){bd=d;best={kind,i,k}}})};lines().forEach((l,i)=>chk(l,"v",i));chk(cur.doc.top,"t",0);chk(cur.doc.bottom,"b",0);SIDES.forEach(s=>{const f=(cur.doc.frame||{})[s];if(f&&f.kind==="double")chk(f.outer,"o",s)});return best}
+let pan=null,panMode=false;const COARSE=matchMedia("(pointer:coarse)").matches;const HITP=COARSE?26:18,HITL=COARSE?22:12,PTR=COARSE?11:5; // 触屏：命中区放大、一触即拖、空白处不平移（点「平移」才平移）
 cv.addEventListener("pointerdown",e=>{const r=cv.getBoundingClientRect(),sp=[e.clientX-r.left,e.clientY-r.top],dp=toD(...sp);cv.setPointerCapture(e.pointerId);
   if(mode==="new"){newPts.push(dp);redraw();return}
   if(mode==="gap"){const ln=target();if(!ln||sel.kind!=="v"){say("先选一条竖线",true);return}
     if(gapStart==null){gapStart=dp[1];say("再点断口的另一端")}else{const g=[Math.min(gapStart,dp[1]),Math.max(gapStart,dp[1])];ln.gaps=(ln.gaps||[]).concat([g]);if(ln.state==="intact")ln.state="broken";gapStart=null;save();side();redraw();say("已加断口")}return}
+  e.preventDefault();const any=(mode==="sel"&&!e.altKey&&!panMode)?hitAnyPt(dp):null;if(any&&!(any.kind===sel.kind&&any.i===sel.i)){sel={kind:any.kind,i:any.i,pt:any.k};side()}
   const k=hitPt(dp);
   if(k>=0){if(e.altKey){target().pts.splice(k,1);sel.pt=-1;save();redraw();side();return}sel.pt=k;drag={k};redraw();return}
   const h=hitLine(dp);
   if(h){if(e.shiftKey&&h.kind===sel.kind&&h.i===sel.i){const ln=target();ln.pts.splice(h.seg,0,[+(ln.pts[h.seg-1][0]+h.t*(ln.pts[h.seg][0]-ln.pts[h.seg-1][0])).toFixed(1),+(ln.pts[h.seg-1][1]+h.t*(ln.pts[h.seg][1]-ln.pts[h.seg-1][1])).toFixed(1)]);sel.pt=h.seg;save();redraw();return}
     sel={kind:h.kind,i:h.i,pt:-1};side();redraw();return}
-  pan={x:e.clientX,y:e.clientY,ox:view.ox,oy:view.oy}});
-cv.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();
+  if(panMode||!COARSE)pan={x:e.clientX,y:e.clientY,ox:view.ox,oy:view.oy}});
+cv.addEventListener("pointermove",e=>{if(drag||pan)e.preventDefault();const r=cv.getBoundingClientRect();
   if(drag){const dp=toD(e.clientX-r.left,e.clientY-r.top),ln=target();ln.pts[drag.k]=[+dp[0].toFixed(1),+dp[1].toFixed(1)];redraw()}
   else if(pan){view.ox=pan.ox+e.clientX-pan.x;view.oy=pan.oy+e.clientY-pan.y;redraw()}});
 cv.addEventListener("pointerup",()=>{if(drag){save();drag=null}pan=null});
@@ -147,6 +150,7 @@ document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>setMode(b.data
 addEventListener("keydown",e=>{if(!pack||e.target.tagName==="INPUT"||e.target.tagName==="SELECT")return;
   if(e.key==="ArrowRight")open(idx+1);else if(e.key==="ArrowLeft")open(idx-1);else if(e.key==="Enter"&&mode==="new")finishNew();else if(e.key==="Escape")setMode("sel");
   else if((e.key==="Delete"||e.key==="Backspace")&&sel.pt>=0){const ln=target();if(ln&&ln.pts.length>2){ln.pts.splice(sel.pt,1);sel.pt=-1;save();redraw()}}});
+$("#pm").onclick=()=>{panMode=!panMode;$("#pm").classList.toggle("on",panMode);say(panMode?"平移开：拖空白处移动画面":"平移关：拖线和点")};
 $("#prev").onclick=()=>open(idx-1);$("#next").onclick=()=>open(idx+1);$("#fit").onclick=fit;$("#simp").onclick=()=>{simplifyDoc(cur.doc);sel.pt=-1;save();side();redraw();say("已简化折点")};
 $("#done").onclick=()=>{if(!cur.done){const p=problems();if(p.length&&!confirm("有问题：\n"+p.join("\n")+"\n仍要标完吗？"))return}cur.done=!cur.done;save();head();side();if(cur.done)open(idx+1)};
 function problems(){const o=[];const L=cur.doc.vlines;L.forEach((l,i)=>{if((l.state==="broken"||l.state==="inferred")&&!(l.gaps&&l.gaps.length))o.push(`第${i+1}条线状态为${STN[l.state]}，没标断口`)});
