@@ -1,6 +1,6 @@
 {
   "name": "shrink-ink",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "schema_version": 1,
   "description": "2e 字框压缩护栏：史記 42、全唐文 053、朱楓林集册 1 列中干净字（无连通域跨格界）的字身墨框，量 cell_shrink 紧框切笔／带渣。",
   "created": "2026-11-28",
@@ -22,6 +22,7 @@
   "scorer": "cv open_guji_cv/eval/cut_frame.py --junk-tol 6",
   "changelog": [
     "0.2.0（2026-11-29 CV2）：①Sheldon 人看 69 格（现切框与金标不一致 40、框外丢墨点 28 等可疑 59＋对照 10），坏 1：shiji:42:102:2:19「歷」金标圈进上字「之」的尾笔（cut-bench 该列只核到字数，格界偏高），改框 status fixed（Sheldon 11-29 确认）；其余 68 格 tags reviewed_1129。②加朱楓林集 152 格（cut_ink build --books mbj）",
-    "0.3.0（2026-11-29 CV2）：加汉书 150 格（cut_ink build --books hanshu，seed 1128，取自 cut-bench/hanshu 人核列；2d 坏的 9 列不在内）。Sheldon 11-29 人看 60 卡（汉书 49＋朱楓林集 11；mine_ink.py 挑的可疑 52＋对照 8）全对，tags reviewed_1129b。"
+    "0.3.0（2026-11-29 CV2）：加汉书 150 格（cut_ink build --books hanshu，seed 1128，取自 cut-bench/hanshu 人核列；2d 坏的 9 列不在内）。Sheldon 11-29 人看 60 卡（汉书 49＋朱楓林集 11；mine_ink.py 挑的可疑 52＋对照 8）全对，tags reviewed_1129b。",
+    "0.3.1（2026-11-30 CV2，CV0 定）：右上坐标 x 统一按产物口径 W−1−x（原派生用 W−x，比产物 bbox_page 整体偏 1px）：603 格 tight 的 x0、x1 各减 1；y、quad 不动（quad 沿 cut-bench 口径）。cv eval/cut_ink.py 派生同步改。"
   ]
 }
