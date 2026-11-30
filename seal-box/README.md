@@ -22,3 +22,6 @@ Sheldon 在「印章漏认复核」标注页核了 15 页（27 页里点过的�
 
 ## 汉书 hs26 两处修正（11-30，CV1）
 hs26:2 原标整页大 stain 为误框（图上只有右侧淡影，无实线印，CV0 11-30 定），改「无印」；新增 hs26:169（卷四十首页大印，整册扫描 big_seal 检出，CV1 看图核）。原图 /mnt/project-files/hanshu/hs26_p2.png、hs26_p169.png，sha 见条目 anchor。
+
+## 全唐文撤 cover 的卷末藏书印页（11-30，CV1）
+61 页（册 001–003、031、061–119，状态已推），每页左下角一方斑驳小印（003:102 上下叠两方）。框来自 QTW 册 yaml `seal_detect.overrides`（rev 1879440，QTW 人量），CV1 逐页看图核过全部贴合。001:46、001:50 看图无印，未收。现行 `seal_detect`（清空 overrides）这 61 页一方都认不出（模板分 0.11–0.15 < 0.25），所以跑 bench 同样要清空 overrides。032–060 的 18 页等 QTW 推完再收。stratum `qtw|cover_removed`。
