@@ -113,6 +113,7 @@
 | 定字收尾 | `char_decide`（旧名 `seed_admit`） | [decide-bench/small](decide-bench) **主集** | 9,422 格 | 全唐文 004、史記 03、殿本 vol01 | 只跑第四步、关人裁；错放字必须为 0 |
 | | | [decide-bench/large](decide-bench) | 11,355 格 | 史記 01–02、全唐文 005、殿本 vol02、脉经 01 等 | 同上，大样本 |
 | 定字收尾 | `human_changed` 守卫 | [decide-bench/human-rulings/988g3f0wsu](decide-bench/human-rulings/988g3f0wsu)（v0.1.0） | 11,805 格 | 史記 01–42 册 | 人裁格最终字≠人裁字要 0；人裁非全对，见 README |
+| 定字收尾 | 终审试点人裁金标 | [decide-bench/human-gold-1130](decide-bench/human-gold-1130)（v1.0.0，Sheldon 人裁） | 82 格（殿本 69、全唐文嗚 13） | 殿本 vol12–98、全唐文 006–040 | 终审试点 44＋文意只读 v2 25＋嗚 pilot 13；挂 u／页图 sha＋bbox；评测跳过 stale／送审 |
 | 定字收尾 | 刻形对放宽抽样 | [decide-bench/carve-pair-audit/988g3f0wsu](decide-bench/carve-pair-audit/988g3f0wsu)（v0.1.0，银标） | 50 格（命中 1,066） | 史記 03／24／34 | 放行字对不对；错 0、存疑 1 |
 | | AI 放行 | [decide-bench/ai-release/988g3f0wsu](decide-bench/ai-release/988g3f0wsu)（v0.1.0，银标） | 27 格 | 史記 | AI 两路盲读放行门槛 |
 | 3a 字形库匹配 | 库例贴错图核查 | [glyph-match/library-misattach/988g3f0wsu](glyph-match/library-misattach/988g3f0wsu)（v0.1.0） | 2,833 库例 | 史記 | 贴错 4、存疑 7 |
