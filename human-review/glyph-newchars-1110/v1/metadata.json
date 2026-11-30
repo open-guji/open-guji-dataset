@@ -1,0 +1,28 @@
+{
+ "name": "human-review/glyph-newchars-1110",
+ "version": "1.0.0",
+ "schema_version": 1,
+ "created": "2026-11-30",
+ "description": "殿本 少见字／新字入库人裁：冇→有（文意）、壎、棲/栖 分开、垂→埀，Sheldon 11-09／11-10 看图裁定",
+ "total_samples": 30,
+ "sample_unit": "字格",
+ "label_origin_counts": {
+  "human": 30
+ },
+ "expected_char_counts": {
+  "埀": 3,
+  "有": 12,
+  "壎": 2,
+  "棲": 4,
+  "栖": 9
+ },
+ "labeler": "Sheldon",
+ "date": "2026-11-09 ~ 2026-11-10",
+ "via": "events:ZM-newchars-20261110,ZM-qi-20261110,ZM-chui2zhui-20261109（中心库 feedback/events）；看图页 artifact:Q3MHJe1gHX5kucNhAU9EBJ（db 集合 newchars）",
+ "anchor": "(book,vol,u)＋page_sha256＋bbox_page",
+ "book_text_snapshot": "身份账 feedback/uid（中心库 2026-11-30 拉取）＋现行 main 包 cv0.7.116 rename",
+ "consumers": [
+  "殿本字形库入库／库文一致核对（ZM 字形库线）；形近字、新字验收"
+ ],
+ "build_command": "python scripts/build_zm_glyph_review.py human-review/glyph-newchars-1110/v1（读 source/，只做格式整理）"
+}

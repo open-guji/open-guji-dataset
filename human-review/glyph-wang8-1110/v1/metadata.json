@@ -1,0 +1,24 @@
+{
+ "name": "human-review/glyph-wang8-1110",
+ "version": "1.0.0",
+ "schema_version": 1,
+ "created": "2026-11-30",
+ "description": "殿本 妄/𡚶 库首位与整理本分歧格人裁：8 格，Sheldon 11-10 全选整理本放行字「妄」",
+ "total_samples": 8,
+ "sample_unit": "字格",
+ "label_origin_counts": {
+  "human": 8
+ },
+ "expected_char_counts": {
+  "妄": 8
+ },
+ "labeler": "Sheldon",
+ "date": "2026-11-10",
+ "via": "artifact:VGf6rS2G4YKm6ARD9Kvnwe（db 集合 wang8，页内存的点选 2026-11-30 读回）",
+ "anchor": "(book,vol,u)＋page_sha256＋bbox_page",
+ "book_text_snapshot": "身份账 feedback/uid（中心库 2026-11-30 拉取）＋现行 main 包 cv0.7.116 rename",
+ "consumers": [
+  "殿本字形库入库／库文一致核对（ZM 字形库线）；形近字、新字验收"
+ ],
+ "build_command": "python scripts/build_zm_glyph_review.py human-review/glyph-wang8-1110/v1（读 source/，只做格式整理）"
+}
