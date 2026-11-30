@@ -10,7 +10,7 @@
 ## 数量（`counts.json`）
 | 书 | 格 | 列 | 说明 |
 |---|---|---|---|
-| 全唐文（qtw） | 100 正例＋44 难负例 | 50 | 难负例＝Sheldon 点了「切分有问题」，切分线看图判切分是对的（`positive: false`） |
+| 全唐文（qtw） | 101 正例＋44 难负例 | 247 | 难负例＝Sheldon 点了「切分有问题」，切分线看图判切分是对的（`positive: false`） |
 | 脉经（maijing） | 108（其中 68 是旧格号，`status: stale`） | 149 | 列里 80 是人钉列（第 1 册部分经 Sheldon 认可，第 2 册 MJ 看图定），69 是 seg check 机器筛出、没人核（`human_verified: false`） |
 | 朱楓林集（mbj） | 46（17 格 stale） | — | 带原图 bbox |
 | 史記（shiji） | 53 | 449 | 人（Sheldon、网站读者）点出的 52 列；其余是 SJ 看图定框的钉子列（`human_verified: false`，较可信但不是人直接点的）。钉子修好后现行主包已切对，量召回要用修复前的产物（旧主包 cv0.7.112） |
@@ -26,7 +26,7 @@
 
 ## 来源
 `raw/` 是各书线交来的原表与它们自己的说明、生成脚本（原样保留）：
-- 全唐文：QTW 11-30 第一版（中心库 seg_defect 事件、字形库自检、层 2 标注页、切分根因台账）。
+- 全唐文：QTW 11-30 第二版（并进切分线清单）（中心库 seg_defect 事件、字形库自检、层 2 标注页、切分根因台账）。
 - 脉经：MJ 11-30（dataset #159、#206 的快审与人裁，中心库 manual-cells 钉子，第 2 册现行 main 的 seg check）。
 - 朱楓林集：MBJ 11-30（`decide-bench/book-human/98y6h42f41` v0.1.0＋书仓 structure.tsv）。
 - 史記：SJ 11-30（网站 seg_defect 事件与待审票、manual-cells 钉子 448 列、touching-cuts；钉子列的正确格框在中心库 manual-cells）。
@@ -34,4 +34,4 @@
 归一脚本 `build.py`。
 
 ## 版本
-- 0.1.0（2026-11-30，CV2）：五书 1070 条首版。
+- 0.1.0（2026-11-30，CV2）：五书 1268 条首版。
