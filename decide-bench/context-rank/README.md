@@ -28,6 +28,21 @@
 - `input.freeze` 存冻结时 3a 候选和 context_decide 排序，只供对照和复现抽样，评分不读。
 - 评测须关人裁；context_rank 要打开（`context_rank.enabled=true`），`bench.yaml` 已写；跑时要 SIKU-BERT 权重（HF 缓存或联网），每页约 15–30 秒。
 
+## 基线（2026-11-30，cv dev 6f720af＋decide-rank，w=0.005，SIKU-BERT；`baseline.json`）
+
+| 指标（按 stratum_weight 加权） | 值 |
+|---|---|
+| `b4_rank_top1`（重排首选对率，主指标） | **79.5%** |
+| `b4_img_top1`（只看图首选，对照） | 76.6% |
+| `b4_rank_gain` | +2.9 点 |
+| `b4_rank_top1_fixable`（可救层救回率；只看图 0.2%） | 44.1%（01 46.8／02 37.1／03 47.6） |
+| `b4_rank_harm`（对照层原本对的被挤掉） | 3.0%（18／600） |
+| `b4_rank_top1_outpool`（池外，补字不在 context_rank 内） | 0% |
+| `b4_rank_ran_rate`（真排了的格） | 92.8%（没排的多是 3a 首位已与参校本一致，首选取 3a 首位） |
+| `b4_rank_missing` | 4（绑不上） |
+
+三册同口径，差别不大（01 78.8／02 77.9／03 81.3）。
+
 ## 已知缺口
 - 只有史記（文渊阁写本）；全唐文、殿本、脉经待补（殿本 vol01 有 context-correction 金标但口径是 n-gram，另见 `context-correction/`）。
 - 冻结包 3a 候选有偏（写本字形库当时的状态），fixable 层的大小随 3a 变好会缩小；换冻结包要重建集（脚本带种子，可复现）。

@@ -1,0 +1,44 @@
+{
+ "bench": "decide-rank",
+ "gold_version": "0.1.0",
+ "date": "2026-11-30",
+ "cv": "dev 6f720af（含 decide-rank，cv PR 待合）",
+ "setup": "冻结包同 small/large；context_rank.enabled=true、w=0.005、SIKU-BERT；评测关人裁；4 路分片并行约 50 分钟",
+ "metrics": {
+  "b4_rank_n": 1639,
+  "b4_rank_missing": 4,
+  "b4_rank_top1": 0.7946,
+  "b4_img_top1": 0.7661,
+  "b4_rank_top1_fixable": 0.4414,
+  "b4_img_top1_fixable": 0.0023,
+  "b4_rank_top1_kept": 0.9698,
+  "b4_rank_top1_outpool": 0.0,
+  "b4_rank_harm": 0.0302,
+  "b4_rank_harm_n": 18,
+  "b4_rank_ran_rate": 0.9278,
+  "b4_rank_gain": 0.0285,
+  "b4_rank_by_vol": {
+   "01": {
+    "n": 549,
+    "top1": 0.7882,
+    "img_top1": 0.7507,
+    "fixable": 0.4682,
+    "harm": 0.03
+   },
+   "02": {
+    "n": 522,
+    "top1": 0.7785,
+    "img_top1": 0.7584,
+    "fixable": 0.3713,
+    "harm": 0.03
+   },
+   "03": {
+    "n": 564,
+    "top1": 0.8128,
+    "img_top1": 0.7848,
+    "fixable": 0.4763,
+    "harm": 0.0305
+   }
+  }
+ }
+}
