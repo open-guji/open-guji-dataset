@@ -3,7 +3,7 @@
 归属：CV2（切字研究 Q1「补金标缺口」，2026-11-30）。给出口闸 `cut_gate` 和切分问题检测量**召回**用：这些格、列是人看过并判为切分有错的，检测函数应当报得出来。
 
 ## 这份集子是什么、不是什么
-- 是：各书线（QTW、MJ、MBJ、WYG、SJ）把手头已有的人标切分错汇到一处，CV2 归一成一张表。**只整理已有标注，没有新标。**
+- 是：各书线（QTW、MJ、MBJ、WYG、SJ、ZM）把手头已有的人标切分错汇到一处，CV2 归一成一张表。**只整理已有标注，没有新标。**
 - 不是：切分金标。这里只知道「这格／这列切错了」，不知道正确切法。正确切法的金标在 `cut-bench`（整列）、`cut-lattice`（逐线）。
 - 不是随机样本：都是人在快审页、网站、根因排查里碰到并标出的错，不能拿来估整册错误率，也量不了精度。
 
@@ -15,11 +15,12 @@
 | 朱楓林集（mbj） | 46（17 格 stale） | — | 带原图 bbox |
 | 史記（shiji） | 53 | 449 | 人（Sheldon、网站读者）点出的 52 列；其余是 SJ 看图定框的钉子列（`human_verified: false`，较可信但不是人直接点的）。钉子修好后现行主包已切对，量召回要用修复前的产物（旧主包 cv0.7.112） |
 | 汉书（hanshu） | 71 | — | 38 格是快审页「字形标错」，未必是切分错（`positive: null`，未定）；18 格是 WYG 叠图复核、已用钉子修的（`human_verified: false`，带错误类型） |
+| 殿本（dianben） | 见右 | 见右 | 共 1057 条，都是中心库人裁（手切格、字块质量、挪线、改格数）。**921 条 stale**：页号是 10-27 换图源前的旧页号，对现图不对应，只能看类型分布；能直接用的是 active 117 条＋Book 点名的 8 列（现包是否仍错由 ZM 另核）；retired 6、根因台账 5（`human_verified: false`） |
 
 计召回时的缺省口径：`positive == true` 且 `human_verified == true` 且 `status == "active"`。
 
 ## 字段（items.jsonl 一行一条）
-`id`、`book`（短名）、`book_id`、`vol`、`page`、`col`、`slot`（格级才有，含 a／b）、`u`（字格永久编号，有才填）、`granularity`（cell／col）、`error_type`（来源给的粗分或根因描述，多数为空）、`positive`（true／false／null）、`human_verified`、`labeler`、`status`（active／stale：stale＝标注时的格号来自更早的切分，现在只能按页、列粗对）、`bbox_page`（raw_page_px@top-right，朱楓林集有）、`source`、`note`、`raw_file`。
+`id`、`book`（短名）、`book_id`、`vol`、`page`、`col`、`slot`（格级才有，含 a／b）、`u`（字格永久编号，有才填）、`granularity`（cell／col）、`error_type`（来源给的粗分或根因描述，多数为空）、`positive`（true／false／null）、`human_verified`、`labeler`、`status`（active／stale／retired：stale＝标注时的格号来自更早的切分，现在只能按页、列粗对）、`bbox_page`（raw_page_px@top-right，朱楓林集有）、`source`、`note`、`raw_file`。
 
 ## 键的局限
 多数条目只有「册:页:列:格号」，格号随重切会变；没有页图 sha。用的时候按 册＋页＋列 对到列，格级再用 u 或 bbox 对。补稳定锚（页图 sha＋bbox）是下一版的事：全唐文的 bbox 在中心库人裁事件 `target.anchor` 里，脉经、汉书要按当时的产物包反查。
@@ -30,8 +31,9 @@
 - 脉经：MJ 11-30（dataset #159、#206 的快审与人裁，中心库 manual-cells 钉子，第 2 册现行 main 的 seg check）。
 - 朱楓林集：MBJ 11-30（`decide-bench/book-human/98y6h42f41` v0.1.0＋书仓 structure.tsv）。
 - 史記：SJ 11-30（网站 seg_defect 事件与待审票、manual-cells 钉子 448 列、touching-cuts；钉子列的正确格框在中心库 manual-cells）。
+- 殿本：ZM 11-30（中心库 verdicts 的 manual-cells、instances、touching-cuts、column-slots，切分根因台账，Book 点名 8 列；没含网站读者切分票）。
 - 汉书：WYG 11-30（快审页 698wF3、W3u1 的点选，叠图复核）。
 归一脚本 `build.py`。
 
 ## 版本
-- 0.1.0（2026-11-30，CV2）：五书 1268 条首版。
+- 0.1.0（2026-11-30，CV2）：六书 2325 条首版（五书 1268＋殿本 1057，殿本 921 条是旧页号 stale）。

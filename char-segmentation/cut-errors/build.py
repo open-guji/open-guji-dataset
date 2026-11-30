@@ -48,6 +48,15 @@ for r in rd(f):
     human = "human" in r["标注者"]
     add("shiji", "988g3f0wsu", r["册"], r["页"], r["列"], slot_of(r["格号"]) if r["格号"] else None, r["u"], "cell" if r["格号"] else "col",
         r["错误类型"], r["来源"], "Sheldon／网站读者" if human else "SJ", human, True, note=r["备注"], raw=f)
+# 殿本（ZM）：中心库人裁汇总。stale＝换图源（10-27，GUJI-748）前的旧页号，对现图不对应，只看类型分布
+f = "殿本-seg-positives.tsv"
+for r in rd(f):
+    st = r["当前状态"]
+    ledger, named = st.startswith("台账"), st.startswith("现包")
+    status = st if st in ("stale", "retired") else "active"
+    add("dianben", "96mid1ogzk", r["册"], r["页"], r["列"], r["格号或u"] or None, r["u"], "cell" if r["格号或u"] else "col",
+        r["错误类型"], r["来源"], "ZM" if ledger else ("Book 点名" if named else "Sheldon"), not ledger, True, status=status,
+        note="；".join(x for x in (r["备注"], st if (ledger or named) else "") if x), raw=f)
 for o in out:
     o["id"] = f"{o['book']}:{o['vol']}:{o['page']}:{o['col']}" + (f":{o['slot']}" if o["slot"] else "") + "#" + hashlib.sha1((o["source"] or "").encode()).hexdigest()[:6]
 seen = {}
