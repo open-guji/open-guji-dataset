@@ -1,0 +1,46 @@
+{
+ "name": "decide-bench/context-rank",
+ "version": "0.1.0",
+ "schema_version": 1,
+ "created": "2026-11-30",
+ "status": "起步（史記三册）",
+ "owner": "CV4",
+ "sample_unit": "格",
+ "books": {
+  "988g3f0wsu": "史記"
+ },
+ "layout": "按书分子目录：<工作区id>/items.jsonl",
+ "seed": 1130,
+ "layer_totals": {
+  "fixable": 889,
+  "kept": 5824,
+  "outpool": 882
+ },
+ "counts": {
+  "01/4b-fixable": 299,
+  "01/4b-kept": 200,
+  "01/4b-outpool": 50,
+  "02/4b-fixable": 272,
+  "02/4b-kept": 200,
+  "02/4b-outpool": 50,
+  "03/4b-fixable": 318,
+  "03/4b-kept": 200,
+  "03/4b-outpool": 50
+ },
+ "n": 1639,
+ "dropped": {
+  "绑不上格": 49
+ },
+ "metrics": [
+  {
+   "name": "b4_rank_top1",
+   "direction": "higher_is_better",
+   "description": "context_rank 首选＝金标（己已巳、日曰组内任一算对）；按层、按册报，并报加权估计"
+  },
+  {
+   "name": "b4_rank_harm",
+   "direction": "lower_is_better",
+   "description": "kept 层里 context_rank 把原本 3a 首位对的字挤掉的比例"
+  }
+ ]
+}

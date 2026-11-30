@@ -57,3 +57,6 @@ b1 里开关前后字块变了的格：旧带框 63 格，开后 60 格干净、
 - 只有殿本、只有列首列尾。列中的字、侧边界行不在内（侧边见 [side-rule](../side-rule)）。
 - 字块指纹锚定：Step3 格位一变（`patch_key` 对应到别的字）或字块有一个像素不同，就要补看。改动后「变了没标」多的话，用 `tools/select*.py` 同样的办法再出一批看图单。
 - 样本偏向疑难格，直接数比例不代表全册；要估比例按 `weight` 加权。
+
+## 稳定锚（1.1.0，2026-11-30）
+`anchor` 是 11-04 当时 qiefen-v2 图源的格号与页面坐标，殿本 11-07 换 Commons 图后已对不上。每格新加 `anchor_u`：用当时格号对 book-text 现行（rev5）`<册>.char.json` 的 `a`，**且当时记的字（expected.char）与 book-text 的字相同**才挂 `u`（`match: key+char`，441 格）；字不同记 `char_diff`（8 格，格号已漂，只给 `u_candidate`）；现行无此格号记 `none`（2 格）。`page_image_sha256`、`bbox_xywh`（page_image_px@top-left）取 book-text 现行 cord。原始点选在 `review-log/labels/frameend-b1-1104.jsonl`、`frameend-b2-1105.jsonl`。

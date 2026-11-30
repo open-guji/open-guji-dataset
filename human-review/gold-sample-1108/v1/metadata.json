@@ -1,0 +1,20 @@
+{
+ "name": "human-review/gold-sample-1108",
+ "version": "1.0.1",
+ "schema_version": 1,
+ "created": "2026-11-30",
+ "description": "殿本 rebind7 后 7 个格的逐格定字金标抽样（试点）：5 条人裁字复核＋2 条切分截断复查",
+ "status": "pilot",
+ "total_samples": 7,
+ "sample_unit": "格",
+ "label_origin_counts": {
+  "human": 7
+ },
+ "labeler": "Sheldon",
+ "date": "2026-11-07/08",
+ "source": "https://claude.ai/artifact/Emy3E5fMqyjLhyz7hCQpuK",
+ "anchor_gaps": "u、bbox、页图 sha 未换算（待 ZM 补（随 #181，册号同时改新写法））；键为 rebind7 现格号，旧键见 anchor.old_key",
+ "build_command": "python scripts/build_gm4_gold_sample.py human-review/gold-sample-1108/v1",
+ "anchor": "(book,u)＋page_sha256＋bbox_page",
+ "bbox_missing": 2
+}

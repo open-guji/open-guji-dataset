@@ -41,3 +41,6 @@
 
 ## x 坐标口径（v0.3.1，11-30）
 右上坐标 x 统一按产物口径：原图左上像素列 lx 对应 W−1−lx（与 cell_shrink `bbox_page` 同）。0.3.0 以前派生用 W−x，金标比产物整体偏 1px（预测框左边 −3、右边 −1，y 两边都 −2），0.3.1 全部 tight 的 x0、x1 减 1（CV0 11-30 定）。`quad` 沿 cut-bench 口径不动。
+
+## 稳定锚（2026-11-30）
+按 Sheldon 11-29 规矩（金标挂 u＋页图 bbox＋页图 sha），`scripts/anchor_cv2_cut.py` 给每格补了锚：页图 sha256／宽高取冻结原图；`bbox_xywh` 是 page_image_px@top-left；`u` 取 book-text 现行字格表同页（页图 sha 相同才比）IoU≥0.5 的格（`u_match: iou`），或其格中心落在本格内、≥70% 面积在本格内的唯一格（`u_match: contain`）。空白位、汉书（无 book-text）`u` 为 null。cut-bench 的页图 sha 记在各书 `bench.json` 每册 `page_image_sha256`。原有字段与框值都不变。

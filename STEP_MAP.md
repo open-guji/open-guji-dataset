@@ -45,6 +45,8 @@
 | | | [char-segmentation/text-band](char-segmentation/text-band) | 2 | 殿本 | 列窗口够不够装下一整列（全自动量，无需标注） |
 | 2c 列端字 | `column_end` | [char-segmentation/cut-frame](char-segmentation/cut-frame) **主集** | 258 列端 | 史記、全唐文 | 列首、列尾字的紧框不带框线、不切笔画（CV2，11-26 起） |
 | | | [char-segmentation/frame-end-crop](char-segmentation/frame-end-crop) | 451 格 | 殿本（10 册） | 列端字块带框／切笔，按字块指纹锚定 |
+| | | [char-segmentation/frame-recall](char-segmentation/frame-recall/v1) | 150 块 | 殿本（10 册） | 列端字块带框人判（11-05 提查全判据抽样，带框 69／干净 81；挂 u，CV2 11-30 补存） |
+| | | [char-segmentation/stain-ruler](char-segmentation/stain-ruler/v1) | 250 块（217 有标） | 殿本 vol01、28 | 字块污渍人判（11-12，污渍 13；只有 u 候选，CV2 11-30 补存） |
 | | | [char-segmentation/column-end-class](char-segmentation/column-end-class) | 305 | 殿本 vol02 | 每列上下端削框前的形态类别 |
 | | | [char-segmentation/frame-strip](char-segmentation/frame-strip) | 65 | 殿本 | 列端格去框后的干净度 |
 | 列几何、出口闸 | `column_geometry`、`cut_gate` | [char-segmentation/cut-bench](char-segmentation/cut-bench) | 155 页 1384 列 | 史記、全唐文、殿本、脉经 | 以 2d 列全对为真值量闸的检出率、误报率（cv `eval/cut_bench.py gate`，CV2 11-28） |
@@ -105,13 +107,16 @@
 | | | [ref-mismatch](ref-mismatch) | 87 | 殿本 | 人裁字 ≠ 整理本字 |
 | 4b 上下文 | `context_decide`、`context_rank` | [context-correction](context-correction)（用 `samples_v2/`） | 12 页／约 1,680 槽位 | 殿本 | 上下文＋LM 纠正，候选冻结 |
 | | | [context-correction/wholepassage-a24-1108](context-correction/wholepassage-a24-1108) v1 | 31 格（active 27） | 殿本 | 日曰、己已巳 整段文意判字；A24 看图定（ai，非人裁），按 u＋页图坐标＋页图 sha 挂锚 |
+| | | [human-review/zm-wenyi-gold-1120](human-review/zm-wenyi-gold-1120) v1 | 917 格（active 916） | 殿本 | 12 个形近字组的前 20 册人裁＋快速确认页金标，回测 AI 文意判字；按 u＋页图 bbox＋页图 sha 挂锚 |
 | | | [confusable-context](confusable-context) | 154 | 殿本 | 形近对上下文消歧 |
 | | | [char-candidates](char-candidates) | 7,873 | 见 3c | 按上下文排序并补字 |
+| | | [decide-bench/context-rank](decide-bench/context-rank)（v0.1.0） | 1,639（可救 889／对照 600／池外 150，带权重） | 史記 01–03 | context_rank 首选对金标，人裁抽样，页号＋bbox＋页图 sha 锚定 |
 | 4c 格况 | `cell_state` | [decide-bench/cell-state](decide-bench/cell-state)（起步，v0.1.0） | char 9,422＋non_char 38 | 史記 03、全唐文 004、殿本（non_char 只有殿本） | 人裁 seg_defect 等约 2,200 格待绑框 |
 | 4d 字组 | `group_decision` | [char-groups](char-groups) | 见 3b | 殿本 | 字组定向金标先从全唐文三组起步 |
 | 定字收尾 | `char_decide`（旧名 `seed_admit`） | [decide-bench/small](decide-bench) **主集** | 9,422 格 | 全唐文 004、史記 03、殿本 vol01 | 只跑第四步、关人裁；错放字必须为 0 |
 | | | [decide-bench/large](decide-bench) | 11,355 格 | 史記 01–02、全唐文 005、殿本 vol02、脉经 01 等 | 同上，大样本 |
 | 定字收尾 | `human_changed` 守卫 | [decide-bench/human-rulings/988g3f0wsu](decide-bench/human-rulings/988g3f0wsu)（v0.1.0） | 11,805 格 | 史記 01–42 册 | 人裁格最终字≠人裁字要 0；人裁非全对，见 README |
+| 定字收尾 | 终审试点人裁金标 | [decide-bench/human-gold-1130](decide-bench/human-gold-1130)（v1.0.0，Sheldon 人裁） | 82 格（殿本 69、全唐文嗚 13） | 殿本 vol12–98、全唐文 006–040 | 终审试点 44＋文意只读 v2 25＋嗚 pilot 13；挂 u／页图 sha＋bbox；评测跳过 stale／送审 |
 | 定字收尾 | 刻形对放宽抽样 | [decide-bench/carve-pair-audit/988g3f0wsu](decide-bench/carve-pair-audit/988g3f0wsu)（v0.1.0，银标） | 50 格（命中 1,066） | 史記 03／24／34 | 放行字对不对；错 0、存疑 1 |
 | | AI 放行 | [decide-bench/ai-release/988g3f0wsu](decide-bench/ai-release/988g3f0wsu)（v0.1.0，银标） | 27 格 | 史記 | AI 两路盲读放行门槛 |
 | 3a 字形库匹配 | 库例贴错图核查 | [glyph-match/library-misattach/988g3f0wsu](glyph-match/library-misattach/988g3f0wsu)（v0.1.0） | 2,833 库例 | 史記 | 贴错 4、存疑 7 |

@@ -1,6 +1,6 @@
 {
   "name": "band-ink",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "schema_version": 1,
   "description": "2b 字带左右边护栏：史記 42、全唐文 053、朱楓林集册 1 各 30 列中干净字的字身墨框，量 column_band 抹墨。",
   "created": "2026-11-28",
@@ -22,6 +22,7 @@
   "scorer": "cv open_guji_cv/eval/cut_ink.py band",
   "changelog": [
     "0.2.0（2026-11-29 CV2）：加朱楓林集 30 列（cut_ink build --books mbj，seed 1128，从 cut-bench/mbj 人核列派生）",
-    "0.3.0（2026-11-29 CV2）：加汉书 30 列（cut_ink build --books hanshu，seed 1128，从 cut-bench/hanshu 人核列推出，未经人看；2d 坏的 9 列不在内）"
+    "0.3.0（2026-11-29 CV2）：加汉书 30 列（cut_ink build --books hanshu，seed 1128，从 cut-bench/hanshu 人核列推出，未经人看；2d 坏的 9 列不在内）",
+    "0.3.1（2026-11-30 CV2）：按 Sheldon 11-29 金标存 dataset 规矩补稳定锚（scripts/anchor_cv2_cut.py）：每列加 page_image_sha256／page_image_size，每格加 u、u_match、bbox_xywh。"
   ]
 }
