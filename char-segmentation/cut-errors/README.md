@@ -1,0 +1,35 @@
+# cut-errors：人标切分错汇总（切分检测的召回正例）
+
+归属：CV2（切字研究 Q1「补金标缺口」，2026-11-30）。给出口闸 `cut_gate` 和切分问题检测量**召回**用：这些格、列是人看过并判为切分有错的，检测函数应当报得出来。
+
+## 这份集子是什么、不是什么
+- 是：各书线（QTW、MJ、MBJ、WYG）把手头已有的人标切分错汇到一处，CV2 归一成一张表。**只整理已有标注，没有新标。**
+- 不是：切分金标。这里只知道「这格／这列切错了」，不知道正确切法。正确切法的金标在 `cut-bench`（整列）、`cut-lattice`（逐线）。
+- 不是随机样本：都是人在快审页、网站、根因排查里碰到并标出的错，不能拿来估整册错误率，也量不了精度。
+
+## 数量（`counts.json`）
+| 书 | 格 | 列 | 说明 |
+|---|---|---|---|
+| 全唐文（qtw） | 100 正例＋44 难负例 | 50 | 难负例＝Sheldon 点了「切分有问题」，切分线看图判切分是对的（`positive: false`） |
+| 脉经（maijing） | 108（其中 68 是旧格号，`status: stale`） | 149 | 列里 80 是人钉列（第 1 册部分经 Sheldon 认可，第 2 册 MJ 看图定），69 是 seg check 机器筛出、没人核（`human_verified: false`） |
+| 朱楓林集（mbj） | 46（17 格 stale） | — | 带原图 bbox |
+| 汉书（hanshu） | 71 | — | 38 格是快审页「字形标错」，未必是切分错（`positive: null`，未定）；18 格是 WYG 叠图复核、已用钉子修的（`human_verified: false`，带错误类型） |
+
+计召回时的缺省口径：`positive == true` 且 `human_verified == true` 且 `status == "active"`。
+
+## 字段（items.jsonl 一行一条）
+`id`、`book`（短名）、`book_id`、`vol`、`page`、`col`、`slot`（格级才有，含 a／b）、`u`（字格永久编号，有才填）、`granularity`（cell／col）、`error_type`（来源给的粗分或根因描述，多数为空）、`positive`（true／false／null）、`human_verified`、`labeler`、`status`（active／stale：stale＝标注时的格号来自更早的切分，现在只能按页、列粗对）、`bbox_page`（raw_page_px@top-right，朱楓林集有）、`source`、`note`、`raw_file`。
+
+## 键的局限
+多数条目只有「册:页:列:格号」，格号随重切会变；没有页图 sha。用的时候按 册＋页＋列 对到列，格级再用 u 或 bbox 对。补稳定锚（页图 sha＋bbox）是下一版的事：全唐文的 bbox 在中心库人裁事件 `target.anchor` 里，脉经、汉书要按当时的产物包反查。
+
+## 来源
+`raw/` 是各书线交来的原表与它们自己的说明、生成脚本（原样保留）：
+- 全唐文：QTW 11-30 第一版（中心库 seg_defect 事件、字形库自检、层 2 标注页、切分根因台账）。
+- 脉经：MJ 11-30（dataset #159、#206 的快审与人裁，中心库 manual-cells 钉子，第 2 册现行 main 的 seg check）。
+- 朱楓林集：MBJ 11-30（`decide-bench/book-human/98y6h42f41` v0.1.0＋书仓 structure.tsv）。
+- 汉书：WYG 11-30（快审页 698wF3、W3u1 的点选，叠图复核）。
+归一脚本 `build.py`。
+
+## 版本
+- 0.1.0（2026-11-30，CV2）：四书 568 条首版。
