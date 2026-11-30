@@ -12,9 +12,11 @@
 - 后 2 条（vol04 217:3:6、vol05 186:2:9）：旧事件是「切分缺陷：字被截断」，没有人裁字。vol04 点「错」并给「占」（预选 阽，阝被截只见占，见 ai-team 第8轮修复清单）；vol05 点 有（＝预选）。页上「对／错／看不清」的含义在这两条上是反的，vol05 的点法无法确定标的是「字」还是「仍截断」，所以 `status: uncertain`（评测应跳过）。
 - 条目的 `input.cur_ref` 里 vol87 是 `□`：参校本此处无字，不是漏数据。
 
-## 锚（缺口，要说明）
+## 锚（1.0.1 已补，ZM 11-30）
 
-`anchor.key`＝rebind7 现格号，`anchor.old_key`＝旧键；**`u`、`bbox`、页图 sha 本次没换算**（要查中心库，本线程未取得中心库查询），三项留 `null`。键是 rebind7 之后的格号，重切会挂到邻格，使用前先按 S12 换成 u 或页坐标。**待 ZM 补**：由 ZM 补 #181 时一并补上 u、bbox、页图 sha，并把册号换成新写法（vol79→79），出 v2，不改 v1。5 条人裁字在中心库的原事件见 ai-team `domain/文本/字格永久编号u/GM2-有账册人裁无u-2026-11-25.tsv`（批次 H-newchar-1027-2，事件文件 A32-rebind7-subcells-2026-11-08），事件 payload 里有 anchor，可据此回填。
+`anchor.book` 已换新写法（`79`、`04`），`anchor.u` 按「11-26 main 的 char.json 里该格号」换算，7 格的字都与点定字一致（vol04 占、vol05 有）；`page_png`／`page_sha256` 取自产物包 `_raw_index.json`，`bbox_page` 取自 cell_shrink char_index（整页图像素框），`anchor.pack` 记所取包（label、digest）。`key`／`old_key` 留作人读线索，永久键以 u 为准。bbox 随切分包变，读时以 (u, page_sha256) 为准。
+
+**仍缺**：vol04 217:3:6、vol05 186:2:9 两格 `bbox_page` 为 null——这两格是「字被截断」的小格，所取的 main 包里没有这个格号，待重新定位。
 
 ## 与殿本孤儿人裁批次的关系
 
@@ -23,3 +25,5 @@
 ## 重建
 
 `python scripts/build_gm4_gold_sample.py human-review/gold-sample-1108/v1`（只读 `source/page-data.json`）。以后再标，出 v2，不改 v1。
+
+> 1.0.1 的 `anchor` 补值（u、页图 sha、bbox、包）是在重建结果上手工补的，取值在 `source/anchor-fill.json`（u 见上节换算）；直接跑上面的重建脚本会回到 1.0.0 的空值。
