@@ -15,7 +15,7 @@
 | 朱楓林集（mbj） | 46（17 格 stale） | — | 带原图 bbox |
 | 史記（shiji） | 53 | 449 | 人（Sheldon、网站读者）点出的 52 列；其余是 SJ 看图定框的钉子列（`human_verified: false`，较可信但不是人直接点的）。钉子修好后现行主包已切对，量召回要用修复前的产物（旧主包 cv0.7.112） |
 | 汉书（hanshu） | 71 | — | 38 格是快审页「字形标错」，未必是切分错（`positive: null`，未定）；18 格是 WYG 叠图复核、已用钉子修的（`human_verified: false`，带错误类型） |
-| 殿本（dianben） | 见右 | 见右 | 共 1057 条，都是中心库人裁（手切格、字块质量、挪线、改格数）。**921 条 stale**：页号是 10-27 换图源前的旧页号，对现图不对应，只能看类型分布；能直接用的是 active 117 条＋Book 点名的 8 列（现包是否仍错由 ZM 另核）；retired 6、根因台账 5（`human_verified: false`） |
+| 殿本（dianben） | 见右 | 见右 | 共 1057 条，都是中心库人裁（手切格、字块质量、挪线、改格数）。**921 条 stale**：页号是 10-27 换图源前的旧页号，对现图不对应，只能看类型分布；能直接用的是 active 117 条；Book 点名的 8 列列号方向没核过（其中 16:164:3 经 Q3 核实是列号左右数反、并非切错），一律 `positive: null`、不计召回；retired 6、根因台账 5（`human_verified: false`） |
 
 计召回时的缺省口径：`positive == true` 且 `human_verified == true` 且 `status == "active"`。
 
