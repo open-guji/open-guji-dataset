@@ -1,0 +1,36 @@
+{
+ "name": "decide-bench/human-gold-1130",
+ "version": "1.0.0",
+ "schema_version": 1,
+ "created": "2026-11-30",
+ "description": "CV4 名下 Sheldon 标注页金标补存：殿本终审试点 44 格、终审只读文意 v2 25 格、全唐文嗚 pilot 13 格（未进 char-groups/gold/wu 的）",
+ "total_samples": 82,
+ "sample_unit": "字格",
+ "status_counts": {
+  "final-review-pilot-1103:active": 42,
+  "final-review-pilot-1103:sent_to_review": 1,
+  "final-review-pilot-1103:rekeyed": 1,
+  "final-review-ctxonly-v2-1103:active": 23,
+  "final-review-ctxonly-v2-1103:sent_to_review": 1,
+  "final-review-ctxonly-v2-1103:rekeyed": 1,
+  "wu-pilot-1128:active": 13
+ },
+ "label_origin": "human",
+ "labeler": "Sheldon",
+ "date_range": "2026-11-03 ~ 2026-11-28",
+ "book_text_commit": "5ae404c08d7bee37ee6f3629633b99419dd99106",
+ "qtw_packs": {
+  "006": "cv0.7.104-c82-g-640c04-k11-qtw006-vj1",
+  "007": "cv0.7.104-c82-g-640c04-k11-qtw007-vj1",
+  "012": "cv0.7.104-c82-g-640c04-k11-qtw012-vj2",
+  "017": "cv0.7.104-c82-g-640c04-k11-qtw017-vj1-a2",
+  "024": "cv0.7.104-c82-g-640c04-k11-qtw024-vj1-a3",
+  "025": "cv0.7.104-c82-g-640c04-k11-qtw025-vj1-a3",
+  "035": "cv0.9.4-c79-g-a7720e-k13-qtw035-ms5",
+  "036": "cv0.9.4-c79-g-a7720e-k13-qtw036-ms6-a2",
+  "037": "cv0.9.4-c80-g-a7720e-k13-qtw037-ms5-a2",
+  "039": "cv0.9.4-c81-g-a7720e-k13-qtw039-ms5",
+  "040": "cv0.9.4-c81-g-a7720e-k13-qtw040-ms5"
+ },
+ "build_command": "python scripts/build_cv4_human_gold_1130.py --book-text <book-text> --packs <册包根> --out decide-bench/human-gold-1130/v1"
+}
