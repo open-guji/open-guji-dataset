@@ -68,6 +68,7 @@
 | | | [column-layout](column-layout) | 36 列 | 殿本 | 列型：刚性／弹性排布 |
 | 2e 字框压缩 | `cell_shrink` | [char-segmentation/shrink-ink](char-segmentation/shrink-ink) | 301 格 | 史記、全唐文 | 列中干净字紧框切笔／带渣（v0.1，金标由人核格界＋连通域推出；CV2 11-28）；列端见 2c cut-frame |
 | | | [char-segmentation/instances](char-segmentation/instances) | 1,264 | 殿本、北行 | 单字图块四分类＋缺陷子类 |
+| | | [char-segmentation/denoise](char-segmentation/denoise) | 196 格 | 史記、殿本、汉书、全唐文、朱楓林集 | 字块背景污点去噪 speck_clean：擦对／擦不净／擦掉笔画（人 49＋银标 147；CV2 11-30） |
 | | | [char-segmentation/right-cut](char-segmentation/right-cut) | 52 列 | 殿本 | 右缘穿边笔画要被图块盖住 |
 | | | [char-segmentation/left-cut](char-segmentation/left-cut) | 57 列 | 殿本 | 左缘镜像 |
 | | | [char-segmentation/cells](char-segmentation/cells) | 60 | 合成 | 格内墨迹归属，逐像素合成金标 |
