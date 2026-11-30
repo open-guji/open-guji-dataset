@@ -1,14 +1,14 @@
 {
  "name": "human-review/zm-wenyi-gold-1120",
- "version": "1.0.0",
+ "version": "1.1.0",
  "schema_version": 1,
  "created": "2026-11-30",
  "description": "殿本 12 个形近字组（日曰 己已巳 千干于 木本 予子于 聞間問閒 入人 二一 戌戊戍 而面 末未 宫官）前 20 册人裁金标，用来回测 AI 文意判字；按 u＋页图 bbox＋页图 sha 挂锚",
  "total_samples": 917,
  "sample_unit": "字格",
  "status_counts": {
-  "active": 902,
-  "stale": 15
+  "active": 916,
+  "stale": 1
  },
  "group_counts": {
   "日曰": 179,
@@ -21,12 +21,12 @@
   "二一": 51,
   "戌戊戍": 53,
   "而面": 48,
-  "宫官": 59,
+  "宫官宮": 59,
   "末未": 44
  },
  "label_origin": "human",
  "date": "2026-11-20",
  "book_text_commit": "b6cc0a5cfc8693c76d8b7fc7d669d56f7785edbc",
- "book_text_char_differs_from_gold": 13,
+ "book_text_char_differs_from_gold": 6,
  "build_command": "python scripts/build_zm_wenyi_gold_1120.py --book-text <book-text 检出> --out human-review/zm-wenyi-gold-1120/v1"
 }

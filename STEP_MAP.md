@@ -107,7 +107,7 @@
 | | | [ref-mismatch](ref-mismatch) | 87 | 殿本 | 人裁字 ≠ 整理本字 |
 | 4b 上下文 | `context_decide`、`context_rank` | [context-correction](context-correction)（用 `samples_v2/`） | 12 页／约 1,680 槽位 | 殿本 | 上下文＋LM 纠正，候选冻结 |
 | | | [context-correction/wholepassage-a24-1108](context-correction/wholepassage-a24-1108) v1 | 31 格（active 27） | 殿本 | 日曰、己已巳 整段文意判字；A24 看图定（ai，非人裁），按 u＋页图坐标＋页图 sha 挂锚 |
-| | | [human-review/zm-wenyi-gold-1120](human-review/zm-wenyi-gold-1120) v1 | 917 格（active 902） | 殿本 | 12 个形近字组的前 20 册人裁＋快速确认页金标，回测 AI 文意判字；按 u＋页图 bbox＋页图 sha 挂锚 |
+| | | [human-review/zm-wenyi-gold-1120](human-review/zm-wenyi-gold-1120) v1 | 917 格（active 916） | 殿本 | 12 个形近字组的前 20 册人裁＋快速确认页金标，回测 AI 文意判字；按 u＋页图 bbox＋页图 sha 挂锚 |
 | | | [confusable-context](confusable-context) | 154 | 殿本 | 形近对上下文消歧 |
 | | | [char-candidates](char-candidates) | 7,873 | 见 3c | 按上下文排序并补字 |
 | | | [decide-bench/context-rank](decide-bench/context-rank)（v0.1.0） | 1,639（可救 889／对照 600／池外 150，带权重） | 史記 01–03 | context_rank 首选对金标，人裁抽样，页号＋bbox＋页图 sha 锚定 |
