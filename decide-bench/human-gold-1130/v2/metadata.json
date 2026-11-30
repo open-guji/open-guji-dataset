@@ -1,0 +1,20 @@
+{
+ "name": "decide-bench/human-gold-1130",
+ "version": "2.0.0",
+ "schema_version": 1,
+ "created": "2026-11-30",
+ "description": "全唐文 Sheldon 11-30 抽查 3 格（CV4 转）：AI 放行错疑似格的人裁正字",
+ "total_samples": 3,
+ "sample_unit": "字格",
+ "label_origin": "human",
+ "labeler": "Sheldon",
+ "date_range": "2026-11-30",
+ "status_counts": {
+  "active": 3
+ },
+ "qtw_packs": {
+  "031": "cv0.9.4-c80-g-a7720e-k13-qtw031-ms5",
+  "046": "cv0.9.4-c81-g-350dd9-k13-qtw046-ms7-a3"
+ },
+ "build_command": "python scripts/build_qtw_sheldon_spot_1130.py --uid <中心库>/feedback/uid --packs <册包根> --out decide-bench/human-gold-1130/v2"
+}
