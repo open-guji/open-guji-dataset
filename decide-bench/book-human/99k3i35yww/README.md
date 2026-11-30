@@ -13,6 +13,8 @@
 | `events-no-u/` | 2,084 | `patch_sha`（2,037）／仅旧格号（47） | 中心库无 u 的老人裁：第 2–6 册 11-18 快审与码位组（`H-cold-0N-1118q`、`H-cp-*`、`H-cpq-*`），加第 1 册没迁上 u 的 57 条 |
 | `glyph-human/` | 3,515 | `patch_sha` | 中心库本书字形库 `glyph_instances` 里 `label_status=human` 的刻例（字块图按 sha 存 R2） |
 | `artifact-only/` | 217 | 仅旧格号 | 标注页里有、但中心库人裁事件按格号找不到的标注：多是「不对」（`wrong` 77）、「切分错」（`seg` 51），以及 11-20 字形快审表 77 格整页确认（[QJtDPdiT…](https://claude.ai/artifact/QJtDPdiTn3i1S5Fh8Z8uhR)）没落事件 |
+| `v2-quick-1130/` | 142 | `(book=2, u)` | 第 2 册 cv 0.10.2 重跑后按簇快审页（[artifact](https://claude.ai/artifact/SmFGcdVaembogFpgc5hpzr)，`cards` 集合）：定字 133、看不清 9。用户审到一半停（切分问题多），其中 61 格所在列被 seg check 标出，`status=uncertain`；`raw-cards.jsonl` 是原件 |
+| `ai-ctx-1130/` | 211 | `(book=2, u)` | 大模型（claude-opus-5-5）按上下文判的文意类待审，`label_origin=ai`、`status=ai_unverified`，**不是人裁，不当金标计分**；sure 165、不确定 16、判为异体选形 30；`run_llm.py` 是调用脚本 |
 | `artifacts-raw/` | 16 份 | — | 16 张标注页数据库原样导出（`index.json` 是每页文档数与回流对照）；`project-files/` 是项目文件夹里的码位页人审 143 格、聚类不对 69 格 |
 
 `build_core.py`、`build_art.py` 是生成脚本（读本机从中心库、Artifact 拉下的快照，不能直接重跑，留作口径说明）。
@@ -32,5 +34,7 @@
 - 第 2 册快审这 40 格**还没回流进中心库人裁事件**（库里册 2 没有 human 事件），回流由第 2 册线程做。
 
 ## 版本
+
+- 0.2.0（2026-11-30）：追加 `v2-quick-1130`（人标 142 格）与 `ai-ctx-1130`（大模型 211 格，单列）。旧子目录不动；`v2-quick-1129` 那 27 格「请复核」用户定不再复核，状态照旧 `uncertain`。
 
 - 0.1.0（2026-11-29）：首版，MJ 收存。
