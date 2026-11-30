@@ -20,3 +20,6 @@
 - `label` 只表示「有没有邻字残笔」，污点一律不算 residue（Sheldon 已按此点成否）；污点另由 `stain` 键的金标管，两键指标分开报。
 - residue 分 ≥0.15 的 40 格另有 `seen_as`（CV3 看图复核，**非人裁**，只解释误报来源）：stain 污点 14、own_stroke 本字笔画（横画收笔、粗笔贴格边）14、none_seen 看不出 10、neighbor_cut 邻字被切进来 2。按子判据：`blob` 触发 28 格里污点 13；`edge_blob` 触发 12 格里污点 1。
 - 结论：residue 判据现在的 hi 层查准 0/21，不能用；blob 子判据把孤立小墨点（污点）当残笔，要改判据（cv 另开 PR），改后用本份重量。
+
+## v1.1（2026-11-29 晚）
+- 每行加 `crop.path`（`img/<书>_<格>.png`）：按 `anchor.bbox` 从原图裁的字块图（`crop_patch`，同 3d `char_patch` 口径），bench `read-3d-traits` 读这份冻结图，不再要原图。标签一个没改。
