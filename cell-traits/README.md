@@ -27,4 +27,8 @@
 ## v1.2（2026-11-30）：merged 补收
 - `gold/merged/items.jsonl` 53 格（史記 04、05，殿本 04、05，同 v1 分层），Sheldon 重点后页面存下了裁决，2026-11-30 收回；带 `anchor` 与冻结字块图 `crop.path`。
 - 结果：是 6 格全在 mid 层（分 0.16–0.25），hi 层 3 格 2 否 1 看不清。即 merged 现判据在 0.5 门槛下检出 0/6，高分格反而不是两字；判据要重做，阈值不能直接降（mid 层 30 格里是 6）。
-- 「挖 residue 正例」第二页（42 格，三书贴边高分格）Sheldon 点过但页面没存下裁决，未入库，未补标。
+
+## v1.3（2026-11-30 晚）：residue 挖正例 42 格
+- 追加进 `gold/residue/items.jsonl`，`stratum: "mine_touch"`：`residue_touch` 开时贴字块上下边、像笔画的高分格（史記 04/05 30、殿本 04/05 4、全唐文 046 8），**非随机抽样**，`stratum_weight` 为空，不能估总体，只用于检出率与查准。
+- Sheldon 第二次点后页面存下：是 10（史記 8、全唐文 2）／否 31／看不清 1（殿本）。residue 正例由 1 格增到 11 格。
+- 全唐文无原图，`crop.path` 是 dataset `glyph-near/bench3b` 冻结 char_patch 原样拷贝；史記、殿本按 anchor 从原图裁。
