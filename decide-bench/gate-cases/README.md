@@ -11,3 +11,7 @@ channel（事故通道／批次）、human、written、expect（block_or_review�
 - `wrong_admit_ref_lane`（2）、`wrong_admit_context`（1）：金标 `human`，机器曾放成 `written`。要求**不放行，或放行字＝金标**（`block_or_review`）。1:24:11:13 千→干 是 11-29 decide-groups 脉经 wrong_admit=1 的那格（zy，match_ref，整理本「干」文意也通）；另两格是组外放错。
 - `keep_admit`（8）：`review_img_need=["*"]` 回放（11-29）里由放对变送审的 8 格。开了对位通道看图把关的书，报这几格放行是否保住；被拦**不算错**（宁可送审），只在 `cases.keep_admit.lost` 里列出。
 - 用法：`decide-groups` 抽样时，这些例所在页固定入选（cv `decide_bench/run.py`），避免缺省抽 25 页漏掉；`decide-guards` 在 `--book 99k3i35yww` 下读本文件。注意读**含人裁的现行包**时这些格是人裁字、必然通过，真正量放错要读关人裁重跑的产物（decide／decide-groups）。
+
+## known_exception（CV4，2026-11-30，A20／SJ 定）
+- 回归例行里可写 `known_exception`＝没过的原因＋「下次重跑后复测移除」。`decide-guards`（cv 0.10.4 起读）把这类没过例单列进 `cases.known`（指标 `cases_known`），**不算 `cases_bad`**、不拦护栏；没写的没过例照旧算坏。
+- shiji-incidents 登记 4 例（史記 10 册现役包是旧产物，人裁／撤放行已落库，要下次重跑后才能复测）：03:126:7:15a、03:138:1:20（人裁已落库，GM4 11-29）、24:197:7:16（圗，SJ-guard-1130）、34:99:8:20a（已撤放行，待审单 034-r2 pi_98ff1eae8c45 等人审）。换包复测过了就删对应行的 `known_exception`。
