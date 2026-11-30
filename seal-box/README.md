@@ -15,10 +15,13 @@ CV1，2026-11-28。评测：open-guji-cv `open_guji_cv/eval/seal_bench.py`。`ex
 Sheldon 在标注页逐页核：殿本 14、脈經 9、汉书 9、无印对照 5，共 37 页（21 页有印、16 页无印），`stratum` 为 `keben|seal`、`mj|seal`、`wyg|seal`（无印页加 `_none`）。算法框原样接受或手改；覆盖原 vol01:1、mj01:3 两条 draft。脈經 mj01:1 算法判大印，人核无印（误报）；汉书 02:193 御印、脈經 mj05:5（5 方）为算法漏认或漏框的页。
 
 ## 来源与键（11-29，CV1）
-本节各条人核金标：标注人 Sheldon，日期 2026-11-29，页数见上节；全唐文 17 页框来自 QTW 书级 overrides，QTW 11-29 核过。金标挂在 `anchor.book`＋`anchor.page`＋`anchor.sha256`（原图文件 sha256，换图源后可据此判金标是否失效）上；bench 只读本分片冻结的这份，不读标注页。史記 40 方的条目沿用 SJ 清单，未补 sha。
+本节各条人核金标：标注人 Sheldon，日期 2026-11-29，页数见上节；全唐文 17 页框来自 QTW 书级 overrides，QTW 11-29 核过。金标挂在 `anchor.book`＋`anchor.page`＋`anchor.sha256`（原图文件 sha256，换图源后可据此判金标是否失效）上；bench 只读本分片冻结的这份，不读标注页。史記 40 方的条目沿用 SJ 清单，11-30 已补 `anchor.sha256`（取自册页表 `guji source show 988g3f0wsu <册>` 的原图 sha256）。
 
 ## 印章漏认复核页（11-29 第二批，CV1）
 Sheldon 在「印章漏认复核」标注页核了 15 页（27 页里点过的；点过才算金标，没点的不算）：殿本 6（5 页无印、vol20:282 有 1 方大印）、汉书 3（hs01:12 无印，hs01:188、hs06:119 各 1 方大印）、脈經 6（mj04:86、mj06:54 无印；mj01:5、mj03:5、mj04:3、mj06:5 各 5 方）。`stratum`：`keben|seal2`、`wyg|seal2`、`mj|seal_partial`（无印页加 `_none`）。**脈經印章只标了一部分**（Sheldon：「脉经太难认了，我只标了一些」），未标页不算金标，也不计漏检分母；以后印章优先修文渊阁一系（史記、汉书），脈經印章不再追。挂 `anchor.book`＋`page`＋`sha256`。
 
 ## 汉书 hs26 两处修正（11-30，CV1）
 hs26:2 原标整页大 stain 为误框（图上只有右侧淡影，无实线印，CV0 11-30 定），改「无印」；新增 hs26:169（卷四十首页大印，整册扫描 big_seal 检出，CV1 看图核）。原图 /mnt/project-files/hanshu/hs26_p2.png、hs26_p169.png，sha 见条目 anchor。
+
+## 全唐文撤 cover 的卷末藏书印页（11-30，CV1）
+61 页（册 001–003、031、061–119，状态已推；其中 qtw090:74、qtw090:152 原已在，新增 59 条），每页左下角一方斑驳小印（003:102 上下叠两方）。框来自 QTW 册 yaml `seal_detect.overrides`（rev 1879440，QTW 人量），CV1 逐页看图核过全部贴合。001:46、001:50 看图无印，未收。现行 `seal_detect`（清空 overrides）这 61 页一方都认不出（模板分 0.11–0.15 < 0.25），所以跑 bench 同样要清空 overrides。032–060 的 18 页等 QTW 推完再收。stratum `qtw|cover_removed`。
