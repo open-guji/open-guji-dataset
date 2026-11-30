@@ -63,6 +63,14 @@ seen = {}
 for o in out:
     n = seen.get(o["id"], 0); seen[o["id"]] = n + 1
     if n: o["id"] += f"-{n+1}"
+# 现包是否仍错（检测线程 11-30 脚本初判，没人看过）：按 id 并进来
+sw = {r["id"]: r for r in rd("still_wrong-检测线程-1130.tsv")}
+for o in out:
+    r = sw.get(o["id"])
+    if r:
+        o["now"] = dict(eval_pack=r["eval_pack"], bbox=json.loads(r["bbox_now_tr"]) if r["bbox_now_tr"].startswith("[") else None,
+                        page_sha256=r["page_sha256"] or None, still_wrong=r["still_wrong_script"], score=float(r["score_max"] or 0),
+                        verified=False)
 (Path(__file__).parent / "items.jsonl").write_text("".join(json.dumps(o, ensure_ascii=False) + "\n" for o in out), encoding="utf-8")
 from collections import Counter
 c = Counter((o["book"], o["granularity"], o["positive"], o["human_verified"], o["status"]) for o in out)
