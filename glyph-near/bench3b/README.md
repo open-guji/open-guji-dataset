@@ -89,3 +89,7 @@ book_knn、near_knn 不读校准表；殿本 cnn_small:gong 已有正式表。
     # 评测（--fit-calib 另出临时校准表；--calib-dir 拿一套校准表覆盖模型旁的表来评）
     PYTHONPATH=. python scripts/eval_near.py <dataset>/glyph-near/bench3b --out report.json [--fit-calib DIR] [--calib-dir DIR]
     guji eval run @near
+
+## 2026-11-30 史記 zy 组改写 chars（CV3）
+- 之矣 2026-11-29 移出 cv 形近字组登记表（cv #2199，自 v0.10.1 起），`bench.json` 史記 `zy` 仍写 `ref: p:之矣`，cv ≥0.10.1 跑 `read-3b-near`／`read-3e-vis` 史記时登记表查不到组而崩（manager v0.7.41 发版护栏 #18678／#18688）。
+- 改为直接写 `chars: [之, 矣]`（方法、模型、触发不变，`pair_shape` 照跑）；不经登记表，也就不守 handling.methods。题目、格、标签都没动。
