@@ -107,6 +107,7 @@
 | | | [context-correction/wholepassage-a24-1108](context-correction/wholepassage-a24-1108) v1 | 31 格（active 27） | 殿本 | 日曰、己已巳 整段文意判字；A24 看图定（ai，非人裁），按 u＋页图坐标＋页图 sha 挂锚 |
 | | | [confusable-context](confusable-context) | 154 | 殿本 | 形近对上下文消歧 |
 | | | [char-candidates](char-candidates) | 7,873 | 见 3c | 按上下文排序并补字 |
+| | | [decide-bench/context-rank](decide-bench/context-rank)（v0.1.0） | 1,639（可救 889／对照 600／池外 150，带权重） | 史記 01–03 | context_rank 首选对金标，人裁抽样，页号＋bbox＋页图 sha 锚定 |
 | 4c 格况 | `cell_state` | [decide-bench/cell-state](decide-bench/cell-state)（起步，v0.1.0） | char 9,422＋non_char 38 | 史記 03、全唐文 004、殿本（non_char 只有殿本） | 人裁 seg_defect 等约 2,200 格待绑框 |
 | 4d 字组 | `group_decision` | [char-groups](char-groups) | 见 3b | 殿本 | 字组定向金标先从全唐文三组起步 |
 | 定字收尾 | `char_decide`（旧名 `seed_admit`） | [decide-bench/small](decide-bench) **主集** | 9,422 格 | 全唐文 004、史記 03、殿本 vol01 | 只跑第四步、关人裁；错放字必须为 0 |

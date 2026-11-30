@@ -124,3 +124,7 @@ cv 是 dev 版、册钉旧语料时设 `GUJI_CORPUS_DRIFT=warn`（run.py 已设�
 ## cell-state（4c 格况，v0.1.0 起步）
 
 见 [cell-state/README.md](cell-state/README.md)：按书分子目录（史記、全唐文、殿本），char 9,422 格＋non_char 38 格，护栏是漏字为 0；seal／occluded／seg_bad 金标待补。
+
+## context-rank（4b 排序首选，v0.1.0）
+
+见 [context-rank/README.md](context-rank/README.md)：史記三册 1,639 格（人裁抽样，分层带权重），指标 `b4_rank_top1`；bench id `decide-rank`。
