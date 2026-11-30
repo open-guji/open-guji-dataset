@@ -90,7 +90,7 @@ python -m open_guji_cv.eval.layout_bench --products <产物根> --book vol05 \
 
 ## 来源、标注人与批次（11-30 补，CV1）
 
-全部 124 条 `label_origin: human`，标注人 Sheldon；每条挂 `anchor.book`＋`page`＋`input.image_sha256`（原图文件 sha256，换图源后据此判金标是否失效）。标注页包原件在项目文件 `A21/版面基准/标注包_*`（草稿 drafts.json＋页图），bench 只读本分片冻结的这份，不读标注页。
+全部 163 条 `label_origin: human`，标注人 Sheldon；每条挂 `anchor.book`＋`page`＋`input.image_sha256`（原图文件 sha256，换图源后据此判金标是否失效）。标注页包原件在项目文件 `A21/版面基准/标注包_*`（草稿 drafts.json＋页图），bench 只读本分片冻结的这份，不读标注页。
 
 | 批次 | 日期 | 页数 | 书 | 标注包 |
 |---|---|---|---|---|
@@ -100,5 +100,7 @@ python -m open_guji_cv.eval.layout_bench --products <产物根> --book vol05 \
 | 史記 r1 | 2026-11-23 | 11 | sj 11 页 | 史記_r1 |
 | 史記 r2（vline_track／outer_bar 开关差异页，两批） | 2026-11-29 | 45 | sj05–40 | 史記 50 页标注页（框型按固定规则收口，粗边框标内边） |
 | 外框复核 r1／r2 | 2026-11-23～29 | 29 | 殿本、全唐文、史記、脈經 | 外框复核_r1／r2，结果并入上列各页的 `frame` 字段，不另立条目 |
+| 朱楓林集 r1 | 2026-11-30 | 20 | mbj1–5（`book` 记 `mbj<册>`，stratum `mbj-body\|single_frame`） | 朱楓林集版面标注页（artifact；四周單边框，`frame` 上下和纸边侧记 `single`、靠版心侧 `none`，线标粗条靠文字一侧的内边）。底稿按单线重调，用户逐页核定，多数页未再动；5:60 未点标完，未收 |
+| 汉书（文渊阁）r1 | 2026-11-30 | 19 | hs01／02／06／26（`book` 记 `hs<册>`，stratum `wyg-body\|double_frame`） | 汉书版面标注页（artifact，用户亲标 19 页；粗外框靠内口径，上下恒内外双线。A21 收件时把上下内框吸附到线中心、外框吸附到粗条靠文字一侧的边，偏差>6px（内）／>8px（外）的保留用户原标；06:3、06:119 是表格页，`n_cols` 不写；26:21 外框越出图边已钳到图边） |
 
 合计：殿本 47、脈經 11、全唐文 10、史記 56 页。坐标左上原点原图像素。**汉书、朱楓林集尚无条目**，标注页已出（11-30），收回后另批并入。
