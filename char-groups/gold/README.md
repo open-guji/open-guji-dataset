@@ -61,3 +61,9 @@
 - guan：殿本 06 补 7 格（官 4、宫 3），`split: test`。06 是 bench3b 的 fit 册，这 7 格拟合时排除、只进 test；guan 共 47 格，test 组内 36（宫 12、官 24）。
 - 19 格人裁与银标（seed_admit）全一致；图用 bench3b 冻结图（dt 046 char_patch、guan vol06 原图块 r.png），已排除已在 gold 里的格。
 - 卡、出页脚本与原始点选：ai-team `domain/CV/CV3/标注页-2026-11-30/`。
+
+## 2026-11-30 补字格永久编号 u（CV3）
+- 按 CV0 11-30 自查要求，给原先只挂锚点（页图 sha＋原图框）的行补 `u`（行顶层 `u`，`anchor.u` 同值，`u_src` 写来源）。来源：中心库字格身份账 `feedback/uid/<册>.jsonl`（史記、全唐文、殿本 siku-zongmu，2026-11-30 拉取），按当时格号 `cell` 查；同一格在账上多份切分里 u 一致才填。
+- 核对：已有 u 的 tx 64、ci 493 用同法查回，557/557 一致。
+- 标签一个没改，版本号不变（只加键）。
+- 补 u：wu 48、hou 50、rr 43、guan 47、dt 62（全部）。

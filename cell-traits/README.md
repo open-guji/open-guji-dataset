@@ -32,3 +32,9 @@
 - 追加进 `gold/residue/items.jsonl`，`stratum: "mine_touch"`：`residue_touch` 开时贴字块上下边、像笔画的高分格（史記 04/05 30、殿本 04/05 4、全唐文 046 8），**非随机抽样**，`stratum_weight` 为空，不能估总体，只用于检出率与查准。
 - Sheldon 第二次点后页面存下：是 10（史記 8、全唐文 2）／否 31／看不清 1（殿本）。residue 正例由 1 格增到 11 格。
 - 全唐文无原图，`crop.path` 是 dataset `glyph-near/bench3b` 冻结 char_patch 原样拷贝；史記、殿本按 anchor 从原图裁。
+
+## 2026-11-30 补字格永久编号 u（CV3）
+- 按 CV0 11-30 自查要求，给原先只挂锚点（页图 sha＋原图框）的行补 `u`（行顶层 `u`，`anchor.u` 同值，`u_src` 写来源）。来源：中心库字格身份账 `feedback/uid/<册>.jsonl`（史記、全唐文、殿本 siku-zongmu，2026-11-30 拉取），按当时格号 `cell` 查；同一格在账上多份切分里 u 一致才填。
+- 核对：已有 u 的 tx 64、ci 493 用同法查回，557/557 一致。
+- 标签一个没改，版本号不变（只加键）。
+- 补 u：border 60、residue 102、stain 60、merged 53 全部；cut 54 里 53，殿本 04:1:6:-1（列首虚格）1 格在账上两份切分 u 不同（45／41708），不填，只留锚点。
