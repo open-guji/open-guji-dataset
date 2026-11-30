@@ -14,7 +14,7 @@
 | `glyph-human/` | 3,515 | `patch_sha` | 中心库本书字形库 `glyph_instances` 里 `label_status=human` 的刻例（字块图按 sha 存 R2） |
 | `artifact-only/` | 217 | 仅旧格号 | 标注页里有、但中心库人裁事件按格号找不到的标注：多是「不对」（`wrong` 77）、「切分错」（`seg` 51），以及 11-20 字形快审表 77 格整页确认（[QJtDPdiT…](https://claude.ai/artifact/QJtDPdiTn3i1S5Fh8Z8uhR)）没落事件 |
 | `v2-quick-1130/` | 142 | `(book=2, u)` | 第 2 册 cv 0.10.2 重跑后按簇快审页（[artifact](https://claude.ai/artifact/SmFGcdVaembogFpgc5hpzr)，`cards` 集合）：定字 133、看不清 9。用户审到一半停（切分问题多），其中 61 格所在列被 seg check 标出，`status=uncertain`；`raw-cards.jsonl` 是原件 |
-| `v2-clean-1130/` | 38 | `(book=2, u)` | 第 2 册 cv 0.10.5 新 main 上只取 seg check 未标列的待审格（[artifact](https://claude.ai/artifact/JuW3VCChPK9uiwiLLwAdR9)，`cards` 集合）：定字 35（其中用户改字 11）、「错」3（机器字错、没给正字，`verdict=wrong`）。同页「大模型已定」100 格因页面点不动没标，不收 |
+| `v2-clean-1130/` | 138 | `(book=2, u)` | 第 2 册 cv 0.10.5 新 main 上只取 seg check 未标列的待审格（[artifact](https://claude.ai/artifact/JuW3VCChPK9uiwiLLwAdR9)，`cards` 集合）：两可＋认字 38 格（定字 35，其中改字 11；「错」3＝机器字错没给正字，`verdict=wrong`）；大模型先判的 100 格人看过：照大模型 82、看不清 8、切错 10 |
 | `ai-ctx-1130/` | 211 | `(book=2, u)` | 大模型（claude-opus-5-5）按上下文判的文意类待审，`label_origin=ai`、`status=ai_unverified`，**不是人裁，不当金标计分**；sure 165、不确定 16、判为异体选形 30；`run_llm.py` 是调用脚本 |
 | `artifacts-raw/` | 16 份 | — | 16 张标注页数据库原样导出（`index.json` 是每页文档数与回流对照）；`project-files/` 是项目文件夹里的码位页人审 143 格、聚类不对 69 格 |
 
@@ -35,6 +35,8 @@
 - 第 2 册快审这 40 格**还没回流进中心库人裁事件**（库里册 2 没有 human 事件），回流由第 2 册线程做。
 
 ## 版本
+
+- 0.2.2（2026-11-30）：`v2-clean-1130` 补入大模型先判、人看过的 100 格（共 138）。
 
 - 0.2.1（2026-11-30）：追加 `v2-clean-1130`（人标 38 格，干净列）。
 
