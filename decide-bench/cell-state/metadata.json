@@ -1,9 +1,9 @@
 {
   "name": "decide-bench/cell-state",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "schema_version": 1,
   "created": "2026-11-28",
-  "status": "起步（char、non_char、seal／occluded_char 人标 92 格）",
+  "status": "起步（char、non_char、seal／occluded_char 人标 92 格、史記／全唐文切坏空白人标 103 格）",
   "owner": "CV4",
   "sample_unit": "格",
   "books": {
@@ -14,10 +14,16 @@
   "layout": "按书分子目录：<工作区id>/items.jsonl",
   "counts": {
     "988g3f0wsu": {
-      "char": 2951
+      "char": 2951,
+      "human_1130_char": 46,
+      "human_1130_seal": 1,
+      "human_1130_seg_bad": 7,
+      "human_1130_occluded_char": 2
     },
     "995ejelvk0": {
-      "char": 5357
+      "char": 5357,
+      "human_1130_seg_bad": 7,
+      "human_1130_char": 40
     },
     "siku-zongmu": {
       "non_char": 38,
