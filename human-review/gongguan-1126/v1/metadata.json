@@ -1,0 +1,27 @@
+{
+ "name": "human-review/gongguan-1126",
+ "version": "1.0.0",
+ "schema_version": 1,
+ "created": "2026-11-30",
+ "description": "殿本 宫/官 确认页：CNN 与现行文本分歧的 47 格，Sheldon 11-26 点选",
+ "total_samples": 47,
+ "sample_unit": "字格",
+ "label_origin_counts": {
+  "human": 47
+ },
+ "expected_char_counts": {
+  "官": 9,
+  "宫": 34,
+  "?": 3,
+  "seg": 1
+ },
+ "labeler": "Sheldon",
+ "date": "2026-11-26",
+ "source": "https://claude.ai/artifact/VEKQeHD5vrugzy1u1gU1mJ",
+ "anchor": "(book,vol,u)",
+ "book_text_snapshot": "main 11-26，char.json 0.15.x，含 u",
+ "consumers": [
+  "殿本 v0.1 后压待审（ZM 线）；3b/4b 形近字、上下文判字验收"
+ ],
+ "build_command": "python scripts/build_zm_human_review.py（读 source/，只做格式整理）"
+}
