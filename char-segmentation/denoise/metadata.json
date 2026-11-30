@@ -1,0 +1,23 @@
+{
+  "name": "denoise",
+  "version": "1.0.0",
+  "schema_version": 1,
+  "description": "字格背景污点去噪（cv cell_shrink.speck_clean）评测集 v1：六书 bench 页上现行档会擦的难例字块 196 格（脉经未收）。每格冻结原图裁的字块、当时参数擦掉的像素与标签：clean＝擦得对且擦后干净，stain＝擦得对但还有污渍没擦掉（多为印章底），cut＝擦掉了笔画，frame／unsure 不进分。",
+  "created": "2026-11-30",
+  "status": "可用（human 49 格＋claude_screen 银标 147 格）",
+  "owner": "CV2",
+  "sample_unit": "格（char_patch 口径字块）",
+  "books": {
+    "988g3f0wsu": "史記 42",
+    "96mid1ogzk": "殿本《四庫總目》卷首 01",
+    "988g89tszv": "汉书（文渊阁写本）02、26",
+    "995ejelvk0": "全唐文 053",
+    "98y6h42f41": "朱楓林集册 1"
+  },
+  "coord": "anchor.bbox＝raw_page_px@top-right [x0,y0,x1,y1]（同 cell_shrink bbox_page）；anchor.content_sha＝原图页 png 的 sha256；不挂格号",
+  "build": "ai-team domain/CV/A22/字格去噪-2026-11-30/（mine2.py 抽难例、harvest.py 收回人审结果；cv dev（#2247 后）speck_clean 缺省档 thin=0.8）",
+  "bench": "cv eval bench cut-2e-denoise",
+  "changelog": [
+    "1.0.0（2026-11-30 CV2）：首版。Sheldon 11-30 在 glyph_quality 页（原块红擦＋擦后字块）审 49 格：clean 22、stain 16、cut 5、unsure 5、frame 1；CV2 会话里看图筛过的 147 格记 clean（label_origin=claude_screen，银标）；脉经 15 格（灰度二值化断笔，不开）未收。"
+  ]
+}
