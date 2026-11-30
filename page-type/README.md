@@ -128,3 +128,6 @@ python scripts/eval_pagetype.py ../open-guji-dataset/page-type
 1. **判不准就标 `uncertain`**，尤其正文↔职名的过渡段——旧金标里曾有 11 页在那里（2026-08-23 复核后已全部改标，现行金标 uncertain 为 0）；
 2. **换刻本必须重新验证阈值**：`x_cover` / `y_cover` 依赖版式比例，不是
    跨版通用的常数。
+
+## 非殿本页型（11-29，CV1）
+Sheldon 11-29 在两张页型标注页上逐页点选，标注人 Sheldon，共 130 页：脈經（6 册）＋汉书（4 册）的卷首、卷末、字最少页 60 页；史記（sj05/20/40）＋全唐文（qtw005/060/120）70 页（全部点完；其中 7 页目录）。`expected.page_type` 按本分片口径取 `body`／`cover`／`toc`（空白并入正文，`human_type: blank` 保留原点选；汉书卷首封面＋校官名双叶拼页点的是 `spread`，按封面记）；`human_type` 为原点选（body、blank、cover、spread）。挂 `anchor.book`＋`page`＋`sha256`（史記取自册产物包 _raw_index.json 的原图 sha256，全唐文取原图文件 sha256）。汉书 5 个卷首页被点成 spread 或 body，见各条。
