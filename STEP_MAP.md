@@ -57,6 +57,7 @@
 | | | [char-segmentation/touching-cuts-rev5](char-segmentation/touching-cuts-rev5) | 603 | 殿本（现行图源 rev5） | 粘连格线的理想切点；**殿本用这份** |
 | | | [char-segmentation/touching-cuts](char-segmentation/touching-cuts) | 1,803 | 殿本（旧图 CADAL）、北行 | 同上，殿本条目坐标在旧图上，北行仍可用 |
 | | | [char-segmentation/column-level](char-segmentation/column-level) | 117 列 | 殿本 vol01 | 这一列分对了没有 |
+| | | [char-segmentation/cut-foreign](char-segmentation/cut-foreign) | 186 格 | 史記、全唐文、朱楓林集、脉经 | 字框带邻字／带框线：cut_gate 外来墨旗的精度（难例，人审；CV2 11-30） |
 | | | [char-segmentation/column-slots](char-segmentation/column-slots) | 2 | 北行 | 一列几个正文字格 |
 | | | [char-segmentation/seam](char-segmentation/seam) | 27 | 殿本 | 切缝墨率：这一刀是不是切在字上 |
 | | | [char-segmentation/char-drop](char-segmentation/char-drop) | 16 | 殿本 | 字有没有被整个丢掉 |

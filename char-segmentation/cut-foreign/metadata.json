@@ -1,0 +1,23 @@
+{
+  "name": "cut-foreign",
+  "version": "0.1.0",
+  "schema_version": 1,
+  "description": "字框外来墨（带上下邻字／带框线、界行、污渍）评测集 v0.1：四书 cut-bench 页上 cv cut_gate 字框外来墨判据（gates/cell_foreign.py）分数最高的难例＋少量对照共 186 格，Sheldon 2026-11-30 人审：bad＝框里带进邻字一截或框线／界行／污渍，ok＝没问题。",
+  "created": "2026-11-30",
+  "status": "可用（human 186 格；难例挖掘，不是随机样本，只量精度不量召回）",
+  "owner": "CV2",
+  "sample_unit": "格（cell_shrink 字紧框）",
+  "books": {
+    "988g3f0wsu": "史記 42",
+    "995ejelvk0": "全唐文 053",
+    "98y6h42f41": "朱楓林集册 1",
+    "99k3i35yww": "脉经册 1"
+  },
+  "coord": "bbox_page＝raw_page_px@top-right [x0,y0,x1,y1]（同 cell_shrink bbox_page，闭区间）；page_sha256＝原图页 png 的 sha256（同 cut-bench bench.json）；不挂格号",
+  "splits": {"tune": "调参集", "blind": "key sha1 整除 3 余 0；只在定稿和上线前跑"},
+  "build": "ai-team domain/CV/A22/字框怀疑分-2026-11-30/（mk_review.py 挑难例、mk_gold.py 收回）；框＝cv dev b8d4781 现行 cell_shrink 在 cut-bench 冻结页上的输出",
+  "bench": "cv cut_gate 外来墨旗（cv #2283）的精度对照；打分脚本待接 guji bench",
+  "changelog": [
+    "0.1.0（2026-11-30 CV2）：四书 186 格（史記 43、全唐文 41、朱楓林集 51、脉经 51），bad 56／ok 130，对照 24 格全 ok。"
+  ]
+}
