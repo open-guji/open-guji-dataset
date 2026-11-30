@@ -52,13 +52,11 @@ for r in rd(f):
 f = "殿本-seg-positives.tsv"
 for r in rd(f):
     st = r["当前状态"]
-    ledger, named = st.startswith("台账"), st.startswith("现包")
-    status = st if st in ("stale", "retired") else "active"
+    ledger, fixed = st.startswith("台账"), st.startswith("历史错")   # fixed＝Book 点名的旧列端切错，ZM 核过现包已修好
+    status = st if st in ("stale", "retired") else ("fixed" if fixed else "active")
     add("dianben", "96mid1ogzk", r["册"], r["页"], r["列"], r["格号或u"] or None, r["u"], "cell" if r["格号或u"] else "col",
-        r["错误类型"], r["来源"], "ZM" if ledger else ("Book 点名" if named else "Sheldon"), not (ledger or named),
-        None if named else True, status=status,   # Book 点名 8 列：列号方向未核（16:164:3 经 Q3 核实是列号数反、并非切错），一律未定
-        note="；".join(x for x in (r["备注"], st if (ledger or named) else "",
-                                  "Q3 11-30 核：列号左右数反，该列不是切错" if (named and r["册"] == "16" and r["页"] == "164") else "") if x), raw=f)
+        r["错误类型"], r["来源"], "ZM" if ledger else ("Book 点名" if fixed else "Sheldon"), not ledger, True, status=status,
+        note="；".join(x for x in (r["备注"], st if ledger else "") if x), raw=f)
 for o in out:
     o["id"] = f"{o['book']}:{o['vol']}:{o['page']}:{o['col']}" + (f":{o['slot']}" if o["slot"] else "") + "#" + hashlib.sha1((o["source"] or "").encode()).hexdigest()[:6]
 seen = {}

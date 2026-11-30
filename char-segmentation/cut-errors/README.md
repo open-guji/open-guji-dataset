@@ -15,12 +15,12 @@
 | 朱楓林集（mbj） | 46（17 格 stale） | — | 带原图 bbox |
 | 史記（shiji） | 53 | 449 | 人（Sheldon、网站读者）点出的 52 列；其余是 SJ 看图定框的钉子列（`human_verified: false`，较可信但不是人直接点的）。钉子修好后现行主包已切对，量召回要用修复前的产物（旧主包 cv0.7.112） |
 | 汉书（hanshu） | 71 | — | 38 格是快审页「字形标错」，未必是切分错（`positive: null`，未定）；18 格是 WYG 叠图复核、已用钉子修的（`human_verified: false`，带错误类型） |
-| 殿本（dianben） | 见右 | 见右 | 共 1057 条，都是中心库人裁（手切格、字块质量、挪线、改格数）。**921 条 stale**：页号是 10-27 换图源前的旧页号，对现图不对应，只能看类型分布；能直接用的是 active 117 条；Book 点名的 8 列列号方向没核过（其中 16:164:3 经 Q3 核实是列号左右数反、并非切错），一律 `positive: null`、不计召回；retired 6、根因台账 5（`human_verified: false`） |
+| 殿本（dianben） | 见右 | 见右 | 共 1056 条，都是中心库人裁（手切格、字块质量、挪线、改格数）。**921 条 stale**：页号是 10-27 换图源前的旧页号，对现图不对应，只能看类型分布；能直接用的是 active 117 条；Book 点名的 7 列是历史错、ZM 核过现包（cv0.7.116）已修好，`status: fixed`，量召回要用修复前的产物（原点名的 16:164:3 是列号数反、并非切错，已删）；retired 6、根因台账 5（`human_verified: false`） |
 
 计召回时的缺省口径：`positive == true` 且 `human_verified == true` 且 `status == "active"`。
 
 ## 字段（items.jsonl 一行一条）
-`id`、`book`（短名）、`book_id`、`vol`、`page`、`col`、`slot`（格级才有，含 a／b）、`u`（字格永久编号，有才填）、`granularity`（cell／col）、`error_type`（来源给的粗分或根因描述，多数为空）、`positive`（true／false／null）、`human_verified`、`labeler`、`status`（active／stale／retired：stale＝标注时的格号来自更早的切分，现在只能按页、列粗对）、`bbox_page`（raw_page_px@top-right，朱楓林集有）、`source`、`note`、`raw_file`。
+`id`、`book`（短名）、`book_id`、`vol`、`page`、`col`、`slot`（格级才有，含 a／b）、`u`（字格永久编号，有才填）、`granularity`（cell／col）、`error_type`（来源给的粗分或根因描述，多数为空）、`positive`（true／false／null）、`human_verified`、`labeler`、`status`（active／stale／retired／fixed（现包已修好的历史错）：stale＝标注时的格号来自更早的切分，现在只能按页、列粗对）、`bbox_page`（raw_page_px@top-right，朱楓林集有）、`source`、`note`、`raw_file`。
 
 ## 键的局限
 多数条目只有「册:页:列:格号」，格号随重切会变；没有页图 sha。用的时候按 册＋页＋列 对到列，格级再用 u 或 bbox 对。补稳定锚（页图 sha＋bbox）是下一版的事：全唐文的 bbox 在中心库人裁事件 `target.anchor` 里，脉经、汉书要按当时的产物包反查。
@@ -41,4 +41,4 @@
 归一脚本 `build.py`。
 
 ## 版本
-- 0.1.0（2026-11-30，CV2）：六书 2325 条首版（五书 1268＋殿本 1057，殿本 921 条是旧页号 stale）。
+- 0.1.0（2026-11-30，CV2）：六书 2324 条首版（五书 1268＋殿本 1056，殿本 921 条是旧页号 stale）。
