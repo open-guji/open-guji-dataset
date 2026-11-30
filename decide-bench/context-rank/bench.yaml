@@ -1,0 +1,15 @@
+# decide-bench/context-rank 冻结输入（2026-11-30）：快照＝与 small／large 同一批史記 main 产物包（第四步从快照的第三步产物重跑，只跑到 context_rank）。
+# context_rank 缺省关，跑时由 bench 打开（context_rank.enabled=true）；册配置、模型、语料取工作区现行；评测关人裁。
+from: align_ref
+to: context_rank
+eval:
+  use_human_verdicts: false
+params:
+  context_rank: {enabled: true}
+books:
+  - {title: 史記, ws: 988g3f0wsu, vol: "01", pack: cv0.7.59-c10-g23-m2-k25-job5105,
+     digest: 277463abf5e8bea3dec6df1dfc0b8555290193684ce0ee9d376c09624d83b75e}
+  - {title: 史記, ws: 988g3f0wsu, vol: "02", pack: cv0.7.59-c10-g23-m2-k25-job5767,
+     digest: 400c43260a958be0f21cdd48b668f028cf610f1d4e7ec5d9b48fb106434e83f2}
+  - {title: 史記, ws: 988g3f0wsu, vol: "03", pack: cv0.7.59-c10-g23-m2-k25-job5107-a3,
+     digest: 2076b27a78a01ec2a714cc22e565086de39f312603480a74df0ba35d678a84e6}
