@@ -67,6 +67,7 @@
 | | | [char-segmentation/head-raise-columns](char-segmentation/head-raise-columns) | 3 | 殿本 | 列级抬头：抬几格、首字被切 |
 | | | [char-segmentation/jiazhu-tail](char-segmentation/jiazhu-tail) | 60 | 殿本 | 双行小注段端收编 |
 | | | [char-segmentation/jiazhu-short-note-miss](char-segmentation/jiazhu-short-note-miss) | 6 | 殿本 | 提要末尾短小注漏检（已知错例，待改） |
+| | | [char-segmentation/jiazhu-kind-hard](char-segmentation/jiazhu-kind-hard) | 98 格 | 脉经 1、全唐文 053 | 小注格类型难例：大字／雙行／右半格判得对不对（Q3，0.1.0） |
 | | | [column-layout](column-layout) | 36 列 | 殿本 | 列型：刚性／弹性排布 |
 | 2e 字框压缩 | `cell_shrink` | [char-segmentation/shrink-ink](char-segmentation/shrink-ink) | 301 格 | 史記、全唐文 | 列中干净字紧框切笔／带渣（v0.1，金标由人核格界＋连通域推出；CV2 11-28）；列端见 2c cut-frame |
 | | | [char-segmentation/instances](char-segmentation/instances) | 1,264 | 殿本、北行 | 单字图块四分类＋缺陷子类 |

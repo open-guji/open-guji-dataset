@@ -13,14 +13,17 @@ cell_shrink 给的字紧框里，有没有带进**上下邻字的一截笔画**�
 ## 第二轮（0.2.0，2026-11-30）
 字框质量模型 cellq（四个头：带进邻字 foreign、字被切掉 trunc、并字 merge、劈字 split）在脉经册 1／册 2、朱楓林集册 1 现行产物包上打分，按分数分层挑 84 格（`stratum`：f_hi／f_mid＝foreign 头 ≥0.7／0.4–0.7，t_hi＝trunc 头高，ms_only＝只有 merge／split 头高，heur_only＝只有规则旗报，lowmid、ctl＝对照）。Sheldon 当天点完，并说明口径：**只点大错；上下邻字的微小带入不算，那要靠折线切解决，现在的直线切位已经比较准。**
 
-| 档 | 判错／总数 |
+| 档（按 cellq m5 真分，`band_m5`） | 判错／总数 |
 |---|---|
-| t_hi | 10／14 |
-| f_hi | 9／21 |
-| f_mid | 3／21 |
-| ms_only | 3／8 |
-| heur_only | 1／12 |
-| lowmid＋ctl | 0／8 |
+| t_hi（trunc ≥0.5） | 11／13 |
+| f_hi（foreign ≥0.7） | 8／19 |
+| f_mid（foreign 0.4–0.7） | 3／19 |
+| ms_only（只有 merge／split ≥0.5） | 3／7 |
+| low（四头都低） | 1／26 |
+
+四头最大分 ≥0.5 的 52 格里 25 格是大错（召回 25／26）；≥0.7 的 30 格里 17 格；≥0.9 的 6 格全是。
+
+**0.2.1 更正**：挑样时有 8 格的模型分对错了格（脚本把分数按行下标对到另一份顺序不同的格表上，只在有小注的列里错位），所以 `stratum`（当时挑进来的理由）与真分不符：7 格判好的格真分其实接近 0，1 格判错的格真分 0.38。框和人标不受影响。真分在 `score_at_build.cellq_m5`，当时页面用的分留在 `cellq_m5_shown`，`band_m5` 是按真分重分的档。上表按真分算。
 
 84 格里有 10 格第一轮审过（同一个框）：5 格标签不变，5 格由 bad 改成 ok，全是朱楓林集贴边带一条框线的格。所以两轮口径不同，统一用 `major` 字段：
 
@@ -40,6 +43,9 @@ cell_shrink 给的字紧框里，有没有带进**上下邻字的一截笔画**�
 | hl_rows≥3（横线穿框） | 0 | 0 | 9/14 | 0 |
 
 分子＝人标 bad，分母＝该旗报出的格。另：脉经第 2 册 MJ 人标切错 10 格（decide-bench/book-human/99k3i35yww/v2-clean-1130）旗抓到 6 格，漏的 4 格是整块切错。
+
+## 与 cell-defect 词表的对应
+cv `doc/参考/跨板块接口.md` 把坏格金标词表合一为 `cell-defect`。本集只标 bad／ok（与 `major`），不分缺陷类。按挑样来源粗分：第一轮 `stratum=nb` → `foreign_ink`，`out`／`hline` → `frame_line`；第二轮按模型的头：foreign → `foreign_ink`（含 `frame_line`），trunc、split → `cut_stroke`（含劈字、吞半字），merge → `merged`。要细分类别时另标。
 
 ## 局限
 - 框随切分变：key 里的列、slot 只是审时位置，比对用 `page_sha256`＋`bbox_page`（与新框 IoU 配对）。

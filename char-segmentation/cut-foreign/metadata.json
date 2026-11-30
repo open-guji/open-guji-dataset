@@ -1,6 +1,6 @@
 {
   "name": "cut-foreign",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "schema_version": 1,
   "description": "字框质量（带邻字／带框线／字被切掉／并字劈字）人审评测集：cv 出口闸报出的难例＋少量对照，Sheldon 人审。v0.2 共 260 格：第一轮 186 格（外来墨规则旗挑的）、第二轮 74 格新格＋10 格复审（字框质量模型 cellq 四个头分数分层挑的）。major＝按「只算大错」口径是不是错。",
   "created": "2026-11-30",
@@ -22,11 +22,19 @@
   "bench": "cv cut_gate 外来墨旗（cv #2283）的精度对照；打分脚本待接 guji bench",
   "changelog": [
     "0.1.0（2026-11-30 CV2）：四书 186 格（史記 43、全唐文 41、朱楓林集 51、脉经 51），bad 56／ok 130，对照 24 格全 ok。",
-    "0.2.0（2026-11-30 CV2）：加第二轮 84 格（脉经册 1 24、册 2 21、朱楓林集册 1 39；按 cellq m5 四头分数分层：f_hi 21、f_mid 21、t_hi 14、ms_only 8、heur_only 12、lowmid 4、ctl 4），其中 10 格第一轮审过（同框），以第二轮为准并留 label_round1。新增字段 round、major、label_round1、stratum_round2；score_at_build 第二轮带 cellq_m5 四头分数。major：true 61／false 184／null 15。"
+    "0.2.0（2026-11-30 CV2）：加第二轮 84 格（脉经册 1 24、册 2 21、朱楓林集册 1 39；按 cellq m5 四头分数分层：f_hi 21、f_mid 21、t_hi 14、ms_only 8、heur_only 12、lowmid 4、ctl 4），其中 10 格第一轮审过（同框），以第二轮为准并留 label_round1。新增字段 round、major、label_round1、stratum_round2；score_at_build 第二轮带 cellq_m5 四头分数。major：true 61／false 184／null 15。",
+    "0.2.1（2026-11-30 CV2）：更正第二轮 8 格的 score_at_build.cellq_m5（挑样脚本把分数按行下标对到了另一份顺序不同的格表上，有小注的列里错位；框与人标不受影响，原来显示的分留在 cellq_m5_shown）。加 band_m5（按真分重分的档）；README 各档结果按真分重算；加 cell-defect 词表映射。"
   ],
   "label_standard": {
     "round1": "bad＝框里带进邻字一截或框线／界行／污渍（带一点也算）",
     "round2": "bad＝大错才算（成块带进邻字、字被切掉一块、并字、劈字、印章污块）；上下邻字的微小带入、贴边的细框线不算（Sheldon 2026-11-30：这些要靠折线切解决，直线切位已经比较准）",
     "major": "统一到第二轮口径：第二轮标签照用；第一轮 ok→false；第一轮带邻字档（stratum=nb）bad→true；第一轮带框线／横线档（out／hline）bad→null（两轮都审过的 5 格全部由 bad 改成 ok，这一档待重审）"
+  },
+  "cell_defect_map": {
+    "说明": "cv doc/参考/跨板块接口.md 的 cell-defect 词表。本集只有 bad／ok 与 major，不分缺陷类；按模型的头粗分时：foreign→foreign_ink（含 frame_line，第一轮 stratum=out／hline 的多是 frame_line），trunc、split→cut_stroke（含劈字、吞半字），merge→merged",
+    "label": {
+      "bad": "有缺陷（类别未细分）",
+      "ok": "无"
+    }
   }
 }

@@ -38,6 +38,7 @@
 - 1.3.1（2026-11-30，CV2）：史記 12 列 checked 金标改 18 条格线（Sheldon cut_check 页逐条核，旧线压字），见 `shiji/reviews/line-fix-1130.json`。
 - 1.3.2（2026-11-30，CV2）：史記 61 列 checked 金标再改 99 条格线（压墨线 81＋现行切线偏差 30，Sheldon cut_check 页逐条核：88 认建议线、11 拖新线），见 `shiji/reviews/line-fix-1130b.json`。新旧金标下同一产物列全对 281→279／310。
 - 1.4.0（2026-11-30，CV2）：新增脉经册 1 剩余 24 页（checked 247＋人钉 4 列）、全唐文 031–058 难例 24 页（checked 152＋人钉 37 列），页单在 `<书>/bench.next.json`，**bench.json 等 v0.10.9 发完再并**；34 列改过框待确认（`status: fixed_pending`，不计分）；脉经册 1 改 16 条格线。详见 metadata.json changelog。
+- 1.4.1（2026-11-30，CV2）：全唐文 053 册 6 格类型改右半格 jiazhu_a（「闕 N 字」跨列的单个右半小字，原标大字 4、雙行 2），见 `qtw/reviews/que-half-1130.json`。
 - 1.0.0（2026-11-28，CV2）：从 ai-team cut-bench gold 原样搬来（截至 11-25 v1.1 修正、11-27 折线不在这里，折线在 `cut-lattice/polylines.jsonl`）。
 - 1.2.1（2026-11-29，CV0）：殿本册号 vol01→01（统一册号位数），只改文件名与册键。
 - 1.2.0（2026-11-29，CV2）：加朱楓林集册 1 共 16 页（hard＝主包上按列难度分挑，random＝10–113 页 seed 1129；抽样与脚本见 ai-team domain/CV/A22/切字标注页-2026-11-29/）。

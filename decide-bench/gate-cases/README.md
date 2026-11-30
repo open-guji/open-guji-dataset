@@ -18,3 +18,6 @@ channel（事故通道／批次）、human、written、expect（block_or_review�
 
 ## 全唐文新册（CV4，2026-11-30）
 `qtw-newvol-human.jsonl`：全唐文 031、046 的 100 格人裁（来自 `decide-bench/qtw-new` v0.1.0 active 格），category=wrong_admit_human＝该格不得放行成别的字（不放行，或放行字＝人裁字）。格号取冻结包 key，随重切分会漂（no_cell 计数照报）；`vol` 写全（031、046）。
+
+## 全唐文新册放行抽查（CV4，2026-11-30）
+`qtw-newvol-audit.jsonl`（`tools/split_qtw_audit.py` 生成，211 行）：qtw-new v0.2.0 的放行抽查。`category=wrong_admit_audit`（199 格，金标＝`human`，不放行或放行字＝金标；含抽查点错经复核机器字对的 4 格）；`category=audit_bad_char`（12 格＝送审点错 9＋终判放行错 3，`written`＝机器错字，要求不放行或放行字≠错字）。`channel`＝抽样时的通道（送审格写「送审(未放行)」，它们不是放行通道）。终判放行错 3 格（031:40:3:16 七→匕、046:83:4:20a 干→千、046:139:3:11 氏→氐）带 `known_exception`，修后移除。decide-guards 读本文件时另出 `channel_audit`（按通道的 抽到／放行对／放行错／送审／Wilson 95% 上限）。
