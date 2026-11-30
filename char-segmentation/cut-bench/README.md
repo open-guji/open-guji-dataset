@@ -26,6 +26,7 @@
 `freeze --gold-from <本目录>/<书>` 直接拷本集金标，不再从产物包起草稿。
 
 ## 版本
+- 1.3.1（2026-11-30，CV2）：史記 12 列 checked 金标改 18 条格线（Sheldon cut_check 页逐条核，旧线压字），见 `shiji/reviews/line-fix-1130.json`。
 - 1.0.0（2026-11-28，CV2）：从 ai-team cut-bench gold 原样搬来（截至 11-25 v1.1 修正、11-27 折线不在这里，折线在 `cut-lattice/polylines.jsonl`）。
 - 1.2.1（2026-11-29，CV0）：殿本册号 vol01→01（统一册号位数），只改文件名与册键。
 - 1.2.0（2026-11-29，CV2）：加朱楓林集册 1 共 16 页（hard＝主包上按列难度分挑，random＝10–113 页 seed 1129；抽样与脚本见 ai-team domain/CV/A22/切字标注页-2026-11-29/）。
