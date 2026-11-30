@@ -1,67 +1,137 @@
 {
- "shiji": {
-  "nb": {
-   "ok": 8,
-   "bad": 17
+ "round1": {
+  "shiji": {
+   "nb": {
+    "ok": 8,
+    "bad": 17
+   },
+   "hline": {
+    "ok": 2
+   },
+   "ctl": {
+    "ok": 6
+   },
+   "out": {
+    "ok": 9,
+    "bad": 1
+   }
   },
-  "hline": {
-   "ok": 2
+  "qtw": {
+   "nb": {
+    "ok": 5,
+    "bad": 10
+   },
+   "out": {
+    "ok": 9,
+    "bad": 1
+   },
+   "ctl": {
+    "ok": 6
+   },
+   "hline": {
+    "ok": 10
+   }
   },
-  "ctl": {
-   "ok": 6
+  "mbj": {
+   "ctl": {
+    "ok": 6
+   },
+   "nb": {
+    "ok": 19,
+    "bad": 3
+   },
+   "hline": {
+    "bad": 4,
+    "ok": 4
+   },
+   "out": {
+    "bad": 3,
+    "ok": 3
+   }
   },
-  "out": {
-   "ok": 9,
-   "bad": 1
+  "maijing": {
+   "ctl": {
+    "ok": 6
+   },
+   "out": {
+    "bad": 6,
+    "ok": 3
+   },
+   "nb": {
+    "ok": 20,
+    "bad": 5
+   },
+   "hline": {
+    "ok": 10
+   }
   }
  },
- "qtw": {
-  "nb": {
-   "ok": 5,
-   "bad": 10
+ "round2": {
+  "mbj": {
+   "out": {
+    "ok": 4
+   },
+   "nb": {
+    "ok": 2,
+    "bad": 1
+   },
+   "hline": {
+    "ok": 2
+   },
+   "lowmid": {
+    "ok": 2
+   },
+   "ctl": {
+    "ok": 2
+   },
+   "f_mid": {
+    "ok": 8,
+    "bad": 1
+   },
+   "heur_only": {
+    "ok": 4
+   },
+   "ms_only": {
+    "ok": 3
+   },
+   "t_hi": {
+    "bad": 5
+   },
+   "f_hi": {
+    "bad": 3,
+    "ok": 2
+   }
   },
-  "out": {
-   "ok": 9,
-   "bad": 1
-  },
-  "ctl": {
-   "ok": 6
-  },
-  "hline": {
-   "ok": 10
-  }
- },
- "mbj": {
-  "ctl": {
-   "ok": 6
-  },
-  "out": {
-   "bad": 6,
-   "ok": 4
-  },
-  "nb": {
-   "ok": 21,
-   "bad": 4
-  },
-  "hline": {
-   "bad": 6,
-   "ok": 4
-  }
- },
- "maijing": {
-  "ctl": {
-   "ok": 6
-  },
-  "out": {
-   "bad": 6,
-   "ok": 4
-  },
-  "nb": {
-   "ok": 20,
-   "bad": 5
-  },
-  "hline": {
-   "ok": 10
+  "maijing": {
+   "out": {
+    "ok": 1
+   },
+   "f_mid": {
+    "ok": 9,
+    "bad": 2
+   },
+   "ms_only": {
+    "ok": 2,
+    "bad": 3
+   },
+   "heur_only": {
+    "ok": 4,
+    "bad": 1
+   },
+   "t_hi": {
+    "ok": 3,
+    "bad": 5
+   },
+   "f_hi": {
+    "ok": 6,
+    "bad": 5
+   },
+   "ctl": {
+    "ok": 2
+   },
+   "lowmid": {
+    "ok": 2
+   }
   }
  }
 }

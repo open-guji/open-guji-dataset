@@ -16,6 +16,7 @@
 朱楓林集、汉书只核到字数与大致位置（checked_level count），9 列待修（26:10:2、6、7、8 与 02:2:2、3、5、8 两个卷首页，02:159:5）。
 
 ## 文件
+- `<书>/bench.next.json`（有才看）：已入库、还没并进 bench.json 的新页（页单、来源包、页图 sha256）。`status: fixed_pending`＝看图改过框、等确认页的列，`origin_before` 记它原来的 label_origin。
 - `<书>/bench.json`：册、页、冻结时的产物包、测试集划分 `splits`（random＝随机整页，量真实准确率；hard＝有人钉的页与点名难例，偏低）。
 - `<书>/<册>-<页4位>.jsonl`：一列一行。`label_origin`：human＝人钉或人修过、Sheldon 确认；checked＝算法格经人抽查全对（`checked_level`：count 只核到字数与大致位置，cut 切点也核过）；silver＝没抽查的草稿（`status: draft`，不计分）。`status: needs_fix` 金标待修，不计分。
 - 每列：`n`、`kinds`（L1 字数与类型序列），`cells[]`：`slot`、`sub`、`kind`、`quad`（L2 格四边形）、`tight`（冻结时的紧框，**不是金标**：人钉只定上下，左右沿用列宽）。坐标一律原图 raw_page_px@top-right。
@@ -36,6 +37,7 @@
 ## 版本
 - 1.3.1（2026-11-30，CV2）：史記 12 列 checked 金标改 18 条格线（Sheldon cut_check 页逐条核，旧线压字），见 `shiji/reviews/line-fix-1130.json`。
 - 1.3.2（2026-11-30，CV2）：史記 61 列 checked 金标再改 99 条格线（压墨线 81＋现行切线偏差 30，Sheldon cut_check 页逐条核：88 认建议线、11 拖新线），见 `shiji/reviews/line-fix-1130b.json`。新旧金标下同一产物列全对 281→279／310。
+- 1.4.0（2026-11-30，CV2）：新增脉经册 1 剩余 24 页（checked 247＋人钉 4 列）、全唐文 031–058 难例 24 页（checked 152＋人钉 37 列），页单在 `<书>/bench.next.json`，**bench.json 等 v0.10.9 发完再并**；34 列改过框待确认（`status: fixed_pending`，不计分）；脉经册 1 改 16 条格线。详见 metadata.json changelog。
 - 1.0.0（2026-11-28，CV2）：从 ai-team cut-bench gold 原样搬来（截至 11-25 v1.1 修正、11-27 折线不在这里，折线在 `cut-lattice/polylines.jsonl`）。
 - 1.2.1（2026-11-29，CV0）：殿本册号 vol01→01（统一册号位数），只改文件名与册键。
 - 1.2.0（2026-11-29，CV2）：加朱楓林集册 1 共 16 页（hard＝主包上按列难度分挑，random＝10–113 页 seed 1129；抽样与脚本见 ai-team domain/CV/A22/切字标注页-2026-11-29/）。
