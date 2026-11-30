@@ -1,0 +1,12 @@
+# decide-bench/qtw-new 冻结输入（2026-11-30，CV4）：全唐文 031、046 两个新册（cv 0.9.4、code 13）。跑分：cv open_guji_cv/eval/decide_bench/run.py --shard <这里>
+# 快照＝册的 main 产物包（R2，按 label 取回，digest 核对）；第三步 3b（glyph_near）起重跑到定字收尾（快照早于 3b 步，包里没有 glyph_near）。
+# 金标＝事件人裁＋包内人裁（见 README），未逐格抽审；status=disputed／review 的格不评测。
+from: glyph_near
+to: seed_admit
+eval:
+  use_human_verdicts: false
+books:
+  - {title: 全唐文, ws: 995ejelvk0, vol: "031", pack: cv0.9.4-c80-g-a7720e-k13-qtw031-ms5,
+     digest: 78dca9371ce09c932abe98e4bb91262ebc1e9c49ee1f5c01e9309b2d6f3af7bf}
+  - {title: 全唐文, ws: 995ejelvk0, vol: "046", pack: cv0.9.4-c81-g-350dd9-k13-qtw046-ms7-a3,
+     digest: ef96e0da7b91d8f6062db72e15811dc12950ca708d7fa38861c49d566508d4d0}

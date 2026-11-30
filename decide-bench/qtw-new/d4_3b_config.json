@@ -1,0 +1,128 @@
+{
+ "_说明": "d4=compare 的 3b 方法配法（全唐文，按登记表 ref 挂 3b；CV4 2026-11-30，同 ai-team domain/CV/A24/decide-bench/d4-compare-史記全唐文-2026-11-30/）。glyph_near、char_decide 两节并进两个变体的参数；from3b＝现役 Q 另加的 group_flow_near_from_3b。模型路径相对工作区数据目录 config/groups/，工作区根也要有一份（见 README）。",
+ "glyph_near": {
+  "groups": {
+   "rr": {
+    "ref": "rr",
+    "trigger": "cands",
+    "methods": {
+     "rr_shape": "config/groups/rr_shape.json"
+    }
+   },
+   "wu": {
+    "ref": "wu",
+    "trigger": "cands",
+    "methods": {
+     "wu_shape": "config/groups/wu_shape.json"
+    }
+   },
+   "hou": {
+    "ref": "hou",
+    "trigger": "cands",
+    "methods": {
+     "hou_shape": "config/groups/hou_shape.json"
+    }
+   },
+   "dt": {
+    "ref": "dt",
+    "trigger": "cands",
+    "methods": {
+     "pair_shape": {
+      "path": "config/groups/pair_shape_dt.json",
+      "pair": [
+       "大",
+       "太"
+      ]
+     }
+    }
+   },
+   "wyu": {
+    "ref": "wyu",
+    "trigger": "cands",
+    "methods": {
+     "pair_shape": {
+      "path": "config/groups/pair_shape_wyu.json",
+      "pair": [
+       "王",
+       "玉"
+      ]
+     }
+    }
+   },
+   "yh": {
+    "ref": "yh",
+    "trigger": "cands",
+    "methods": {
+     "pair_shape": {
+      "path": "config/groups/pair_shape_yh.json",
+      "pair": [
+       "還",
+       "遺"
+      ]
+     }
+    }
+   },
+   "men": {
+    "ref": "men",
+    "trigger": "cands",
+    "methods": {
+     "book_knn": "config/groups/book_knn/men.json"
+    }
+   },
+   "chuo": {
+    "ref": "chuo",
+    "trigger": "cands",
+    "methods": {
+     "book_knn": "config/groups/book_knn/chuo.json"
+    }
+   },
+   "qg": {
+    "ref": "zy",
+    "chars": [
+     "千",
+     "干"
+    ],
+    "trigger": "cands",
+    "methods": {
+     "stroke_veto": {
+      "path": "config/groups/stroke_veto.json",
+      "group": "qg"
+     }
+    }
+   },
+   "_guard": {
+    "trigger": "guard",
+    "gap": true,
+    "methods": {
+     "near_knn": "config/groups/near_knn.json"
+    }
+   }
+  }
+ },
+ "char_decide": {
+  "group_flow_rr_shape": "config/groups/rr_shape.json",
+  "group_flow_wu_shape": "config/groups/wu_shape.json",
+  "group_flow_hou_shape": "config/groups/hou_shape.json",
+  "group_flow_pair_shapes": {
+   "大太": "config/groups/pair_shape_dt.json",
+   "王玉": "config/groups/pair_shape_wyu.json",
+   "還遺": "config/groups/pair_shape_yh.json"
+  },
+  "group_flow_book_knn": {
+   "men": "config/groups/book_knn/men.json",
+   "chuo": "config/groups/book_knn/chuo.json"
+  },
+  "group_flow_near_knn": "config/groups/near_knn.json",
+  "stroke_veto": "config/groups/stroke_veto.json",
+  "near_knn_gap": true
+ },
+ "from3b": [
+  "rr_shape",
+  "wu_shape",
+  "hou_shape",
+  "pair_shape",
+  "book_knn",
+  "near_knn",
+  "stroke_veto"
+ ]
+}
