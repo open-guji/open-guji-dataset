@@ -124,14 +124,27 @@ def main():
                              "u": u, "char": ch, "src": src, "kind": cell.get("kind"), "col": g["col"],
                              "slot": cell.get("slot"), "sub": cell.get("sub"), "origin": g["label_origin"],
                              "pack_char": pch, "ref_char": rch, "pack_channel": pk.get("channel") if pk else None})
+    # 人裁覆盖：chars_overrides.jsonl 每行 {vol,u,char?,src,note,by,date}，按（册,u）改字与来源档；src=hold 表示暂不计分
+    ovp, n_ov = gd / "chars_overrides.jsonl", 0
+    if ovp.exists():
+        ov = {(str(o["vol"]), o["u"]): o for o in map(json.loads, ovp.read_text(encoding="utf-8").splitlines()) if o}
+        for r in rows:
+            o = ov.get((str(r["vol"]), r["u"]))
+            if o:
+                stat[r["src"]] -= 1
+                if o.get("char"):
+                    r["char"] = o["char"]
+                r["src"] = o["src"]; r["override"] = o.get("note", "")
+                stat[r["src"]] += 1; n_ov += 1
+    audit = json.loads((gd / "chars_audit.json").read_text(encoding="utf-8")) if (gd / "chars_audit.json").exists() else None
     try:
         bt_rev = subprocess.run(["git", "-C", a.book_text, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     except OSError:
         bt_rev = ""
     meta = {"_meta": {"cut_bench_version": ver, "book_id": bid, "book_text_commit": bt_rev, "pack": a.pack_label,
                       "space": "page_image_px@top-left", "n": len(rows), "by_src": dict(stat),
-                      "note": "主键 page_image_sha256＋bbox_xywh；col／slot／sub 只备查（核线位后会变）。主指标只算 src∈{human,agree}。",
-                      "agree_audit": None}}
+                      "note": "主键 page_image_sha256＋bbox_xywh；col／slot／sub 只备查（核线位后会变）。主指标只算 src∈{human,agree}，严格按码位（Sheldon 2026-11-30 定，不折叠异体）；src=hold 是待定的异体组，暂不计分。",
+                      "agree_audit": audit, "overrides": n_ov}}
     print(a.book, len(rows), dict(stat), "by split", dict(Counter((r["split"], r["src"]) for r in rows)))
     if a.write:
         with open(gd / "chars.jsonl", "w", encoding="utf-8") as fh:
