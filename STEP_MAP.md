@@ -85,6 +85,7 @@
 | | | [char-normalization](char-normalization) | 32 | 殿本 | 字块归一化回归门（3a 的前处理） |
 | 3b 形近字组 | `glyph_near` | [char-groups](char-groups) **主集** | jys 695、ry 1,830、rr 2,442 格 | 殿本 | 己已巳、日曰、入人八，每组一个子目录；4d 也用 |
 | | | [glyph-near/bench3b](glyph-near/bench3b) | 6 册 162,710 格（触发冻图 9,614） | 全唐文、史記、殿本 | 3b 整体：各组触发量、覆盖率、方法间一致率、准确率／弃权、ECE、耗时；每书 test＋fit 两册，fit 册给临时校准按册留出 |
+| | | [human-review/pairkind-1121](human-review/pairkind-1121) v1 | 136 对（人裁 25、自动 111） | 不分书 | 字对是同义异体（V）还是纯形近（C）；Sheldon 11-21 审阅页，按字对挂锚；4d 也可用 |
 | | | [char-normalization/codepoint-qtw-995ejelvk0](char-normalization/codepoint-qtw-995ejelvk0) | 4 小步 883 格（2026-11-29 起） | 全唐文 | 码位异体人裁（𨽾隷隸、剌刺疎踈攢攅、遙遥、巿→市），金标挂 u |
 | 3c 按图候选 | `glyph_candidate` | [char-candidates](char-candidates) **主集** | 7,873 | 殿本 4,206、全唐文 2,162、史記 1,505 | 甲层前 1、前 50 命中；4b 也用 |
 | | | [human-review/qtw-995ejelvk0](human-review/qtw-995ejelvk0) v1 | 1,844（active 1,783） | 全唐文 | Sheldon 人审页定字金标，按 u＋页图坐标＋页图 sha 挂锚；快审页与逐格卡分层报；3c/4b 可读 |
@@ -103,6 +104,7 @@
 | | | [char-segmentation/align-gate](char-segmentation/align-gate) | 4 | 殿本 | 采信闸回归 |
 | | | [ref-mismatch](ref-mismatch) | 87 | 殿本 | 人裁字 ≠ 整理本字 |
 | 4b 上下文 | `context_decide`、`context_rank` | [context-correction](context-correction)（用 `samples_v2/`） | 12 页／约 1,680 槽位 | 殿本 | 上下文＋LM 纠正，候选冻结 |
+| | | [context-correction/wholepassage-a24-1108](context-correction/wholepassage-a24-1108) v1 | 31 格（active 27） | 殿本 | 日曰、己已巳 整段文意判字；A24 看图定（ai，非人裁），按 u＋页图坐标＋页图 sha 挂锚 |
 | | | [confusable-context](confusable-context) | 154 | 殿本 | 形近对上下文消歧 |
 | | | [char-candidates](char-candidates) | 7,873 | 见 3c | 按上下文排序并补字 |
 | 4c 格况 | `cell_state` | [decide-bench/cell-state](decide-bench/cell-state)（起步，v0.1.0） | char 9,422＋non_char 38 | 史記 03、全唐文 004、殿本（non_char 只有殿本） | 人裁 seg_defect 等约 2,200 格待绑框 |

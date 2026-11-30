@@ -1,0 +1,24 @@
+{
+ "name": "human-review/pairkind-1121",
+ "version": "1.0.0",
+ "schema_version": 1,
+ "created": "2026-11-30",
+ "description": "形近字对是同义异体（V）还是纯形近（C）：Sheldon 11-21 在审阅页上裁的 25 对（全 C），外加同页列出、按字义自动定的 111 对（label_origin=ai）",
+ "total_samples": 136,
+ "sample_unit": "字对",
+ "label_origin_counts": {
+  "human": 25,
+  "ai": 111
+ },
+ "pair_kind_counts": {
+  "V": 74,
+  "C": 62
+ },
+ "labeler": "Sheldon（human）；A31 初判（ai）",
+ "date": "2026-11-21",
+ "source": "https://claude.ai/artifact/7YzXeobC7WUkYDu4kWjChj",
+ "consumers": [
+  "open-guji-cv config/dicts/variants.pairkind.tsv（来路「人定」那 25 对即本集 human 部分）"
+ ],
+ "build_command": "python scripts/build_gm2_pairkind.py human-review/pairkind-1121/v1"
+}

@@ -1,0 +1,25 @@
+{
+ "name": "context-correction/wholepassage-a24-1108",
+ "version": "1.0.0",
+ "schema_version": 1,
+ "created": "2026-11-30",
+ "description": "殿本日曰、己已巳 整段文意判字试点（A31，11-08）里风险最高的格，A24 看放大裁图＋整段文意定的字；按 u＋页图 bbox＋页图 sha 挂锚",
+ "total_samples": 31,
+ "sample_unit": "字格",
+ "status_counts": {
+  "active": 27,
+  "uncertain": 4
+ },
+ "label_origin": "ai",
+ "labeler": "A24（CV4 前身）",
+ "date": "2026-11-08",
+ "volumes": 25,
+ "pages": 31,
+ "book_text_commit": "5ae404c08d7bee37ee6f3629633b99419dd99106",
+ "gold_differs_from_book_text": [
+  "siku:vol27:u18250",
+  "siku:vol50:u13396",
+  "siku:vol46:u16341"
+ ],
+ "build_command": "python scripts/build_gm2_wholepassage_a24.py --book-text <book-text 检出> --out context-correction/wholepassage-a24-1108/v1"
+}
