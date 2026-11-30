@@ -18,10 +18,11 @@
  "labeler": "Sheldon",
  "date": "2026-11-26",
  "source": "https://claude.ai/artifact/VEKQeHD5vrugzy1u1gU1mJ",
- "anchor": "(book,vol,u)",
+ "anchor": "(book,vol,u)＋page_sha256＋bbox_page",
  "book_text_snapshot": "main 11-26，char.json 0.15.x，含 u",
  "consumers": [
   "殿本 v0.1 后压待审（ZM 线）；3b/4b 形近字、上下文判字验收"
  ],
- "build_command": "python scripts/build_zm_human_review.py（读 source/，只做格式整理）"
+ "build_command": "python scripts/build_zm_human_review.py（读 source/，只做格式整理）",
+ "bbox_missing": 5
 }

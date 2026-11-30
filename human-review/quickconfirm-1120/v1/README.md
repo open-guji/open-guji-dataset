@@ -13,9 +13,9 @@
 
 挂 `(book, vol, u)`：u 是册内永久字格号，切分怎么改都不变；`cell_label`（页:列:格）只供人读，不作键。u 对照取自 book-text main 11-26 的 char.json，快照在 `source/u-map.json`。
 
-## 缺口（待补）
+## 页图 sha 与 bbox
 
-页图 sha 与 bbox 这版没有存：它们随切分包变，按 (册, u) 到对应产物包的 cell_shrink／char_index 里取。要冻结的话，下一版（v2）由用到的 bench 在取包时补进 `anchor`；不改 v1。
+`anchor.page_png`／`page_sha256` 取自产物包 `_raw_index.json`（页图原件的 sha256）；`anchor.bbox_page` 是该格在整页图上的框 [x0,y0,x1,y1]（像素），取自 cell_shrink 的 char_index，`anchor.pack` 记取的是哪个包（label、digest）。bbox 随切分包变，读时以 (u, page_sha256) 为准、bbox 只作该包下的参考；所取包是 11-30 的 main 包，不一定是点选当时那版。0 格 `bbox_page` 为 null：该包里查不到这个格号（旧格号／该格已重切），待重新定位。
 
 ## 重建
 
