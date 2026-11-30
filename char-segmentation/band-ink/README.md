@@ -24,3 +24,6 @@
 
 ## 朱楓林集（0.2.0，11-29）
 从 cut-bench/mbj 人核列派生 30 列。
+
+## 稳定锚（2026-11-30）
+按 Sheldon 11-29 规矩（金标挂 u＋页图 bbox＋页图 sha），`scripts/anchor_cv2_cut.py` 给每格补了锚：页图 sha256／宽高取冻结原图；`bbox_xywh` 是 page_image_px@top-left；`u` 取 book-text 现行字格表同页（页图 sha 相同才比）IoU≥0.5 的格（`u_match: iou`），或其格中心落在本格内、≥70% 面积在本格内的唯一格（`u_match: contain`）。空白位、汉书（无 book-text）`u` 为 null。cut-bench 的页图 sha 记在各书 `bench.json` 每册 `page_image_sha256`。原有字段与框值都不变。

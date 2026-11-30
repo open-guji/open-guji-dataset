@@ -45,6 +45,8 @@
 | | | [char-segmentation/text-band](char-segmentation/text-band) | 2 | 殿本 | 列窗口够不够装下一整列（全自动量，无需标注） |
 | 2c 列端字 | `column_end` | [char-segmentation/cut-frame](char-segmentation/cut-frame) **主集** | 258 列端 | 史記、全唐文 | 列首、列尾字的紧框不带框线、不切笔画（CV2，11-26 起） |
 | | | [char-segmentation/frame-end-crop](char-segmentation/frame-end-crop) | 451 格 | 殿本（10 册） | 列端字块带框／切笔，按字块指纹锚定 |
+| | | [char-segmentation/frame-recall](char-segmentation/frame-recall/v1) | 150 块 | 殿本（10 册） | 列端字块带框人判（11-05 提查全判据抽样，带框 69／干净 81；挂 u，CV2 11-30 补存） |
+| | | [char-segmentation/stain-ruler](char-segmentation/stain-ruler/v1) | 250 块（217 有标） | 殿本 vol01、28 | 字块污渍人判（11-12，污渍 13；只有 u 候选，CV2 11-30 补存） |
 | | | [char-segmentation/column-end-class](char-segmentation/column-end-class) | 305 | 殿本 vol02 | 每列上下端削框前的形态类别 |
 | | | [char-segmentation/frame-strip](char-segmentation/frame-strip) | 65 | 殿本 | 列端格去框后的干净度 |
 | 列几何、出口闸 | `column_geometry`、`cut_gate` | [char-segmentation/cut-bench](char-segmentation/cut-bench) | 155 页 1384 列 | 史記、全唐文、殿本、脉经 | 以 2d 列全对为真值量闸的检出率、误报率（cv `eval/cut_bench.py gate`，CV2 11-28） |
