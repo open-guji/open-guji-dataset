@@ -1,0 +1,16 @@
+{
+  "name": "frame-recall",
+  "version": "1.0.0",
+  "schema_version": 1,
+  "owner": "CV2（前身 A22）",
+  "created": "2026-11-05",
+  "description": "殿本列端字块「带框提查全」人判：150 块（端区碎线／贴字细端条／端条隔开新判据命中的随机抽样）带框 69、干净 81",
+  "annotator": "Sheldon",
+  "labeled": "2026-11-05",
+  "source": "看图单 https://claude.ai/artifact/DXAkUQwYU5iyM5awUsByZn（review_glyph），ArtifactData 读回；原始点选 source/review_glyph.jsonl",
+  "anchor": "当时格号（qiefen-v2 图源，rev3/4）＋字块 sha16＋字块图 crops/；anchor.u 按当时格号＋当时记的字对上 book-text 现行（rev5）字格（key+char 149，char_diff 1）",
+  "use": "guji-manager same_char_frame 带框判据（#215，11-05 开，查准 46%）的人审记录；当前无评测脚本读本集",
+  "changelog": [
+    "1.0.0（2026-11-30 CV2）：从 Artifact 读回补存（Sheldon 11-29 金标存 dataset 规矩自查），构建 scripts/build_cv2_legacy_1130.py"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "stain-ruler",
+  "version": "1.0.0",
+  "schema_version": 1,
+  "owner": "CV2（前身 A22）",
+  "created": "2026-11-12",
+  "description": "殿本字块污渍人判：vol01、vol28 分层抽 250 块，217 块有标（干净 199、污渍 13、看不清 4、切笔 1）",
+  "annotator": "Sheldon",
+  "labeled": "2026-11-12～13",
+  "source": "看图单 https://claude.ai/artifact/5zaZ1FF4VHiJz9vTm2QT66（review_glyph），ArtifactData 读回；原始点选 source/review_glyph.jsonl，抽样 source/manifest.json",
+  "anchor": "当时格号（vol01、vol28，11-12 dev 产物）＋字块 sha16；字块图当时在临时缓存、已不存；按格号对 book-text 现行字格只给 u_candidate（没记字，未核，match=key_only 243／none 7）",
+  "use": "glyph_quality 污渍档判据的尺子（11-13 收割后定判据）；当前无评测脚本读本集",
+  "changelog": [
+    "1.0.0（2026-11-30 CV2）：从 Artifact 读回补存，构建 scripts/build_cv2_legacy_1130.py"
+  ]
+}

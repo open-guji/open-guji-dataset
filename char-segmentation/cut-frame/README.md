@@ -45,3 +45,6 @@ Sheldon 11-29 要补脉经、殿本列端（推翻 11-26「殿本不动、脉经
 
 ## 0.5.0：框贴着墨（11-30）
 Sheldon 11-29 定字框不留 TIGHT_MARGIN 的 2px 边。金标 `tight` 按原图墨重收边，口径与 shrink-ink 金标同：在原框内取灰度 <128、8 连通面积 ≥30 的墨的外接框（面积 <30 的墨点不算；只收不放，不动人定的内容）；原框留在 `tight_margin2`。脚本 `retight2.py`。坐标右上原点、x＝W−1−左上 x（同 cell_shrink `bbox_page`）。cell_shrink 不开 `ink_trim` 的书，预测框比金标四边各大约 2px（不超过切笔／带渣容差 2，但小扁字 IoU@0.9 会掉）。
+
+## 稳定锚（2026-11-30）
+按 Sheldon 11-29 规矩（金标挂 u＋页图 bbox＋页图 sha），`scripts/anchor_cv2_cut.py` 给每格补了锚：页图 sha256／宽高取冻结原图；`bbox_xywh` 是 page_image_px@top-left；`u` 取 book-text 现行字格表同页（页图 sha 相同才比）IoU≥0.5 的格（`u_match: iou`），或其格中心落在本格内、≥70% 面积在本格内的唯一格（`u_match: contain`）。空白位、汉书（无 book-text）`u` 为 null。cut-bench 的页图 sha 记在各书 `bench.json` 每册 `page_image_sha256`。原有字段与框值都不变。
