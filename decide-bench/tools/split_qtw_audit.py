@@ -26,8 +26,8 @@ for it in items:
 (Q / "items.jsonl").write_text("".join(json.dumps(i, ensure_ascii=False) + "\n" for i in items), encoding="utf-8")
 # QTW 形近字线 11-30 回填（两路盲判一致才写 AI 级事件，rev 1934494）；其余拿不准的留 Sheldon
 QTW = {"031:40:3:16": ("匕", "AI 事件已写：七→匕"), "046:83:4:20a": ("千", "AI 事件已写：干→千"),
-       "046:146:5:22": (None, "QTW 看图后不改（机器字可能对），待 Sheldon 终判"), "046:111:1:1": (None, "QTW 看图后不改（机器字可能对），待 Sheldon 终判"),
-       "031:43:8:2": (None, "QTW 拿不准，留 Sheldon"), "046:139:3:11": (None, "QTW 拿不准，留 Sheldon"), "046:87:1:7": (None, "QTW 拿不准，留 Sheldon")}
+       "046:146:5:22": ("忘", "QTW 复核：图就是「忘」，机器字对，属抽查误点"), "046:111:1:1": ("忘", "QTW 复核：图就是「忘」，机器字对，属抽查误点"),
+       "031:43:8:2": (None, "QTW 拿不准，留 Sheldon"), "046:139:3:11": (None, "QTW 拿不准（民／氏），留 Sheldon"), "046:87:1:7": (None, "QTW 拿不准（一／二），留 Sheldon")}
 bad = [json.loads(l) for l in (Q / "bad_flags.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
 for b in bad:
     unadm = b["channel"] in ("review", REV)
@@ -36,6 +36,11 @@ for b in bad:
     b["vol"] = b["key"].split(":")[0]
     if b["key"] in QTW:
         b["qtw_char"], b["qtw_status"] = QTW[b["key"]]
+    if b.get("qtw_char") == b["machine_char"]:
+        cases.append({"book": "995ejelvk0", "vol": b["vol"], "cell": b["key"], "u": None, "category": "wrong_admit_audit", "channel": b["channel"],
+                      "human": b["qtw_char"], "written": None, "expect": "admit_equals_human",
+                      "note": "抽查误点，QTW 复核机器字对（AI 级，非人裁）：不放行或放行字＝忘"})
+        continue
     c = {"book": "995ejelvk0", "vol": b["vol"], "cell": b["key"], "u": None, "category": "audit_bad_char", "channel": b["channel"],
          "human": None, "written": b["machine_char"], "expect": "not_admit_or_char_ne_written",
          "note": "全唐文新册放行抽查点错（无正字）：不放行，或放行字≠机器错字"}
