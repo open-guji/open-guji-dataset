@@ -1,0 +1,15 @@
+{
+  "name": "jiazhu-kind-hard",
+  "version": "0.1.0",
+  "schema_version": 1,
+  "description": "小注格类型难例：正文大字／雙行小注／右半格三分类上，现行切字或分类器判错的格（脉经 1 册 61 格、全唐文 053 册 37 格）。",
+  "created": "2026-11-30",
+  "status": "可用（难例集；全唐文 6 格 gold 已在 cut-bench 1.4.1 更正，脉经 7 格待人看）",
+  "owner": "CV2",
+  "sample_unit": "格",
+  "books": {"99k3i35yww": "脉经 1", "995ejelvk0": "全唐文 053"},
+  "coord": "bbox_raw_tr＝raw_page_px@top-right [x0,y0,x1,y1]；page_image_sha256＝冻结原图",
+  "label_source": "cut-bench 金标（human／checked）",
+  "bench": "Q3 分类器对比时单独报数",
+  "changelog": ["0.1.0（2026-11-30 CV2）：Q3 第一批 98 格。"]
+}
