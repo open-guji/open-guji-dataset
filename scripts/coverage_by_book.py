@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""每书 × 四大步小步的金标覆盖表（CV0 标注调度维护）。
+
+用法：python3 scripts/coverage_by_book.py > COVERAGE.md
+口径：只数「人标或人核过」的有效条目——label_origin 不是 silver/ai*/align/vision/synth/model_visual，
+status 不是 draft/needs_fix/fixed_pending/stale/uncertain。cut-bench 按列数，其余按条（格／页／列，见分片 README）。
+小步与分片的对应以 STEP_MAP.md 为准；新增分片时在下面 STEPS 里补一行。
+"""
+import collections, glob, json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BOOKS = ['殿本', '史記', '汉书', '全唐文', '脈經', '朱楓林集', '北行']
+IDS = [('988g89tszv', '汉书'), ('98y6h42f41', '朱楓林集'), ('988g7gsqhd', '北行'), ('99k3i35yww', '脈經'),
+       ('995ejelvk0', '全唐文'), ('988g3f0wsu', '史記'), ('96mid1ogzk', '殿本')]
+CUTBENCH_DIR = {'dianben': '殿本', 'shiji': '史記', 'hanshu': '汉书', 'qtw': '全唐文', 'maijing': '脈經', 'mbj': '朱楓林集'}
+NOT_GOLD_ORIGIN = re.compile(r'^(silver|ai|ai_vision|ai_audit|align|vision|synth|model_visual)$')
+NOT_ACTIVE = {'draft', 'needs_fix', 'fixed_pending', 'stale', 'uncertain', 'retired'}
+
+# 自动生成的大表（形近对全量等），不算人标金标
+EXCLUDE = {'glyph-match/nearform-qtw', 'char-ocr'}
+
+STEPS = [
+    ('1a 页面预检', ['page-survey']),
+    ('1b 版框界行', ['layout', 'border-detection/*']),
+    ('1b 闸·页型', ['page-type']),
+    ('1c 印章', ['seal-box']),
+    ('2a 拉直', ['page-geometry', 'char-segmentation/column-warp']),
+    ('2b 字带左右边', ['char-segmentation/band-ink', 'char-segmentation/side-rule']),
+    ('2c 列端字', ['char-segmentation/cut-frame', 'char-segmentation/frame-end-crop', 'char-segmentation/frame-recall/*',
+                'char-segmentation/column-end-class', 'char-segmentation/frame-strip', 'char-segmentation/stain-ruler/*']),
+    ('2d 字间切分（cut-bench 列）', ['@cut-bench']),
+    ('2d 字间切分（其他）', ['cut-lattice', 'char-segmentation/book-columns/*', 'char-segmentation/column-counts',
+                       'char-segmentation/touching-cuts-rev5', 'char-segmentation/column-level', 'char-segmentation/cut-foreign']),
+    ('2d 切错正例', ['char-segmentation/cut-errors']),
+    ('2e 字框压缩', ['char-segmentation/shrink-ink', 'char-segmentation/denoise', 'char-segmentation/instances']),
+    ('3a 字形库匹配', ['glyph-match/*']),
+    ('3b 形近字组', ['char-groups/*', 'char-groups/gold/*', 'char-groups/labels/*', 'char-normalization/codepoint-qtw-995ejelvk0/*',
+                 'human-review/qtw-995ejelvk0-pairs/*', 'human-review/pairkind-1121/*']),
+    ('3c 按图候选', ['char-candidates', 'human-review/qtw-995ejelvk0/*', 'rare-char', 'rare-char/*']),
+    ('3d 其他特征', ['cell-traits/gold/*']),
+    ('4b 上下文', ['context-correction', 'context-correction/*/*', 'human-review/zm-wenyi-gold-1120/*', 'confusable-context',
+                'decide-bench/context-rank/*']),
+    ('4c 格况', ['decide-bench/cell-state/*']),
+    ('定字收尾', ['decide-bench/small', 'decide-bench/large', 'decide-bench/human-rulings/*', 'decide-bench/human-gold-1130/*',
+              'decide-bench/book-human/*', 'decide-bench/book-human/*/*', 'decide-bench/shiji-multi/*', 'decide-bench/qtw-new',
+              'rough-bench']),
+]
+
+
+def book_of(text, default):
+    t = text.lower()
+    for k, n in IDS:
+        if k in t:
+            return n
+    for k, n in [('史記', '史記'), ('全唐文', '全唐文'), ('脈經', '脈經'), ('脉经', '脈經'), ('汉书', '汉书'), ('漢書', '汉书'),
+                 ('朱楓林', '朱楓林集'), ('北行', '北行')]:
+        if k in text:
+            return n
+    if default:
+        return default
+    for tok in re.split(r'[\s:|/]+', t):
+        if re.fullmatch(r'vol\d+', tok) or tok in ('siku-zongmu', 'dianben') or re.match(r'(outer|cols|head|bottom)', tok):
+            return '殿本'
+        if re.match(r'sj\d|shiji', tok): return '史記'
+        if tok.startswith('qtw'): return '全唐文'
+        if re.match(r'mj\d|maijing', tok): return '脈經'
+        if tok.startswith('mbj'): return '朱楓林集'
+        if tok.startswith('bx'): return '北行'
+        if re.match(r'hs\d|hanshu', tok): return '汉书'
+    return None
+
+
+def path_default(rel):
+    for k, n in IDS:
+        if k in rel: return n
+    for k, n in [('qtw', '全唐文'), ('shiji', '史記'), ('siku', '殿本'), ('maijing', '脈經'), ('mbj', '朱楓林集'), ('zm-', '殿本')]:
+        if k in rel: return n
+    return None
+
+
+def count_items(rel):
+    f = os.path.join(ROOT, rel, 'items.jsonl')
+    c = collections.Counter()
+    if not os.path.exists(f):
+        return c
+    pd = path_default(rel)
+    for line in open(f, encoding='utf-8'):
+        try:
+            d = json.loads(line)
+        except Exception:
+            continue
+        if NOT_GOLD_ORIGIN.match(str(d.get('label_origin', ''))) or d.get('status') in NOT_ACTIVE:
+            continue
+        a = d.get('anchor') or {}
+        t = ' '.join(str(x) for x in [a.get('ws', ''), a.get('workspace', ''), a.get('book_id', ''), d.get('book_title', ''),
+                                      a.get('book', ''), d.get('book', ''), d.get('id') or d.get('query_id') or ''])
+        c[book_of(t, pd) or '未知'] += 1
+    return c
+
+
+def count_cutbench():
+    c = collections.Counter()
+    for f in glob.glob(os.path.join(ROOT, 'char-segmentation/cut-bench/*/*.jsonl')):
+        b = CUTBENCH_DIR.get(os.path.basename(os.path.dirname(f)))
+        for line in open(f, encoding='utf-8'):
+            d = json.loads(line)
+            if NOT_GOLD_ORIGIN.match(str(d.get('label_origin', ''))) or d.get('status') in NOT_ACTIVE:
+                continue
+            c[b] += 1
+    return c
+
+
+def main():
+    rows = []
+    for name, pats in STEPS:
+        tot = collections.Counter(); shards = []
+        for p in pats:
+            if p == '@cut-bench':
+                tot += count_cutbench(); shards.append('char-segmentation/cut-bench'); continue
+            for d in sorted(glob.glob(os.path.join(ROOT, p))):
+                rel = os.path.relpath(d, ROOT)
+                if rel in EXCLUDE:
+                    continue
+                c = count_items(rel)
+                if c:
+                    tot += c; shards.append(rel)
+        rows.append((name, tot, shards))
+    w = sys.stdout.write
+    w('# 每书金标覆盖表\n\n> 由 `scripts/coverage_by_book.py` 生成，CV0「标注调度」维护，勿手改。口径见脚本头：只数人标／人核过的有效条目。\n'
+      '> 「—」＝这一书在这一小步一条金标都没有（缺口）。小步与分片对应见 [STEP_MAP.md](STEP_MAP.md)。\n\n')
+    w('| 小步 | ' + ' | '.join(BOOKS) + ' |\n|' + '---|' * (len(BOOKS) + 1) + '\n')
+    for name, tot, _ in rows:
+        w(f'| {name} | ' + ' | '.join(f'{tot[b]:,}' if tot[b] else '—' for b in BOOKS) + ' |\n')
+    w('\n## 各小步计入的分片\n\n')
+    for name, tot, shards in rows:
+        unk = tot.get('未知', 0)
+        w(f'- **{name}**：' + ('、'.join(f'`{s}`' for s in shards) or '无') + (f'（另有 {unk} 条认不出书）' if unk else '') + '\n')
+
+
+if __name__ == '__main__':
+    main()
