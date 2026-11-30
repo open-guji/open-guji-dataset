@@ -1,0 +1,20 @@
+{
+ "name": "rare-char/mbj-98y6h42f41",
+ "version": "0.1.0",
+ "schema_version": 1,
+ "created": "2026-11-30",
+ "owner": "CV3",
+ "description": "朱楓林集第1册生僻字金标：用户在待审页/网站精校页上填的人裁字，按 Big5 分生僻档，量识字 3a/3b/3c 的召回与排位",
+ "total_samples": 321,
+ "with_crop": 239,
+ "by_tier": {
+  "nonbig5": 88,
+  "big5_2": 34,
+  "big5_1": 199
+ },
+ "label_origin": "human（用户；AI/模型事件不收）",
+ "source": "中心库 rev 1930544 朱楓林集第 1 册 confirm 事件（H-web-1-2026-11-30-0955、H-web-01-2026-11-27*、H-cold-0102-1126b/c）",
+ "eval_command": "PYTHONPATH=. python scripts/eval_cands.py <dataset>/rare-char/mbj-98y6h42f41 --part 3c --no-mlm --out r.json --against baseline.json",
+ "build_command": "python scripts/build_rare_char_mbj.py（open-guji-cv，见脚本头）",
+ "baseline": "baseline.json"
+}
