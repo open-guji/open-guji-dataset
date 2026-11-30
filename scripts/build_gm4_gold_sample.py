@@ -38,7 +38,7 @@ meta = {"name": "human-review/gold-sample-1108", "version": "1.0.0", "schema_ver
         "description": "殿本 rebind7 后 7 个格的逐格定字金标抽样（试点）：5 条人裁字复核＋2 条切分截断复查", "status": "pilot",
         "total_samples": len(items), "sample_unit": "格", "label_origin_counts": {"human": len(items)},
         "labeler": "Sheldon", "date": "2026-11-07/08", "source": d["artifact"],
-        "anchor_gaps": "u、bbox、页图 sha 未换算（中心库只读查询未获授权）；键为 rebind7 现格号，旧键见 anchor.old_key",
+        "anchor_gaps": "u、bbox、页图 sha 未换算（待 ZM 补（随 #181，册号同时改新写法））；键为 rebind7 现格号，旧键见 anchor.old_key",
         "build_command": "python scripts/build_gm4_gold_sample.py human-review/gold-sample-1108/v1"}
 (out / "metadata.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(len(items), [i["expected"]["char"] for i in items])

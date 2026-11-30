@@ -14,7 +14,7 @@
 
 ## 锚（缺口，要说明）
 
-`anchor.key`＝rebind7 现格号，`anchor.old_key`＝旧键；**`u`、`bbox`、页图 sha 本次没换算**（要查中心库，本线程没拿到只读查询授权），三项留 `null`。键是 rebind7 之后的格号，重切会挂到邻格，使用前先按 S12 换成 u 或页坐标。有了授权后补成 v2，不改 v1。5 条人裁字在中心库的原事件见 ai-team `domain/文本/字格永久编号u/GM2-有账册人裁无u-2026-11-25.tsv`（批次 H-newchar-1027-2，事件文件 A32-rebind7-subcells-2026-11-08），事件 payload 里有 anchor，可据此回填。
+`anchor.key`＝rebind7 现格号，`anchor.old_key`＝旧键；**`u`、`bbox`、页图 sha 本次没换算**（要查中心库，本线程未取得中心库查询），三项留 `null`。键是 rebind7 之后的格号，重切会挂到邻格，使用前先按 S12 换成 u 或页坐标。**待 ZM 补**：由 ZM 补 #181 时一并补上 u、bbox、页图 sha，并把册号换成新写法（vol79→79），出 v2，不改 v1。5 条人裁字在中心库的原事件见 ai-team `domain/文本/字格永久编号u/GM2-有账册人裁无u-2026-11-25.tsv`（批次 H-newchar-1027-2，事件文件 A32-rebind7-subcells-2026-11-08），事件 payload 里有 anchor，可据此回填。
 
 ## 与殿本孤儿人裁批次的关系
 
