@@ -1,0 +1,49 @@
+{
+  "name": "decide-bench/qtw-new",
+  "version": "0.1.0",
+  "schema_version": 1,
+  "description": "第四步定字全唐文新册（031、046；cv 0.9.4、code 13）小型人裁金标：事件人裁＋包内人裁，按原图框＋页图 sha 锚定",
+  "created": "2026-11-30",
+  "status": "可用",
+  "owner": "CV4",
+  "sample_unit": "格（按原图框对格，不随切分改号）",
+  "books": {
+    "995ejelvk0": "全唐文 031、046"
+  },
+  "build": "decide-bench/tools/select_gold.py（事件人裁，按原图框绑格）＋gold_from_pack.py（包内人裁）→ build_qtw_new.py",
+  "provenance_fields": [
+    "source_events",
+    "label_origin",
+    "stratum",
+    "history"
+  ],
+  "label_origin_values": [
+    "human",
+    "human_audit"
+  ],
+  "selection": "事件人裁（actor=user、step=seed_admit）与册包里 channel=human 的格合并，同页框 IoU>0.5 同格；两边字不同＝status disputed、人裁字异于参校本且无推翻痕迹＝status review，二者不评测。未逐格抽审，不是随机样本，不能估全册率",
+  "metrics": [
+    {
+      "name": "wrong_admit",
+      "target": "0",
+      "description": "放行且字错（异体选形不同另计 variant_admit，不算错字）"
+    },
+    {
+      "name": "variant_admit",
+      "direction": "lower_is_better",
+      "description": "放行的字与金标只差异体选形（异体对＝cv variants 图 ∪ config/hanzi/core/edges.tsv 的 variant 边）"
+    },
+    {
+      "name": "admit_rate",
+      "direction": "higher_is_better",
+      "description": "放行格 ÷ 全部格"
+    },
+    {
+      "name": "review_top1_ok",
+      "direction": "higher_is_better",
+      "description": "落人审的格里首选字就对的比例（可救回）"
+    }
+  ],
+  "fold_rule": "己已巳、日曰 组内任一字算对（Sheldon 定）",
+  "known_limitation": "评测须关人裁（use_human_verdicts=false），并且不带人裁来源的排除名单；殿本基线里 review:excluded 77 格就是冻结输入带进的人裁排除，不算算法规则。人裁多来自审查队列，易格偏多；只有正文页。"
+}
