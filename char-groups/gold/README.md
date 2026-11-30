@@ -103,3 +103,4 @@
   - `variant` 3 格（𥳑／簡）；
   - `blank` 1 格。
 - **v1.3（同日，Sheldon 人裁＋己已巳改多数票）**：在全唐文复核页上，Sheldon 对文意格点了 4 格：日曰／日目 3 格认 AI 判的「日」，以 `src=human` 并入 riyue、rimu 的 `items.jsonl`。他说「己已巳我也不会判」，所以剩下的己已巳 10 格（全唐文 6、史記 3、朱楓林集 1）不再交人，按 Sonnet 2 判＋Opus 3 判的多数票定字，`status=llm_lowconf`，票数存在 `vote` 字段；**这些格不进金标评测**。他在页上点过「已」的 031:138:1:6 也按这条处理，人裁记录留在 `human_click`，不当人裁用。今后己已巳一律不出人工页。
+- riyue ai v1.1（2026-11-30）：原 11 格待人确认的，改由 claude-fable-5-2 带 60 字上下文重判，全部有字（conf≥0.93），`ai.jsonl` 现 45 格全为 `status=active`（曰 27／日 18）；仍是 ai 判（label_origin=ai），不是人裁。
