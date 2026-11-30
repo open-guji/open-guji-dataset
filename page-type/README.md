@@ -131,3 +131,8 @@ python scripts/eval_pagetype.py ../open-guji-dataset/page-type
 
 ## 非殿本页型（11-29，CV1）
 Sheldon 11-29 在两张页型标注页上逐页点选，标注人 Sheldon，共 130 页：脈經（6 册）＋汉书（4 册）的卷首、卷末、字最少页 60 页；史記（sj05/20/40）＋全唐文（qtw005/060/120）70 页（全部点完；其中 7 页目录）。`expected.page_type` 按本分片口径取 `body`／`cover`／`toc`（空白并入正文，`human_type: blank` 保留原点选；汉书卷首封面＋校官名双叶拼页点的是 `spread`，按封面记）；`human_type` 为原点选（body、blank、cover、spread）。挂 `anchor.book`＋`page`＋`sha256`（史記取自册产物包 _raw_index.json 的原图 sha256，全唐文取原图文件 sha256）。汉书 5 个卷首页被点成 spread 或 body，见各条。
+
+### 11-30 改标两页（CV1）
+汉书 hs06:12、hs06:13 是王子侯表（表格页），改记 `table`（skip），依据 Sheldon 11-29 16:41 的裁定；标注页没有「表页」选项，当时点成了正文，`human_type` 仍保留原点选 `body`，各条 history 记有 relabel。
+
+页型口径（Sheldon 11-29 定）：整页纯白、没有界行的是空白页；有界行只是没有字的算正文。
