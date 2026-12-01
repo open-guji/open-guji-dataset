@@ -1,8 +1,28 @@
 {
  "book": "shiji",
- "pages_ref": "testsets/shiji/pages.yaml@1.0.0",
- "pages_sha": "c8e63a81111fbfd8",
+ "pages_ref": "testsets/shiji/pages.yaml@1.1.0",
+ "pages_sha": "a828767d5858a5bb",
  "vols": {
+  "03": {
+   "pages": [
+    35,
+    76,
+    84,
+    96
+   ],
+   "pack": "packs/shiji",
+   "source": {
+    "book_id": "988g3f0wsu",
+    "vol": "03",
+    "rev": 2
+   },
+   "page_image_sha256": {
+    "35": "309128e31d87a79ad1a99f1fdb472d7bc3309275e05cf3ecfecd1a2d3e576c7e",
+    "76": "4c19cc5784712fdc0bec483fe1a9fbd0d43601603b6eb884532579c07719f5d5",
+    "84": "e89fb02ab53511855fb0df6dc6d4ef7c5583055db07607bb3ff182cbb8ad2c14",
+    "96": "57074ad8e3e8bfe7e8cf2046faa4997d1b2e306c4c22ab82d6600a9b714fb3b0"
+   }
+  },
   "42": {
    "pages": [
     2,
@@ -143,6 +163,14 @@
     114,
     120,
     135
+   ]
+  },
+  "regress": {
+   "03": [
+    35,
+    76,
+    84,
+    96
    ]
   }
  },
