@@ -2,6 +2,8 @@
 用法：python3 scripts/build_cv4_newbooks_1201.py <work目录(含 hanshu/ mbj/ cards_meta.json、llm_*.json、human_sel.json、res_hs2/ res_mb2/)> <out目录>"""
 import json, sys, glob, os, shutil, collections
 W, OUT = sys.argv[1], sys.argv[2]
+HS = sys.argv[3] if len(sys.argv) > 3 else 'res_hs2'  # 汉书人裁读回目录
+VER = sys.argv[4] if len(sys.argv) > 4 else '1.0.0'
 PACKS = {'hanshu': {'02': ('cv0.9.9-c5-g-e3b0c4-k1-F-cv099', '/home/user/scratch/hs/02'), '26': ('cv0.9.10-c5-g-e3b0c4-k1-F2-cv0910', '/home/user/scratch/hs/26')},
          'mbj': {'1': ('cv0.10.2-c--g-0854f4-ink-flat', '/home/user/scratch/mb/1')}}
 BID = {'hanshu': '988g89tszv', 'mbj': '98y6h42f41'}
@@ -13,7 +15,7 @@ ctx3 = {(r['book'], r['id']): r for r in json.load(open(f'{W}/llm_ctx14_fable.js
 sel = json.load(open(f'{W}/human_sel.json'))
 human_ids = {(b, r['id']): r['grp'] for b in sel for r in sel[b]}
 res = {}
-for b, d in [('hanshu', 'res_hs2'), ('mbj', 'res_mb2')]:
+for b, d in [('hanshu', HS), ('mbj', 'res_mb2')]:
     for f in glob.glob(f'{W}/{d}/review/i_*.json'):
         j = json.load(open(f)); x = j.get('data', j); res[(b, x['id'].split(':', 1)[1])] = x
 rawidx = {}
@@ -64,10 +66,10 @@ for f in ['cards_meta.json']:
     for b in BID: shutil.copy(f'{W}/{b}/{f}', f'{OUT}/source/{b}_{f}')
 for f in ['blind_graded.json', 'llm_ctx_out.json', 'llm_ctxhigh.json', 'llm_ctx14_fable.json', 'human_sel.json', 'llm_vis.py', 'sample.py', 'llm_ctx.py', 'ctx14.py']:
     shutil.copy(f'{W}/{f}', f'{OUT}/source/{f}')
-for b, d in [('hanshu', 'res_hs2'), ('mbj', 'res_mb2')]:
+for b, d in [('hanshu', HS), ('mbj', 'res_mb2')]:
     os.makedirs(f'{OUT}/source/review_{b}', exist_ok=True)
     for f in glob.glob(f'{W}/{d}/review/*.json'): shutil.copy(f, f'{OUT}/source/review_{b}/')
-json.dump({'name': 'decide-bench/new-books-1201', 'version': '1.0.0', 'schema_version': 1, 'created': '2026-12-01', 'total_samples': len(items), 'sample_unit': '字格',
+json.dump({'name': 'decide-bench/new-books-1201', 'version': VER, 'schema_version': 1, 'created': '2026-12-01', 'total_samples': len(items), 'sample_unit': '字格',
            'status_counts': {f'{a}:{s}': n for (a, s), n in sorted(cnt.items())}, 'books': {'hanshu': '988g89tszv 册02、26', 'mbj': '98y6h42f41 册1'}},
           open(OUT + '/metadata.json', 'w'), ensure_ascii=False, indent=1)
 print(len(items), dict(cnt))
