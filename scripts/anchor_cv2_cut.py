@@ -6,6 +6,8 @@
 - u：book-text 现行 <册>.cord.json 同页、页图 sha 相同时，取与本格 IoU 最大的 book-text 格（IoU≥0.5）的 u，记 u_iou；
   页图 sha 不同（换过图）或该书没有 book-text（汉书）时 u 为 null，并写明原因。
 用法：python scripts/anchor_cv2_cut.py --book-text <book-text 检出> --raw <书短名>=<原图根，下含 <册>/<页>.png> ... [--write]
+      [--cut-bench-only 书短名,...]  只补这些书的 cut-bench（不碰 cut-frame／shrink-ink／band-ink 与别的书）。
+本地没有冻结原图的页一律跳过、保留原有的锚，不会写成 null（2026-12-01 起）。cut-bench 的页图 sha 表由 testsets/gen.py 生成，本脚本不再写 bench.json。
 """
 import argparse, hashlib, json, sys
 from pathlib import Path
@@ -15,7 +17,8 @@ BOOKS = {"dianben": ("96mid1ogzk", "g/z/k", lambda v: f"{int(v):03d}"), "shiji":
          "qtw": ("995ejelvk0", "v/k/0", lambda v: f"{int(v):03d}"), "maijing": ("99k3i35yww", "y/w/w", lambda v: str(int(v))),
          "mbj": ("98y6h42f41", "f/4/1", lambda v: str(int(v))), "hanshu": ("988g89tszv", None, None)}
 ap = argparse.ArgumentParser(); ap.add_argument("--book-text", required=True); ap.add_argument("--raw", action="append", default=[])
-ap.add_argument("--write", action="store_true"); a = ap.parse_args()
+ap.add_argument("--write", action="store_true"); ap.add_argument("--cut-bench-only", default="")
+a = ap.parse_args(); ONLY = set(filter(None, a.cut_bench_only.split(",")))
 D = Path(__file__).resolve().parent.parent / "char-segmentation"
 RAW = dict(x.split("=", 1) for x in a.raw)
 _img, _bt = {}, {}
@@ -97,36 +100,35 @@ def rw(p, rows):
             for r in rows: f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
 # cut-frame、shrink-ink：一行一格
-for name in ("cut-frame", "shrink-ink"):
+for name in (() if ONLY else ("cut-frame", "shrink-ink")):
     stat.clear(); rows = [json.loads(l) for l in open(D / name / "items.jsonl")]
     for r in rows:
         box = r.get("tight") or r.get("algo_tight") or (quadbox(r["quad"]) if r.get("quad") else None)
+        if img(r["book"], r["vol"], r["page"]) is None and r.get("anchor"): stat["kept"] = stat.get("kept", 0) + 1; continue
         r["anchor"] = anchor(r["book"], r["vol"], r["page"], box)
     rw(D / name / "items.jsonl", rows); print(name, len(rows), dict(stat))
 # band-ink：一行一列，cells 各补
-stat.clear(); rows = [json.loads(l) for l in open(D / "band-ink/items.jsonl")]
+stat.clear(); rows = [] if ONLY else [json.loads(l) for l in open(D / "band-ink/items.jsonl")]
 for r in rows:
+    if img(r["book"], r["vol"], r["page"]) is None: stat["kept"] = stat.get("kept", 0) + 1; continue
     for c in r["cells"]:
         an = anchor(r["book"], r["vol"], r["page"], c["ink"])
         c["u"] = an.get("u"); c["u_match"] = an.get("u_match"); c["bbox_xywh"] = an.get("bbox_xywh")
     r["page_image_sha256"] = an.get("page_image_sha256"); r["page_image_size"] = an.get("page_image_size")
-rw(D / "band-ink/items.jsonl", rows); print("band-ink", len(rows), dict(stat))
+if not ONLY: rw(D / "band-ink/items.jsonl", rows); print("band-ink", len(rows), dict(stat))
 # cut-bench：bench.json 加页图 sha 表；每格加 u（按格四边形）
 for bdir in sorted((D / "cut-bench").iterdir()):
-    if not (bdir / "bench.json").exists(): continue
+    if not (bdir / "bench.json").exists() or (ONLY and bdir.name not in ONLY): continue
     stat.clear(); book = bdir.name; bj = json.loads((bdir / "bench.json").read_text())
-    for f in sorted(bdir.glob("*.jsonl")):
-        vol = f.name.split("-")[0]; page = int(f.stem.split("-")[1]); rows = [json.loads(l) for l in open(f)]
+    for f in sorted(bdir.glob("*-[0-9]*.jsonl")):
+        vol = f.name.split("-")[0]; page = int(f.stem.split("-")[1])
+        if img(book, vol, page) is None: stat["kept_pages"] = stat.get("kept_pages", 0) + 1; continue
+        rows = [json.loads(l) for l in open(f)]
         for r in rows:
             for c in r.get("cells", []):
                 if not c.get("quad"): continue
                 an = anchor(book, vol, page, quadbox(c["quad"]))
                 c["u"] = an.get("u")
                 if an.get("u_match"): c["u_match"] = an["u_match"]
-        im = img(book, vol, page)
-        v = bj["vols"].get(vol) or bj["vols"].get(str(int(vol)) if vol.isdigit() else vol)
-        if v is not None:
-            v.setdefault("page_image_sha256", {})[str(page)] = im["sha256"] if im else None
         rw(f, rows)
-    if a.write: (bdir / "bench.json").write_text(json.dumps(bj, ensure_ascii=False, indent=1) + "\n")
     print("cut-bench", book, dict(stat))
