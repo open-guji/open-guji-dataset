@@ -120,3 +120,9 @@
   | 43 | `dianben-gold.jsonl` 回归例＝官宫格 | 官 38＋宫 5（含那 7 格，所以比 48 多 7 个官宫、少 12 个对照）；对照格是「别的字」，不进「放行必须等于金标」类 |
   即：43＝55−12（去掉对照）；48＝55−7（去掉与 v1 重复）；两数不互推。06 册金标合计 55 行（v1.1 的 7＋v2 的 48）。
 - 同批回归例 `decide-bench/gate-cases/dianben-gold.jsonl`（43 格，category=`wrong_admit_gold`），接 cv `decide-guards`（`guji bench run decide-guards --book 96mid1ogzk --vol 06`）：放行了就必须等于金标字。06 册现役包（cv0.7.116）判 43/43 过，放错 0。
+
+## 全唐文 jionghui 迥迴、diaojun 釣鈞（CV3 near_pair 标注页，Sheldon 人裁，2026-12-01 入，v1）
+- 来源：Q4 组内判别器在 nearform-qtw 上与 gold 不一致的 18 格（不是随机抽样，`stratum_weight` 空，不能估总体）。
+- `jionghui/items.jsonl` 14 格：Sheldon 全部点「都不是」并填 **𮞉**（迴 的异体，辶＋囬）。即这批格既不是 迥 也不是标准形 迴，迥迴 这一对在全唐文要按三种刻形（迥／迴／𮞉）看；018:140:3:16 现行文本作 迥，人看是 𮞉。
+- `diaojun/items.jsonl` 4 格：全部 鈞（与 nearform gold 一致，判别器错）；002:74:6:11、002:176:7:5 现行文本作 釣，人看是 鈞。
+- 每行带 `u`（book-text 现行 char.json）、`anchor`（页图 sha256＋格框）、`verdict`（页上点的键）、`silver`（nearform gold）。原始点选在各组 `source-1201/decisions.json`，生成脚本 `scripts/build_cv3_jionghui_diaojun_1201.py`。
