@@ -1,6 +1,6 @@
 {
   "name": "cut-bench",
-  "version": "1.6.8",
+  "version": "1.6.9",
   "schema_version": 1,
   "description": "第二步切字整步固定样本集：六书 360 页的字数（L1）与格四边形（L2）金标；按页一个 jsonl，测试集分 random／hard。页单以 testsets/<书>/pages.yaml 为准，bench.json 的 vols.pages 与 splits 是生成物。",
   "created": "2026-11-23",
@@ -41,6 +41,7 @@
     "1.6.5（2026-12-01 CV2，Q1）：给 1.5.0 起新加的页补稳定锚 u（scripts/anchor_cv2_cut.py --cut-bench-only maijing,qtw，对 book-text 现行 cord／char，页图 sha 相同才认）：脉经册 1 新 24 页 4233 格（IoU 4119＋包含 114，3 格无对应），全唐文新 24 页 3991 格（IoU 3013＋包含 978，25 格无对应）。脉经册 2 book-text 还没有，u 留 null。格的几何、状态都没动。脚本改成可只跑指定书、本地没有冻结原图的页跳过并保留原锚、不再写 bench.json（页图 sha 表归 testsets/gen.py）。",
     "1.6.6（2026-12-01 CV2，Q1）：收回脉经册 2 第三轮 6 列确认页（Sheldon 12-01，tail-gaps 0 缺）：5 列点对→checked（count）、active（25:7、36:2、40:3、6:7、7:2）；48:3 点错——上一轮把「尸」「至」误并成「屋」（原文「蜚尸至困」），拆回两格、界线改到至的首横之上（2768），fixed_pending、tag refix3_1201，待确认。册 2 计分列 95→100（checked 63＋human 37）。记录 maijing/reviews/confirm-mj2fix2-1201.json、refix3-mj2-1201.json。",
     "1.6.7（2026-12-01 CV2）：全唐文两列改金标（Q9 全唐文专项逐列看图发现，看图核实）：050:93:2 补列尾漏的「也」（21→22 格），046:87:4 删列首空格（19→18 格）；记录 qtw/reviews/refix-q9-1201.json",
-    "1.6.8（2026-12-01 CV2，Q1）：收回第九批确认页（Sheldon 12-01，tail-gaps 都 0 缺）。①脉经册 2 48:3 点对→checked、active（册 2 计分列 100→101）。②朱楓林集回归页 19 列（以前切错过、现靠配置修好：序页大字每列字数、列首贴框、「一」被当框线）：新增第 2、5、9、56、86、87、98 页（草稿取自包 cv0.10.2-…-newhuman-1130），16 列点对→checked；3 列点错的都是印章／版框线被切成格（2:1、9:5、9:6），删掉非字格后记 fixed_pending 待确认。朱楓林集页表加 regress 档（testsets/mbj/pages.yaml 1.1.0），第 44 页改为计分。记录 maijing/reviews/confirm-mj2fix3-1201.json、mbj/reviews/confirm-mbjreg-1201.json"
+    "1.6.8（2026-12-01 CV2）：汉书 26 册 5 列格线改正（26:10:3、119:4、95:8、6:1、151:8）。原金标是 11-29 旧主包（cv0.7.114 第一步）的切字产物、只核到字数（银标），其中 4 列有线穿字。改用 cv dev 5116263＋border_detect.vline_track 关的切法，Sheldon 12-01 cut_check 页逐格核（127 格：124 对、3 处点错）：10:3、119:4、6:1 全对→checked_level cut；95:8 第 4｜5 格线、151:8 第 19｜20 格线点错，看图重定（95:8 取两字相叠处墨最少的行 593，151:8 退回原线 2359），fixed_pending、tag refix_hs_1201，待确认。字数、类型不变，chars.jsonl 不受影响。记录 hanshu/reviews/line-fix-1201.json；研究记录 ai-team domain/CV/A22/汉书格网取舍-2026-12-01/。",
+    "1.6.9（2026-12-01 CV2，Q1）：收回第九批确认页（Sheldon 12-01，tail-gaps 都 0 缺）。①脉经册 2 48:3 点对→checked、active（册 2 计分列 100→101）。②朱楓林集回归页 19 列（以前切错过、现靠配置修好：序页大字每列字数、列首贴框、「一」被当框线）：新增第 2、5、9、56、86、87、98 页（草稿取自包 cv0.10.2-…-newhuman-1130），16 列点对→checked；3 列点错的都是印章／版框线被切成格（2:1、9:5、9:6），删掉非字格后记 fixed_pending 待确认。朱楓林集页表加 regress 档（testsets/mbj/pages.yaml 1.1.0），第 44 页改为计分。记录 maijing/reviews/confirm-mj2fix3-1201.json、mbj/reviews/confirm-mbjreg-1201.json"
   ]
 }
