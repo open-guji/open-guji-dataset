@@ -128,3 +128,16 @@
 - 每行带 `u`（book-text 现行 char.json）、`anchor`（页图 sha256＋格框）、`verdict`（页上点的键）、`silver`（nearform gold）。原始点选在各组 `source-1201/decisions.json`，生成脚本 `scripts/build_cv3_jionghui_diaojun_1201.py`。
 - **2026-12-01 补**：jionghui 14 格全部改 `status: recheck`，**暂不可当金标**。原因：标注页上待审格图是 nearform 64px 归一图放大的低清图，「迴」示例排里混有 𮞉 形；同日 Sheldon 看字形库高清刻例，「迴」20 例只认 2 例是 𮞉。等高清图复核后再定。
 - **2026-12-01 高清复核（v2）**：Sheldon 在原图像素裁图页（`jionghui/recheck-crops-1201/`）逐格复核，14 格全部仍判 **𮞉**，与低清页一致；`status` 回 `active`、`version: v2`，原判存 `char_v1`，点选原样 `source-1201/decisions-recheck.json`。可当金标。
+
+## guan 官宫 v3：殿本快速确认页 26 格难例（ZM 页，Sheldon 人裁 2026-11-26，CV3 2026-12-01 入）
+- `guan/items.jsonl` 加 26 行（`tag: zm-quickpage-1126`、`version: v3`，原 95 行一个没改）：殿本 21–98 册，宫 23、官 3，挂 `u`；
+  `anchor` 是页图 sha256＋页图像素框（`page_px@top-left`、`bbox_xywh`），字块图在 `guan/source-zm-quickpage-1126/char_patch/`。
+- 来历：Sheldon 11-26 在 ZM 的快速确认页逐格点的，当时写成了裁定（批 llm-ctx-20261126-ZM-gongguan-user，model=user-quick-page）；
+  12-01 ZM 按人裁补写 confirm（批 zm-human-gongguan-20261201）。
+- **难例样本，不是随机抽样**：25/26 格人点的字与当时机器字不同（整理本作「官」、刻形是「宫」为主）。可量判法在难例上的准确率，
+  不能拿来估总体放错率。`split` 留空，暂不进 3b bench 的 test 计数与校准准入格数；要用时按 `tag` 取。
+- 宫官模型（cv `models/glyph_near_gong`，near:cnn_small:gong，按册留出折）在这 26 格上首位 26/26 与人裁一致，
+  p≥0.99 的 7 格全对；打分见 `guan/source-zm-quickpage-1126/gong模型打分-CV3-1201.json`。
+- 6 格 book-text 现字与人裁不同（80、82、86、93、94、98 册各 1）：放错的 3 格通道是 rare_ref、witness3、group_flow（文意规则），
+  另 3 格是 group_flow_disagree 降级后未放行；都发生在没接宫官模型的 cv0.7.116 产物上。
+- 生成：`python3 scripts/build_cv3_guan_quickpage_1201.py`。
