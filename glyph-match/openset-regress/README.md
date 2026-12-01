@@ -11,3 +11,5 @@ CV3 Q2，2026-12-01 起。收「整册影子里库外反证超阈（会被降档
 - `label_origin`：`human`＝这格有逐格人裁事件；`human_rule`＝按人定的码位口径由该书 Project 定（没有逐格事件）。
 - 条数到 30 以上再登 bench（拟 `read-3a-openset-regress`）进护栏表；每跑一册影子往里加，没有人裁的格经 CV0 标注调度标完再进。
 - 出数与分析：ai-team `domain/CV/CV3/Q2-库外拒识-2026-12-01/README.md`。
+
+- `pending.jsonl`：还没有人裁的候选（`label_origin=pending_human`，`gold_guess` 是 CV3 看图的判断，**不算金标**，不进评测）；人裁定后挪进 `cells.jsonl`。现 1 格：全唐文 061:170:1:2（3a 判 𤆌，图像「发」，lead 0.0278 未过阈 0.03，应拦的漏拦例）。
