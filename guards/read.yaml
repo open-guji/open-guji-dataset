@@ -13,27 +13,32 @@
 #
 # 改基线：只在算法确实变好（或库／金标有意更新）时改，PR 里写理由并贴 `guji eval guard` 新旧两次输出。
 
+# 2026-12-01 口径变更（CV0 定「bench 一律按书的真实配置跑」，cv #2313／#2325）：read-3a-advset／damaged／nearform／e2e
+# 不再在 bench 里写死参数与模型，改读书层＋册层配置（e2e 另走产线判决规则与 stages）。带 since: "12-01 …" 的行按新口径重量；
+# 老评测器（eval 列，`guji eval guard`）仍是旧口径，与这些基线不可比。
 guards:
   # ── 3a A2 库外拒识：库里没有的字被生产判官判成 same（形近层题数）──
   - {bench: read-3a-advset, ws: 96mid1ogzk, eval: advset,       book: 殿本,   set: glyph-match/advset-siku-v2, metric: 形近误认, dir: max, baseline: 34, limit: 37}
-  - {bench: read-3a-advset, ws: 988g3f0wsu, eval: advset_shiji, book: 史記,   set: glyph-match/advset-shiji,   metric: 形近误认, dir: max, baseline: 7,  limit: 9}
-  - {bench: read-3a-advset, ws: 995ejelvk0, eval: advset_qtw,   book: 全唐文, set: glyph-match/advset-qtw,     metric: 形近误认, dir: max, baseline: 0,  limit: 2}
+  - {bench: read-3a-advset, ws: 988g3f0wsu, eval: advset_shiji, book: 史記,   set: glyph-match/advset-shiji,   metric: 形近误认, dir: max, baseline: 1,  limit: 2, since: "12-01 书配置 glyph_sim_shiji＋fuse（旧：覆盖分 7）"}
+  - {bench: read-3a-advset, ws: 995ejelvk0, eval: advset_qtw,   book: 全唐文, set: glyph-match/advset-qtw,     metric: 形近误认, dir: max, baseline: 3,  limit: 4, since: "12-01 书配置 glyph_sim_qtw_v2＋fuse（旧：glyph_sim_qtw 0）"}
 
   # ── 3a A3 归一图端到端（人裁分片作查询、本书库留一）──
-  - {bench: read-3a-e2e, ws: 96mid1ogzk, eval: match_bench,       book: 殿本,   set: char-clustering/samples/004-siku-v2-human, metric: same 精度, dir: min, baseline: 96.84, limit: 96.3, lib: 96mid1ogzk, since: "11-22 g24 e9b0de42"}
-  - {bench: read-3a-e2e, ws: 988g3f0wsu, eval: match_bench_shiji, book: 史記,   set: char-clustering/samples/005-shiji-human,   metric: same 精度, dir: min, baseline: 98.93, limit: 98.4, lib: 988g3f0wsu, since: "11-22 main 68a65cd4"}
-  - {bench: read-3a-e2e, ws: 995ejelvk0, eval: match_bench_qtw,   book: 全唐文, set: char-clustering/samples/006-qtw-human,     metric: same 精度, dir: min, baseline: 99.83, limit: 99.5, lib: 995ejelvk0, since: "11-22 main 1a08b3ba"}
+  # 殿本 novel 误放：12-01 新口径（册 02 配置：共识 0.95/0.05/1＋near_shape.allow_guarded，g24）量出 6（真错 3、异体 3），
+  # 超下面的门 2。是记新基线还是殿本书层调回共识门槛，待 CV0 定；定之前这一条不改，guard 会红。
+  - {bench: read-3a-e2e, ws: 96mid1ogzk, eval: match_bench,       book: 殿本,   set: char-clustering/samples/004-siku-v2-human, metric: same 精度, dir: min, baseline: 97.14, limit: 96.6, lib: 96mid1ogzk, since: "12-01 册 02 配置、g24"}
+  - {bench: read-3a-e2e, ws: 988g3f0wsu, eval: match_bench_shiji, book: 史記,   set: char-clustering/samples/005-shiji-human,   metric: same 精度, dir: min, baseline: 99.83, limit: 99.3, lib: 988g3f0wsu, since: "12-01 册 02 配置、g28、金标 #223"}
+  - {bench: read-3a-e2e, ws: 995ejelvk0, eval: match_bench_qtw,   book: 全唐文, set: char-clustering/samples/006-qtw-human,     metric: same 精度, dir: min, baseline: 99.87, limit: 99.4, lib: 995ejelvk0, since: "12-01 册 008 配置（qtw_v2＋stages）"}
   - {bench: read-3a-e2e, ws: 96mid1ogzk, eval: match_bench,       book: 殿本,   set: char-clustering/samples/004-siku-v2-human, metric: novel 误放, dir: max, baseline: 1, limit: 2, lib: 96mid1ogzk}
   - {bench: read-3a-e2e, ws: 988g3f0wsu, eval: match_bench_shiji, book: 史記,   set: char-clustering/samples/005-shiji-human,   metric: novel 误放, dir: max, baseline: 0, limit: 1, lib: 988g3f0wsu}
   - {bench: read-3a-e2e, ws: 995ejelvk0, eval: match_bench_qtw,   book: 全唐文, set: char-clustering/samples/006-qtw-human,     metric: novel 误放, dir: max, baseline: 0, limit: 1, lib: 995ejelvk0}
 
   # ── 3a A5 退化：真实残损格被误放成别的字 ──
   - {bench: read-3a-damaged, ws: 96mid1ogzk, eval: match_pool,       book: 殿本, set: glyph-match/damaged-siku-v2, metric: 误放, dir: max, baseline: 9, limit: 11}
-  - {bench: read-3a-damaged, ws: 988g3f0wsu, eval: match_pool_shiji, book: 史記, set: glyph-match/damaged-shiji,   metric: 误放, dir: max, baseline: 3, limit: 5}
+  - {bench: read-3a-damaged, ws: 988g3f0wsu, eval: match_pool_shiji, book: 史記, set: glyph-match/damaged-shiji,   metric: 误放, dir: max, baseline: 0, limit: 1, since: "12-01 书配置 glyph_sim_shiji＋fuse（旧：覆盖分 3）"}
 
   # ── 3a A6 形近字组：首位落在本对对家字上（文意三对不计）──
-  - {bench: read-3a-nearform, ws: 995ejelvk0, eval: nearform, book: 全唐文, set: glyph-match/nearform-qtw, metric: 对家误认,      dir: max, baseline: 651, limit: 690, lib: 995ejelvk0, since: "11-22 main 1a08b3ba"}
-  - {bench: read-3a-nearform, ws: 995ejelvk0, eval: nearform, book: 全唐文, set: glyph-match/nearform-qtw, metric: test 对家误认, dir: max, baseline: 290, limit: 310, lib: 995ejelvk0}
+  - {bench: read-3a-nearform, ws: 995ejelvk0, eval: nearform, book: 全唐文, set: glyph-match/nearform-qtw, metric: 对家误认,      dir: max, baseline: 534, limit: 587, lib: 995ejelvk0, since: "12-01 书配置 glyph_sim_qtw_v2（旧：glyph_sim_qtw 651）"}
+  - {bench: read-3a-nearform, ws: 995ejelvk0, eval: nearform, book: 全唐文, set: glyph-match/nearform-qtw, metric: test 对家误认, dir: max, baseline: 243, limit: 267, lib: 995ejelvk0}
 
   # ── （旧）生僻字候选（rare_candidates，退役中）：库里没见过的字，答案进不进前 10 ──
   - {bench: read-rare, ws: 96mid1ogzk, eval: rare_siku_v2,       book: 殿本,   set: char-clustering/samples/004-siku-v2-human, metric: unseen top10, dir: min, baseline: 96.09, limit: 95.5}
