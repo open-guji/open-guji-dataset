@@ -106,6 +106,8 @@ def count_items(rel):
 def count_cutbench():
     c = collections.Counter()
     for f in glob.glob(os.path.join(ROOT, 'char-segmentation/cut-bench/*/*.jsonl')):
+        if not re.search(r'/[0-9]+-[0-9]{4}\.jsonl$', f):  # 只数逐页列文件，跳过 chars.jsonl 等
+            continue
         b = CUTBENCH_DIR.get(os.path.basename(os.path.dirname(f)))
         for line in open(f, encoding='utf-8'):
             d = json.loads(line)
