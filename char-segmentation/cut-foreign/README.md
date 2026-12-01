@@ -32,8 +32,26 @@ cell_shrink 给的字紧框里，有没有带进**上下邻字的一截笔画**�
 - 第一轮带邻字档（`stratum=nb`）的 bad：`major=true`（有金标的格里判错的带进墨占比从 10% 起、判好的最多 17%，与第二轮口径一致）。
 - 第一轮带框线／横线档（`out`／`hline`）的 bad：`major=null`，待重审，量精度时不计。
 
+## 第三轮（0.3.0，2026-12-01）：训练份
+前两轮的格都在各书的测试册上（史記 42、全唐文 053、朱楓林集册 1、脉经册 1），按 `testsets/<书>/pages.yaml` 不能进训练。第三轮专门在**非测试册**上标，给字框质量模型当训练用的人标，`split=train`：史記 10／11／25（7／3／47 格）、全唐文 039／050／054（28／17／11）、脉经册 2（62）、朱楓林集册 2（44）、汉书 01（57），共 276 格，Sheldon 2026-12-01 标（col_check 1.3.0，23 屏，约 3.5 分钟；tail-gaps 0 缺）。口径同第二轮（只点大错），`major`＝标签。
+
+挑法（`build/mk_review4.py`）：这九册去掉人钉列、去掉 testsets 测试页、脉经册 2 去掉第二轮标过的页、汉书去掉目录职名页后约 17 万格，过两个模型——旧的 cellq_v1（m5，训练用过测试册）和只用非测试册重训的 m8 第一段——按四头最大分分层，各书轮流取：
+
+| 档（`stratum`） | 判错／总数 |
+|---|---|
+| both_hi（两个模型都 ≥0.5） | 42／50 |
+| new_only（m8 ≥0.5、v1 <0.3） | 40／55 |
+| old_only（v1 ≥0.5、m8 <0.3） | 25／55 |
+| mid（两者较大的在 0.25–0.5） | 10／45 |
+| heur_only（启发式邻字墨 ≥0.15、两模型都 <0.25） | 5／35 |
+| ctl（随机） | 3／36 |
+
+每格带 `stratum_pop`（该书该档池子有多少格，估总体时当权重）。这批上 m8 ≥0.5 报 105 对 82、v1 报 105 对 67（m8 训练时见过这些册的格但没见过人标）。
+
+框＝各册产物包的 cell_shrink：史記 10 `cv0.7.112-c11-g30-m2-k27-g30`、11 `…-k28-v02fix`、25 `…-k27-g30-a2`，全唐文 050 `cv0.9.4-c80-g-350dd9-k13-qtw050-ms7-a2`、054 `cv0.9.4-c79-g-350dd9-k13-qtw054-ms7`、039 为 12-01 的 main 指针包，朱楓林集册 2 `cv0.9.12-c--g-0854f4-20261128T1042`，脉经册 2 同第二轮，汉书 01 `cv0.10.7-c6-g-e3b0c4-swap-cv0107-wy5`（钉子之前的包）。
+
 ## 字段（items.jsonl 一行一格）
-`key`（书:册:页:列:slot[sub]）、`book`、`book_id`、`vol`、`page`、`col`、`slot`、`sub`、`page_sha256`、`img_wh`、`bbox_page`（审时卡上的框）、`label`（bad／ok）、`stratum`（nb／out／hline／ctl，挑进来的理由）、`split`、`score_at_build`（挑样时的 nb、out、hline、hl_rows、ink；第二轮另带 `cellq_m5` 四头分数）、`round`（1／2，最近一次审的轮次）、`major`（true／false／null，见上）、`label_round1`／`stratum_round2`（两轮都审过的格才有）。
+`key`（书:册:页:列:slot[sub]）、`book`、`book_id`、`vol`、`page`、`col`、`slot`、`sub`、`page_sha256`、`img_wh`、`bbox_page`（审时卡上的框）、`label`（bad／ok）、`stratum`（挑进来的理由；第一轮 nb／out／hline／ctl，第二、三轮见各节）、`split`、`score_at_build`（挑样时的 nb、out、hline、hl_rows、ink；第二轮另带 `cellq_m5` 四头分数）、`round`（1／2，最近一次审的轮次）、`major`（true／false／null，见上）、`label_round1`／`stratum_round2`（两轮都审过的格才有）。
 
 ## 初步结果（第一轮，cv #2283 缺省阈值）
 | 旗 | 史記 | 全唐文 | 朱楓林集 | 脉经 |
@@ -49,6 +67,7 @@ cv `doc/参考/跨板块接口.md` 把坏格金标词表合一为 `cell-defect`�
 
 ## 局限
 - 框随切分变：key 里的列、slot 只是审时位置，比对用 `page_sha256`＋`bbox_page`（与新框 IoU 配对）。
-- 汉书没进（本轮 bench 拉不下来）、殿本没做。
+- 殿本没做。
 - 第二轮的框来自各册现行产物包（不是 cut-bench 冻结页），`page_sha256` 是当时拉下的原图页 png 的 sha256。
-- `split=blind` 的格（78 格，major true 17／false 61）不进任何训练；cellq 模型训练只用 tune 份，且脉经册 2 的格整册留作测试。
+- `split=blind` 的格（78 格，major true 17／false 61）不进任何训练。12-01 起模型训练只用 `split=train`（第三轮，非测试册）；`tune`／`blind` 两份都在测试册或脉经册 2 的留出页上，只用来评测（cellq_v1 训练时用过 tune 份，在它上面的数偏乐观）。
+- 第三轮加了汉书 01；汉书、殿本的测试册仍没有人标。
