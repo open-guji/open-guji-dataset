@@ -2,7 +2,7 @@
  "schema": 1,
  "book": "hanshu",
  "stage": "layout",
- "fingerprint": "18f27170d908",
+ "fingerprint": "38d08aec2a39",
  "fingerprint_algo": "sha256('\\n'.join('<step>=<self_hash 排序后逗号连>' 按 step 名排序))[:12]",
  "pages_ref": "testsets/hanshu/pages.yaml@1.1.0",
  "pipeline": "keben_body_v2",
@@ -63,6 +63,20 @@
    "code_rev": [
     "af4a7aab"
    ]
+  },
+  "border_detect_gate": {
+   "self_hash": [
+    "7f02dee26d8a06e6a84ba32b"
+   ],
+   "params_hash": [
+    "eb0a2b12c8a57bf8"
+   ],
+   "cv_version": [
+    "0.10.7"
+   ],
+   "code_rev": [
+    "af4a7aab"
+   ]
   }
  },
  "partial_steps": {},
@@ -75,8 +89,8 @@
   }
  },
  "pack": {
-  "sha256": "9f7fdd13f44a3564e4ad2fe3901be8a36c139e7772d1223fca699869b236165e",
-  "bytes": 7935,
+  "sha256": "12c61e9adfe9cfb2c4c43058411bf464be01fc188799b498fd44483809f75bb2",
+  "bytes": 9024,
   "ext": "txt",
   "format": "tar.zst"
  },
@@ -107,6 +121,11 @@
      "fingerprint": "674267f4ac49bc56a4a662a2",
      "sha256": "81dfc4b80daad42f4d3b6a958a0e0af3b008e27b36ab00f6ffc74318681179c0",
      "self_hash": "84c06235d52267692ed81b07"
+    },
+    "border_detect_gate": {
+     "fingerprint": "c14137ec7e126f352ef612bf",
+     "sha256": "7c61fcdf790f4f21b4afbb812ea17317ac7352506c18f3750de2c80102fd7c7d",
+     "self_hash": "7f02dee26d8a06e6a84ba32b"
     }
    }
   },
@@ -136,6 +155,11 @@
      "fingerprint": "8cfab3842b66ede9f7fe9e53",
      "sha256": "7a6bd983cb1477c3d99294392b44da8a27dcedbe877714337e2ca759c1e63b7a",
      "self_hash": "84c06235d52267692ed81b07"
+    },
+    "border_detect_gate": {
+     "fingerprint": "ef6e667216c32ba1075dc26f",
+     "sha256": "f5e1b0e7895aabb2cceb6cfb6caabe179d65764569f0793a7304cc0dd165637d",
+     "self_hash": "7f02dee26d8a06e6a84ba32b"
     }
    }
   },
@@ -165,6 +189,11 @@
      "fingerprint": "a96b4374805e83e0a37d0783",
      "sha256": "d6ad98893e079dc178d1d715b986f6a5463d66fd576da233146f26d9d5b8ae87",
      "self_hash": "84c06235d52267692ed81b07"
+    },
+    "border_detect_gate": {
+     "fingerprint": "2c318436e0f62e4404858bb8",
+     "sha256": "c01922bc9abb757ecd683afd6d6509ad832db71745076f4a06a1548d73b11860",
+     "self_hash": "7f02dee26d8a06e6a84ba32b"
     }
    }
   },
@@ -194,6 +223,11 @@
      "fingerprint": "31669bbaf3e4d0a92fbac355",
      "sha256": "046a8272fee2c99c3057c7000d941ea6a35a199795ccd7d248d8890025446bd4",
      "self_hash": "84c06235d52267692ed81b07"
+    },
+    "border_detect_gate": {
+     "fingerprint": "81f3f14c3672c49c976a8a72",
+     "sha256": "04feca950acb43a2093d77dcfac7795d23db4c9911c77ac02f3aabeeda40ac42",
+     "self_hash": "7f02dee26d8a06e6a84ba32b"
     }
    }
   },
@@ -223,6 +257,11 @@
      "fingerprint": "636f65166db38722d14929b8",
      "sha256": "1d1943f6bf8a8932e1f32fa9d55974a4c21737989c9c4e1be0936bba77ec60e6",
      "self_hash": "84c06235d52267692ed81b07"
+    },
+    "border_detect_gate": {
+     "fingerprint": "9ba53b0532106f08d2edd45c",
+     "sha256": "a5c4eeed1f77f091ce099416c85e4e821ea27c919afd94c315000a58298e851e",
+     "self_hash": "7f02dee26d8a06e6a84ba32b"
     }
    }
   }
