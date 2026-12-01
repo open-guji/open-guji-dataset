@@ -1,6 +1,6 @@
 {
   "name": "cut-bench",
-  "version": "1.6.18",
+  "version": "1.6.19",
   "schema_version": 1,
   "description": "第二步切字整步固定样本集：六书 360 页的字数（L1）与格四边形（L2）金标；按页一个 jsonl，测试集分 random／hard。页单以 testsets/<书>/pages.yaml 为准，bench.json 的 vols.pages 与 splits 是生成物。",
   "created": "2026-11-23",
@@ -51,6 +51,7 @@
     "1.6.15（2026-12-01 CV2，Q1）：汉书 01 册（col-kind 5 页）冻结包同样按 cv 0.10.7＋vline_track:false 重冻（GM2 #20490）：after-layout 18f27170d908、after-cut 802c66554245；旧索引撤下。",
     "1.6.16（2026-12-01 CV2，Q1）：汉书 01／02／26 冻结包换成含 border_detect_gate、cut_gate 的 12 步包重冻（GM2 重打包，#301／#302 的包缺这两步），旧索引撤下；金标不变。",
     "1.6.17（2026-12-01 CV2）：汉书 26 册 75:2 一列格线改正（A21 查出原金标 6 处线穿字、最深约 18px；原线是旧产物银标）：改用 cv dev 5116263＋border_detect.vline_track 关的切法，Sheldon 12-01 cut_check 页逐格核 26 格全对→checked_level cut。字数、类型、tight 不变。记录 hanshu/reviews/line-fix-75-2-1201.json",
-    "1.6.18（2026-12-01 CV2，Q1）：汉书 01／02／26 冻结包升钉重冻（cv 0.10.12、crop_fix 开、vline_track 关，GM2 #20505–20507，12 步含 border_detect_gate／cut_gate），索引带逐字段 param_parts；旧索引撤下，金标不变。"
+    "1.6.18（2026-12-01 CV2，Q1）：汉书 01／02／26 冻结包升钉重冻（cv 0.10.12、crop_fix 开、vline_track 关，GM2 #20505–20507，12 步含 border_detect_gate／cut_gate），索引带逐字段 param_parts；旧索引撤下，金标不变。",
+    "1.6.19（2026-12-01 CV2，Q1）：汉书 01／02／26 冻结包第三次重冻（cv 0.10.12，删 stain_fit:false 后书层 db_rev≥1942121，seal_detect stain_fit 开、crop_fix 开、vline_track 关；GM2 #20666–20668，12 步含 border_detect_gate／cut_gate），#308 过渡版作废；金标不变。"
   ]
 }
