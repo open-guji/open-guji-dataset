@@ -126,3 +126,4 @@
 - `jionghui/items.jsonl` 14 格：Sheldon 全部点「都不是」并填 **𮞉**（迴 的异体，辶＋囬）。即这批格既不是 迥 也不是标准形 迴，迥迴 这一对在全唐文要按三种刻形（迥／迴／𮞉）看；018:140:3:16 现行文本作 迥，人看是 𮞉。
 - `diaojun/items.jsonl` 4 格：全部 鈞（与 nearform gold 一致，判别器错）；002:74:6:11、002:176:7:5 现行文本作 釣，人看是 鈞。
 - 每行带 `u`（book-text 现行 char.json）、`anchor`（页图 sha256＋格框）、`verdict`（页上点的键）、`silver`（nearform gold）。原始点选在各组 `source-1201/decisions.json`，生成脚本 `scripts/build_cv3_jionghui_diaojun_1201.py`。
+- **2026-12-01 补**：jionghui 14 格全部改 `status: recheck`，**暂不可当金标**。原因：标注页上待审格图是 nearform 64px 归一图放大的低清图，「迴」示例排里混有 𮞉 形；同日 Sheldon 看字形库高清刻例，「迴」20 例只认 2 例是 𮞉。等高清图复核后再定。
