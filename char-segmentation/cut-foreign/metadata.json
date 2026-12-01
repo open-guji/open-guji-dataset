@@ -1,6 +1,6 @@
 {
   "name": "cut-foreign",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "schema_version": 1,
   "description": "字框质量（带邻字／带框线／字被切掉／并字劈字）人审评测集：cv 出口闸报出的难例＋少量对照，Sheldon 人审。v0.3 共 536 格（评测 260＋训练 276）：第一轮 186 格（外来墨规则旗挑的）、第二轮 74 格新格＋10 格复审（字框质量模型 cellq 四个头分数分层挑的）。第三轮 276 格在非测试册上标（split=train，新旧两个模型分歧分层挑），给模型训练用。major＝按「只算大错」口径是不是错。",
   "created": "2026-11-30",
@@ -26,7 +26,8 @@
     "0.1.0（2026-11-30 CV2）：四书 186 格（史記 43、全唐文 41、朱楓林集 51、脉经 51），bad 56／ok 130，对照 24 格全 ok。",
     "0.2.0（2026-11-30 CV2）：加第二轮 84 格（脉经册 1 24、册 2 21、朱楓林集册 1 39；按 cellq m5 四头分数分层：f_hi 21、f_mid 21、t_hi 14、ms_only 8、heur_only 12、lowmid 4、ctl 4），其中 10 格第一轮审过（同框），以第二轮为准并留 label_round1。新增字段 round、major、label_round1、stratum_round2；score_at_build 第二轮带 cellq_m5 四头分数。major：true 61／false 184／null 15。",
     "0.2.1（2026-11-30 CV2）：更正第二轮 8 格的 score_at_build.cellq_m5（挑样脚本把分数按行下标对到了另一份顺序不同的格表上，有小注的列里错位；框与人标不受影响，原来显示的分留在 cellq_m5_shown）。加 band_m5（按真分重分的档）；README 各档结果按真分重算；加 cell-defect 词表映射。",
-  "0.3.0（2026-12-01 CV2）：加第三轮 276 格（split=train；史記 10／11／25、全唐文 039／050／054、脉经册 2、朱楓林集册 2、汉书 01），bad 125／ok 151；按 cellq_v1 与非测试册重训的 m8 第一段的分歧分层（both_hi 50、new_only 55、old_only 55、mid 45、heur_only 35、ctl 36），新增字段 stratum_pop，score_at_build 带两个模型四头分数与 align_op。tune／blind 两份从此只作评测。"
+  "0.3.0（2026-12-01 CV2）：加第三轮 276 格（split=train；史記 10／11／25、全唐文 039／050／054、脉经册 2、朱楓林集册 2、汉书 01），bad 125／ok 151；按 cellq_v1 与非测试册重训的 m8 第一段的分歧分层（both_hi 50、new_only 55、old_only 55、mid 45、heur_only 35、ctl 36），新增字段 stratum_pop，score_at_build 带两个模型四头分数与 align_op。tune／blind 两份从此只作评测。",
+  "0.3.1（2026-12-01 CV2）：评测份 67 格标 status=stale（其中 major=true 25 格）：这些格带折线，cell_shrink 实际字块已按折线把邻字抠掉（_apply_seam），bbox_page 只是抠完后的外接矩形，而三轮人审页都是按矩形框在页图上看的。带折线且被抠掉的墨 ≥50px 的格（seam_erased_px）标签待按实际字块重看，评测跳过。框、原标签不动。"
   ],
   "label_standard": {
     "round1": "bad＝框里带进邻字一截或框线／界行／污渍（带一点也算）",
