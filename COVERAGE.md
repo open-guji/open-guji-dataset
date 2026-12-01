@@ -6,13 +6,13 @@
 | 小步 | 殿本 | 史記 | 汉书 | 全唐文 | 脈經 | 朱楓林集 | 北行 |
 |---|---|---|---|---|---|---|---|
 | 1a 页面预检 | 212 | 46 | 195 | 227 | 81 | — | — |
-| 1b 版框界行 | 512 | 56 | 19 | 10 | 11 | 20 | — |
+| 1b 版框界行 | 512 | 56 | 20 | 10 | 11 | 21 | — |
 | 1b 闸·页型 | 460 | 35 | 24 | 35 | 36 | — | — |
 | 1c 印章 | 22 | 78 | 15 | 76 | 16 | 10 | — |
 | 2a 拉直 | 145 | — | — | — | — | — | 31 |
 | 2b 字带左右边 | 276 | 30 | 30 | 30 | — | 30 | — |
 | 2c 列端字 | 1,172 | 137 | 248 | 121 | 36 | 63 | — |
-| 2d 字间切分（cut-bench 列） | 333 | 6,733 | 230 | 7,171 | 688 | 133 | — |
+| 2d 字间切分（cut-bench 列） | 333 | 6,733 | 230 | 7,171 | 768 | 133 | — |
 | 2d 字间切分（其他） | 15,725 | 87 | — | 85 | 184 | 81 | — |
 | 2d 切错正例 | 129 | 502 | 71 | 392 | 189 | 29 | — |
 | 2e 字框压缩 | 1,168 | 188 | 188 | 191 | — | 192 | 130 |
@@ -22,7 +22,7 @@
 | 3d 其他特征 | 140 | 176 | — | 8 | — | — | — |
 | 4b 上下文 | 916 | 1,639 | — | — | — | — | — |
 | 4c 格况 | 1,244 | 3,007 | — | 5,404 | — | — | — |
-| 定字收尾 | 3,742 | 21,882 | 64 | 8,536 | 8,822 | 290 | — |
+| 定字收尾 | 3,742 | 21,882 | 128 | 8,536 | 8,822 | 359 | — |
 
 ## 各小步计入的分片
 
@@ -43,7 +43,7 @@
 - **3d 其他特征**：`cell-traits/gold/border`、`cell-traits/gold/cut`、`cell-traits/gold/merged`、`cell-traits/gold/residue`、`cell-traits/gold/stain`
 - **4b 上下文**：`context-correction`、`human-review/zm-wenyi-gold-1120/v1`、`decide-bench/context-rank/988g3f0wsu`（另有 1 条认不出书）
 - **4c 格况**：`decide-bench/cell-state/988g3f0wsu`、`decide-bench/cell-state/995ejelvk0`、`decide-bench/cell-state/siku-zongmu`
-- **定字收尾**：`decide-bench/small`、`decide-bench/large`、`decide-bench/human-rulings/988g3f0wsu`、`decide-bench/human-gold-1130/v1`、`decide-bench/human-gold-1130/v2`、`decide-bench/human-gold-1130/v3`、`decide-bench/book-human/98y6h42f41`、`decide-bench/book-human/99k3i35yww/events-no-u`、`decide-bench/book-human/99k3i35yww/glyph-human`、`decide-bench/book-human/99k3i35yww/v2-clean-1130`、`decide-bench/book-human/99k3i35yww/v2-quick-1129`、`decide-bench/book-human/99k3i35yww/v2-quick-1130`、`decide-bench/book-human/99k3i35yww/vol1-u`、`decide-bench/shiji-multi/v1`、`decide-bench/qtw-new`、`rough-bench`、`decide-bench/new-books-1201/v1`
+- **定字收尾**：`decide-bench/small`、`decide-bench/large`、`decide-bench/human-rulings/988g3f0wsu`、`decide-bench/human-gold-1130/v1`、`decide-bench/human-gold-1130/v2`、`decide-bench/human-gold-1130/v3`、`decide-bench/book-human/98y6h42f41`、`decide-bench/book-human/99k3i35yww/events-no-u`、`decide-bench/book-human/99k3i35yww/glyph-human`、`decide-bench/book-human/99k3i35yww/v2-clean-1130`、`decide-bench/book-human/99k3i35yww/v2-quick-1129`、`decide-bench/book-human/99k3i35yww/v2-quick-1130`、`decide-bench/book-human/99k3i35yww/vol1-u`、`decide-bench/shiji-multi/v1`、`decide-bench/qtw-new`、`rough-bench`、`decide-bench/new-books-1201/v1`、`decide-bench/new-books-1201/v1.1`
 
 ## 待重键（stale，不计入上表）
 
