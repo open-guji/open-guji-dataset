@@ -29,6 +29,7 @@
   - `figure`、`notchar`、`damaged` 不是字，或者残损。
   不是字的格不算命中率，只单报个数。
 - 甲层带 `selfcheck_flag` 的格，评测时不计分。
+- 甲层带 `stratum.train_overlap` 的格，评测时不计分、剔掉数单报（2026-12-01，CV0 定）：值 `r5`＝疑与 r5（cv `models/glyph_cnn_r5`）训练例是同一个物理字。r5 的真刻例训练集全是殿本 vol01 旧图源，所以只有殿本 vol01 的 57 格（殿本甲层 3,109 格的 1.8%）；史記、全唐文不在训练集里。源头标在 `char-clustering/samples/004-siku-v2-human/rare.jsonl` 的 `train_overlap` 字段（生僻字评测 `rare_siku_v2` 同样剔），由 `scripts/mark_r5_train_overlap.py` 打；重建本集后要重跑它。
 
 ## 册号
 册身份是整数：`vol_n`，`id` 里也用它（`<层>:<书id>:<vol_n>:<页:列:格>`）。`vol` 只是建集时包里的写法，别拿它做键；比对一律按数值（1／01／001 同册，CV0 11-27 定）。
