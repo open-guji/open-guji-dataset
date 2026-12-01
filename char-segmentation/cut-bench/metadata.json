@@ -1,6 +1,6 @@
 {
   "name": "cut-bench",
-  "version": "1.6.2",
+  "version": "1.6.3",
   "schema_version": 1,
   "description": "第二步切字整步固定样本集：六书 360 页的字数（L1）与格四边形（L2）金标；按页一个 jsonl，测试集分 random／hard。页单以 testsets/<书>/pages.yaml 为准，bench.json 的 vols.pages 与 splits 是生成物。",
   "created": "2026-11-23",
@@ -35,6 +35,7 @@
     "1.5.3（2026-12-01 CV2）：1.5.2 点错的 7 列看图重修，status needs_fix → fixed_pending（不计分，等确认）：全唐文 057:91:2（崔／融界线上移、补融下方右半格小字「一」）、046:34:2（删第 4 格空框、銅上沿上移）、047:140:8（其／二界线下移）；脉经 1:25:8（不／言／者三条线）、1:53:4（萸／膏／令两条线）、1:56:3（四条线）、1:12:12（右半列息／六／七）。记录 <书>/reviews/refix-q1-1201.json，列 tag refix_1201。",
     "1.6.0（2026-12-01 CV2，Q1）：加脉经册 2 难例 55 页（testsets/maijing/pages.yaml 1.1.0，hard 档；草稿＝主包 cv0.10.5-c2-g-577c2a-k2-sg035-altv42-pin75 的格，MJ 人钉列记 human）。Sheldon 12-01 整列核对页（https://claude.ai/artifact/GujAPjJZdvYiFyqs1dLWXU ，71 列，tail-gaps 0 缺）：点对 46 列（43 列 silver→checked、checked_level count；3 列人钉仍记 human），点错 25 列记 needs_fix 不计分（23 列机切＋2 列人钉 42:2、73:11），待看图修后再确认。另 34 列 MJ 人钉列没上页：格数与参校本字数（Q2 对位）一致，直接记 human、tag pin_count_ok。这 55 页其余 555 列是 silver 草稿、不计分。计分列共 80（checked 43＋human 37）。记录 maijing/reviews/colcheck-mj2-1201.json。新页的格没有 u（待 anchor 脚本）。",
     "1.6.1（2026-12-01 CV2，Q1）：脉经册 2 点错的 25 列看图重修 21 列（12 列挪一条界线；5 列列中／列尾並排小字由大字格改 a＋b 或右半格；6:1 第 20 格拆 20a、21a、20b；48:3「狀」「如」由 a＋b 并回大字；18:2 左半格外沿左移 14px；6:7 右半列补一格），状态 needs_fix→fixed_pending、tag refix_1201，仍不计分，待确认页点过再记 checked。2 列原人钉（42:2、73:11）改过后 label_origin 记 silver、origin_before 记 human。4 列（17:1、36:10、45:5、41:7）看不出明确切错，留 needs_fix。记录 maijing/reviews/refix-mj2-1201.json。计分列数不变（80）。",
-    "1.6.2（2026-12-01 CV2，Q1）：脉经册 2 73:10 第 10 格「一止」两字并在一格（Q2 对参校本发现；12-01 核对页上点了对），拆成两格、20→21 格，checked 撤回成 fixed_pending（origin_before checked），待再确认。册 2 计分列 80→79（checked 42＋human 37）。"
+    "1.6.2（2026-12-01 CV2，Q1）：脉经册 2 73:10 第 10 格「一止」两字并在一格（Q2 对参校本发现；12-01 核对页上点了对），拆成两格、20→21 格，checked 撤回成 fixed_pending（origin_before checked），待再确认。册 2 计分列 80→79（checked 42＋human 37）。",
+    "1.6.3（2026-12-01 CV2，Q1）：收回两张再确认页（Sheldon 12-01，tail-gaps 都 0 缺）。①7 列页（脉经册 1 四列、全唐文三列，1.5.3 重修的）全点对：fixed_pending→checked（count）、active。②脉经册 2 重修 22 列页：点对 16 列→checked（count）、active（含 73:10 与原人钉 42:2、73:11）；点错 6 列（25:7、36:2、40:3、48:3、6:7、7:2）退回 needs_fix，tag 记他点的格。册 2 计分列 79→95（checked 58＋human 37）。记录 <书>/reviews/confirm-refix-q1-1201.json、maijing/reviews/confirm-mj2fix-1201.json。"
   ]
 }
