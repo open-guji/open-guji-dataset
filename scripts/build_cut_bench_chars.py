@@ -1,6 +1,6 @@
 """给 cut-bench 旁挂字金标 `char-segmentation/cut-bench/<书>/chars.jsonl`（CV3 Q9「实页端到端识字」，2026-11-30）。
 
-一格一行，只出 bench.json `splits` 里的页、计分列（label_origin human／checked 且 status active）的非空白格。
+一格一行（`split`＝留出用途 test／tune／blind，取自 testsets/<书>/pages.yaml；`tier`＝页的来路 random／hard／regress），只出 bench.json `splits` 里的页、计分列（label_origin human／checked 且 status active）的非空白格。
 主键＝page_image_sha256＋bbox_xywh（page_image_px@top-left，取金标 quad 的外接框；CV2 要求，不用 slot 当主键），有 u 带上。
 第一行是文件头 `{"_meta": …}`：cut-bench 版本、book-text 提交、产物包标签、各来源档格数。
 
@@ -52,14 +52,22 @@ def main():
     ap.add_argument("--book-text", required=True)
     ap.add_argument("--raw", required=True)
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--skip-vols", default="", help="这些册先不出（逗号分隔；产物包或原图还取不到的册），文件头 skipped_vols 记下")
     a = ap.parse_args()
     bid, sh, vf = BOOKS[a.book]
     gd = CB / a.book
     bench = json.loads((gd / "bench.json").read_text(encoding="utf-8"))
     ver = json.loads((CB / "metadata.json").read_text(encoding="utf-8"))["version"]
     pages = {}
+    skip = {v for v in a.skip_vols.split(",") if v}
+    # 留出用途（test／tune／blind）取自共用页表 testsets/<书>/pages.yaml；bench.json 的 splits 键是页的来路 tier（random／hard／regress）
+    import yaml
+    py = ROOT / "testsets" / a.book / "pages.yaml"
+    use = {(str(p["vol"]), int(p["page"])): p.get("split") for p in (yaml.safe_load(py.read_text(encoding="utf-8")).get("pages") or [])} if py.is_file() else {}
     for split, by_vol in bench["splits"].items():
         for vol, ps in by_vol.items():
+            if vol in skip:
+                continue
             for p in ps:
                 pages[(vol, int(p))] = split
     rows, stat = [], Counter()
@@ -119,7 +127,7 @@ def main():
                 else:
                     src = "text"
                 stat[src] += 1
-                rows.append({"vol": vol, "page": page, "split": split, "page_image_sha256": sha,
+                rows.append({"vol": vol, "page": page, "split": use.get((vol, page), "test"), "tier": split, "page_image_sha256": sha,
                              "bbox_xywh": [round(W - b[2], 1), round(b[1], 1), round(b[2] - b[0], 1), round(b[3] - b[1], 1)],
                              "u": u, "char": ch, "src": src, "kind": cell.get("kind"), "col": g["col"],
                              "slot": cell.get("slot"), "sub": cell.get("sub"), "origin": g["label_origin"],
@@ -143,9 +151,10 @@ def main():
         bt_rev = ""
     meta = {"_meta": {"cut_bench_version": ver, "book_id": bid, "book_text_commit": bt_rev, "pack": a.pack_label,
                       "space": "page_image_px@top-left", "n": len(rows), "by_src": dict(stat),
+                      "pages_ref": bench.get("pages_ref"), "pages_sha": bench.get("pages_sha"), "skipped_vols": sorted(skip),
                       "note": "主键 page_image_sha256＋bbox_xywh；col／slot／sub 只备查（核线位后会变）。主指标只算 src∈{human,agree}，严格按码位（Sheldon 2026-11-30 定，不折叠异体）；src=hold 是待定的异体组，暂不计分。",
                       "agree_audit": audit, "overrides": n_ov}}
-    print(a.book, len(rows), dict(stat), "by split", dict(Counter((r["split"], r["src"]) for r in rows)))
+    print(a.book, len(rows), dict(stat), "by tier", dict(Counter((r["tier"], r["src"]) for r in rows)), "by split", dict(Counter(r["split"] for r in rows)))
     if a.write:
         with open(gd / "chars.jsonl", "w", encoding="utf-8") as fh:
             fh.write(json.dumps(meta, ensure_ascii=False) + "\n")
