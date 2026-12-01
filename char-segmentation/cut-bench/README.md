@@ -32,7 +32,7 @@
 - 主键＝`page_image_sha256`＋`bbox_xywh`（page_image_px@top-left，金标 quad 的外接框），有 `u` 带上；`col`／`slot`／`sub` 只备查。
 - `char` 取 book-text 现行字格表里这个 u 的字；`src`：`human` 人裁放行、`agree` 放行字＝参校字＝现行文本、`text` 其余有字的格、`unknown` 没有文本。识字主指标只在 human＋agree 上算。
 - 生成：`python scripts/build_cut_bench_chars.py --book <短名> --pack <产物包根> --book-text <检出> --raw <原图根> --write`。本集改了格（升版本）后要重跑；CV2 改金标格数时在版本节列出受影响的列，CV3 跟着重出。
-- 现有：史記 42（6,412 格：agree 6,324、human 27、text 43、unknown 18）、全唐文 053（6,644 格：agree 6,438、human 26、text 171、unknown 9）。
+- 现有：史記 42（6,412 格：agree 6,324、human 27、text 43、unknown 18）、全唐文 12 册（10,654 格：agree 10,308、human 39、text 277、unknown 30）、脉经册 1（59 页 11,337 格：agree 8,910、human 1,484、text 926、unknown 17；册 2 等 book-text 有文本再出，文件头 `skipped_vols`）。
 
 ## 版本
 - 1.3.1（2026-11-30，CV2）：史記 12 列 checked 金标改 18 条格线（Sheldon cut_check 页逐条核，旧线压字），见 `shiji/reviews/line-fix-1130.json`。
