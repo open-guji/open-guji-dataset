@@ -103,4 +103,5 @@
   - `variant` 3 格（𥳑／簡）；
   - `blank` 1 格。
 - **v1.3（同日，Sheldon 人裁＋己已巳改多数票）**：在全唐文复核页上，Sheldon 对文意格点了 4 格：日曰／日目 3 格认 AI 判的「日」，以 `src=human` 并入 riyue、rimu 的 `items.jsonl`。他说「己已巳我也不会判」，所以剩下的己已巳 10 格（全唐文 6、史記 3、朱楓林集 1）不再交人，按 Sonnet 2 判＋Opus 3 判的多数票定字，`status=llm_lowconf`，票数存在 `vote` 字段；**这些格不进金标评测**。他在页上点过「已」的 031:138:1:6 也按这条处理，人裁记录留在 `human_click`，不当人裁用。今后己已巳一律不出人工页。
+- **v1.4（2026-12-01，组外答案改 misread）**：朱楓林集 4 格（u2916 jisi「決」，u3714「沐」、u7253「𣱵」、u13667「求」，weimo）原记 `active`，但 AI 读出的字不在本组：是机器把别的字读进了本组，不是文意判字。改 `status=pending_human`、`route=misread`、`char` 置空，AI 读的字留在 `ai_suggest`，按普通待审。CV4 核文意缓存读口时指出。llm 定字因此由 295 降为 291。
 - riyue ai v1.1（2026-11-30）：原 11 格待人确认的，改由 claude-fable-5-2 带 60 字上下文重判，全部有字（conf≥0.93），`ai.jsonl` 现 45 格全为 `status=active`（曰 27／日 18）；仍是 ai 判（label_origin=ai），不是人裁。
