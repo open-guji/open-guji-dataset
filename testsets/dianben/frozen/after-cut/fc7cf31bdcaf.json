@@ -1,0 +1,230 @@
+{
+ "schema": 1,
+ "book": "dianben",
+ "stage": "cut",
+ "fingerprint": "fc7cf31bdcaf",
+ "fingerprint_algo": "sha256('\\n'.join('<step>=<self_hash 排序后逗号连>' 按 step 名排序))[:12]",
+ "pages_ref": "testsets/dianben/pages.yaml@1.1.0",
+ "pipeline": "keben_body_v2",
+ "packed_by_cv": "0.10.7",
+ "steps": {
+  "page_survey": {
+   "self_hash": [
+    "b22cc82870ec463bf84fe453"
+   ],
+   "params_hash": [
+    "fb7ef9e11dcb5584"
+   ],
+   "cv_version": [
+    "0.5.26"
+   ],
+   "code_rev": [
+    "c0ccb534"
+   ]
+  },
+  "invert_detect": {
+   "self_hash": [
+    "63ab1275cfa2ddc92f591de8"
+   ],
+   "params_hash": [
+    "dfc5474c91e77a53"
+   ],
+   "cv_version": [
+    "0.5.26"
+   ],
+   "code_rev": [
+    "c0ccb534"
+   ]
+  },
+  "border_detect": {
+   "self_hash": [
+    "a5a250ee6f8e9aaca054820e"
+   ],
+   "params_hash": [
+    "f0064f2d8547a116"
+   ],
+   "cv_version": [
+    "0.7.99"
+   ],
+   "code_rev": [
+    "f7b25ca0"
+   ]
+  },
+  "seal_detect": {
+   "self_hash": [
+    "3dbdf91aa0af227491e94225"
+   ],
+   "params_hash": [
+    "ccae2c313aae84ff"
+   ],
+   "cv_version": [
+    "0.7.99"
+   ],
+   "code_rev": [
+    "f7b25ca0"
+   ]
+  },
+  "border_detect_gate": {
+   "self_hash": [
+    "1f732a7dd7adff95615ee85b"
+   ],
+   "params_hash": [
+    "45d45255c2f49860"
+   ],
+   "cv_version": [
+    "0.7.99"
+   ],
+   "code_rev": [
+    "f7b25ca0"
+   ]
+  },
+  "column_warp": {
+   "self_hash": [
+    "0027c3e5afb6f58e95870667"
+   ],
+   "params_hash": [
+    "be8a493fac60134e"
+   ],
+   "cv_version": [
+    "0.7.99"
+   ],
+   "code_rev": [
+    "f7b25ca0"
+   ]
+  },
+  "row_segment": {
+   "self_hash": [
+    "8b21e68171ca081a307e8e47"
+   ],
+   "params_hash": [
+    "cc9d88259ede1aec"
+   ],
+   "cv_version": [
+    "0.7.99"
+   ],
+   "code_rev": [
+    "f7b25ca0"
+   ]
+  },
+  "cell_shrink": {
+   "self_hash": [
+    "4b4862bb3e11c5a5adbd9066"
+   ],
+   "params_hash": [
+    "e6f8b0ce6abdf462"
+   ],
+   "cv_version": [
+    "0.7.99"
+   ],
+   "code_rev": [
+    "f7b25ca0"
+   ]
+  },
+  "column_gate": {
+   "self_hash": [
+    "ba1cf0dd817cd4fba10b9936"
+   ],
+   "params_hash": [
+    "a270c5c00f644fbb"
+   ],
+   "cv_version": [
+    "0.7.99"
+   ],
+   "code_rev": [
+    "f7b25ca0"
+   ]
+  },
+  "row_segment_gate": {
+   "self_hash": [
+    "c38590af67877113e483195c"
+   ],
+   "params_hash": [
+    "52297f89c09ad4e0"
+   ],
+   "cv_version": [
+    "0.7.99"
+   ],
+   "code_rev": [
+    "f7b25ca0"
+   ]
+  }
+ },
+ "partial_steps": {},
+ "sources": {
+  "03": {
+   "pack": "03",
+   "book_id": "96mid1ogzk",
+   "vol": "03",
+   "rev": 5
+  }
+ },
+ "pack": {
+  "sha256": "b087ad65d2c0855bd71d927f05cbe8a8aaaaea625b6f4147d9038f7fcc8153e5",
+  "bytes": 23405,
+  "ext": "txt",
+  "format": "tar.zst"
+ },
+ "pages": [
+  {
+   "vol": "03",
+   "page": 98,
+   "page_image_sha256": "9b9cd0c113a7160ea1c7c57c2caea5af7c3c7e9e00e3a133fe268e23badd7151",
+   "tier": "regress",
+   "split": "test",
+   "steps": {
+    "page_survey": {
+     "fingerprint": "7609c444b015aeaaf7465679",
+     "sha256": "20bdd7c26a1b39d0a33210666876bfc44c9d4c9fab841918f0b2c64bce46a55a",
+     "self_hash": "b22cc82870ec463bf84fe453"
+    },
+    "invert_detect": {
+     "fingerprint": "b6cfee8f2e44e31c50f88e48",
+     "sha256": "b80a6c4a8d0de98ac8494f845696985a67cd5318abed33b0fdef60065258fb9f",
+     "self_hash": "63ab1275cfa2ddc92f591de8"
+    },
+    "border_detect": {
+     "fingerprint": "75521def2b7f6b94a857f80c",
+     "sha256": "ccbe9a4b846a3887b49838fc7124567c5a0f5ef674fc98983637e02760c4e4da",
+     "self_hash": "a5a250ee6f8e9aaca054820e"
+    },
+    "seal_detect": {
+     "fingerprint": "5470a765e91a38a10464d139",
+     "sha256": "bf1ec948804a265476cb71a177c289e7b13f64838525c2a8d236f5bfe45833cd",
+     "self_hash": "3dbdf91aa0af227491e94225"
+    },
+    "border_detect_gate": {
+     "fingerprint": "10013730b10b0ff72971b276",
+     "sha256": "75f69f45fe2dd0db72407e4f39e5c69f769680bd0ba1ad0f2c87a91b3373a52f",
+     "self_hash": "1f732a7dd7adff95615ee85b"
+    },
+    "column_warp": {
+     "fingerprint": "588c3947db88f9aeb3434a93",
+     "sha256": "99861b71ad632fec32fc7877745f680220ba996a497f142236c1fd2251558ec6",
+     "self_hash": "0027c3e5afb6f58e95870667"
+    },
+    "row_segment": {
+     "fingerprint": "07c7ee3836e44d0fe9666cdd",
+     "sha256": "6c34d65429c6d11de253736d208d4c1ce96c6c287414de95af58d81ae71f6536",
+     "self_hash": "8b21e68171ca081a307e8e47"
+    },
+    "cell_shrink": {
+     "fingerprint": "30e80e16f4cd64286ece8743",
+     "sha256": "ce73095dd9310cf43ae2ca4dcbaa853095a0f174b64c7ae91578dfa1703f894e",
+     "self_hash": "4b4862bb3e11c5a5adbd9066"
+    },
+    "column_gate": {
+     "fingerprint": "f8f96788cec929c6d8566b76",
+     "sha256": "9113d78cff258a7c38fea9f95c8cabd8e009baff6f6570ae89c1779b13c76039",
+     "self_hash": "ba1cf0dd817cd4fba10b9936"
+    },
+    "row_segment_gate": {
+     "fingerprint": "1a69be2ac017bcefb5efe5b7",
+     "sha256": "41fae86a3e05f9a90cf22ac967e83961f5744bd611d8c22ac37dfcdad4c606bd",
+     "self_hash": "c38590af67877113e483195c"
+    }
+   },
+   "cut_split": "none",
+   "col_img_sha": "99861b71ad632fec32fc7877745f680220ba996a497f142236c1fd2251558ec6"
+  }
+ ]
+}

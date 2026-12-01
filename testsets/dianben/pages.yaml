@@ -1,7 +1,7 @@
 # 殿本 四库总目 的共用测试页表（唯一权威；跨板块接口对齐第六节、第十三节）。改页单只改这里，升 version，再跑 python testsets/gen.py bench && python testsets/gen.py testset。
 book: 殿本 四库总目
 book_id: 96mid1ogzk
-version: 1.0.0
+version: 1.1.0
 # volumes：整册留出。test＝不进训练／校准／调参；tune＝调参用（旧名 dev）；blind＝定稿前才跑；holdout＝另外按页留出的清单
 volumes:
   test:
@@ -53,3 +53,4 @@ pages:
   - {"vol": "01", "page": 189, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "ad68cc9fc2c28b5c7a01a685d75a4107ea481b19335a2dbc38d5ce1c9a7e65a8", "gold": ["cut-bench", "cut-frame", "cut-lattice"]}
   - {"vol": "01", "page": 195, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "61d66955ad5dcab72fa30663720c52fcc470f28ac7eea2a5d7c9e9e13734ca63", "gold": ["cut-bench"]}
   - {"vol": "01", "page": 200, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "085b27489a9af92112eb43cd53cc879c71451273ae7f6d5e45c9b8b072051711", "gold": ["cut-bench", "cut-lattice"]}
+  - {"vol": "03", "page": 98, "tier": "regress", "split": "test", "added_by": "CV2", "why": "抬头列（col 7）head_raise：dev 的 vline_track 曾把它判没，0.7.116 有；layout 金标（CV1，dataset #284，用户核定上内框 y≈52–58、上外框 y≈19–23）；升钉前必须过", "page_image_sha256": "9b9cd0c113a7160ea1c7c57c2caea5af7c3c7e9e00e3a133fe268e23badd7151", "gold": ["layout"], "cut_split": "none"}
