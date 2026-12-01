@@ -1,0 +1,24 @@
+{
+ "name": "decide-bench/human-gold-1130",
+ "version": "4.0.0",
+ "schema_version": 1,
+ "created": "2026-12-01",
+ "description": "殿本待审 F 类 8 格生僻字定字页：定字 6（入库 2、不入库 4）＋看不清 2",
+ "total_samples": 8,
+ "sample_unit": "字格",
+ "status_counts": {
+  "active": 6,
+  "uncertain": 2
+ },
+ "label_origin_counts": {
+  "human": 8
+ },
+ "glyph_lib_counts": {
+  "no_glyph_lib": 4,
+  "none": 2,
+  "admit": 2
+ },
+ "labeler": "Sheldon",
+ "date_range": "2026-11-30..2026-11-30",
+ "build_command": "python scripts/build_dianben_f8_1201.py --packs <册包根> --pages <原图根> --out decide-bench/human-gold-1130/v4"
+}
