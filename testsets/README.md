@@ -53,4 +53,4 @@ pages:                      # 一页一行
 - 读：cv `frozen_pack.fetch(索引, 目录)`；核缺页 `testset.check_frozen(pages, 本目录)`。
 - 改了 pages.yaml 的页单，或册的生产包换了，要重打并换索引（旧索引删掉）。第一、二步后的包 CV2 出，第三步后的包 CV3 出。
 
-现有（2026-12-01，CV2）：脉经 114 页、史記 45 页、全唐文 64 页的 after-layout 与 after-cut。史記 42 册是 cv 0.7 的老包，`column_band` 等四步只有 1 页有，记在 `partial_steps`（bench 对没有的页记 skipped）。殿本、汉书、朱楓林集还没打。
+现有（2026-12-01，CV2）：六本书的 after-layout 与 after-cut 都有——脉经 114 页、史記 45 页、全唐文 64 页、汉书 47 页、朱楓林集 55 页、殿本 40 页。史記 42 册是 cv 0.7 的老包，`column_band` 等四步只有 1 页有，记在 `partial_steps`（bench 对没有的页记 skipped）。殿本 01 册的包是 cv 0.7.116 的，整包没有 `column_band`／`column_end`／`column_geometry`／`cut_gate` 这几步（索引 `steps` 里就没有它们）。
