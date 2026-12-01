@@ -3,7 +3,7 @@
     from testset import load, is_test, vols
     ts = load()                              # 缺省读本仓 splits/testset.yaml
     is_test(ts, "988g3f0wsu", "42")          # 整册
-    is_test(ts, "99k3i35yww", "1", page=5)   # 按页（pages: from-cut-bench 时查 cut-bench 的 bench.json splits）
+    is_test(ts, "99k3i35yww", "1", page=5)   # 按页（条目写 pages: [页号…]）
     vols(ts, "988g3f0wsu", "dev")            # ['20', '30']
 
 册号按数值比（"042"＝"42"），不按字符串。命令行：python scripts/testset.py <书id> [册[:页]]
@@ -22,18 +22,6 @@ CUT_BENCH = {"988g3f0wsu": "shiji", "995ejelvk0": "qtw", "96mid1ogzk": "dianben"
 def _v(v) -> str:
     s = str(v)
     return str(int(s)) if s.isdigit() else s
-
-
-def _cut_bench_pages(book: str, vol: str, root: Path) -> set[int]:
-    f = root / "char-segmentation" / "cut-bench" / CUT_BENCH.get(book, "") / "bench.json"
-    if not f.is_file():
-        return set()
-    out: set[int] = set()
-    for pages_by_vol in json.loads(f.read_text(encoding="utf-8")).get("splits", {}).values():
-        for v, pages in pages_by_vol.items():
-            if _v(v) == _v(vol):
-                out |= {int(p) for p in pages}
-    return out
 
 
 def load(path: str | Path | None = None) -> dict:
@@ -56,8 +44,6 @@ def _hit(ts: dict, book: str, e: dict, vol, page) -> bool:
         return True                       # 整册
     if page is None:
         return False                      # 条目按页，问的是整册：不算整册留出
-    if pages == "from-cut-bench":
-        return int(page) in _cut_bench_pages(book, e["vol"], Path(ts["_root"]))
     return int(page) in {int(p) for p in pages}
 
 
@@ -85,8 +71,7 @@ def test_pages(ts: dict, book: str) -> dict[str, set[int]]:
         p = e.get("pages")
         if p is None:
             continue
-        s = _cut_bench_pages(book, e["vol"], Path(ts["_root"])) if p == "from-cut-bench" else {int(x) for x in p}
-        out.setdefault(str(e["vol"]), set()).update(s)
+        out.setdefault(str(e["vol"]), set()).update(int(x) for x in p)
     return out
 
 
