@@ -1,0 +1,43 @@
+# 训练评测隔离清单（CV2、CV3 共用；2026-11-30 Sheldon 同意按册留出）。
+# 规矩：test 里的册和页，不进任何模型的训练、校准、调参，也不进评测时的字形库；dev 用来调参、拟校准表、看错例；
+#       没列出的册都是 train。条目可以是整册（"42"）或「册:页」（"30:17"）；「册:页」的 test 条目从该册的 dev／train 里扣掉。
+# 读法：scripts/testset.py（load()、is_test(书, 册, 页)、vols(书, 集)）。改这份清单要在下面「版本」加一行并通知 CV2、CV3 各线程。
+# 细则与背景：splits/README.md。
+version: 1
+books:
+  988g3f0wsu:            # 史記（文淵閣写本）
+    test:
+      - {vol: "42", why: "cut-bench 1.3.1（CV2），识字 read-3a-page 字金标"}
+      - {vol: "05", why: "glyph-near/bench3b test 册"}
+      - {vol: "03", why: "decide-bench 冻结册（CV4）"}
+    dev:
+      - {vol: "20", why: "Q1（3a）调参；切字判官 boundary_net_shiji_v1 训练用过（20–40 册），调判官不能拿它当 dev"}
+      - {vol: "30", why: "Q1（3a）调参；切字判官 boundary_net_shiji_v1 训练用过（20–40 册），调判官不能拿它当 dev"}
+  995ejelvk0:            # 全唐文
+    test:
+      - {vol: "053", why: "cut-bench 1.3.1（CV2），识字 read-3a-page 字金标"}
+      - {vol: "046", why: "glyph-near/bench3b test 册"}
+      - {vol: "004", why: "decide-bench 冻结册（CV4）"}
+    dev:
+      - {vol: "014", why: "Q1 调参"}
+      - {vol: "020", why: "Q1 调参"}
+  96mid1ogzk:            # 殿本 四库总目
+    test:
+      - {vol: "01", why: "cut-bench 1.3.1（CV2）；11-29 前册名 vol01"}
+      - {vol: "04", why: "glyph-near/bench3b test 册；11-29 前册名 vol04"}
+    dev: []
+  99k3i35yww:            # 脉经（册数少，CV2 定按页排除；第 2 册页单待 CV2 定稿后补）
+    test:
+      - {vol: "1", pages: from-cut-bench, why: "cut-bench 1.3.1 的 35 页（CV2）"}
+    dev: []
+  988g89tszv:            # 汉书（文淵閣写本）
+    test:
+      - {vol: "26", why: "cut-bench 1.3.1（CV2）"}
+      - {vol: "02", why: "cut-bench 1.3.1（CV2）"}
+    dev: []
+  98y6h42f41:            # 朱楓林集
+    test:
+      - {vol: "1", why: "cut-bench 1.3.1（CV2）；全书可能只有少数册，训练要用本书时改按页"}
+    dev: []
+# 另外继续有效的格级／字级留出（训练脚本 --exclude／--exclude-chars）：glyph-match/train_exclude/<书>.cells.txt、<书>.held_chars.txt
+also_exclude: glyph-match/train_exclude
