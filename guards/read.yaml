@@ -27,10 +27,10 @@ guards:
   # 超下面的门 2。CV0 12-01 定：门不放宽（仍 ≤2），不为过 bench 改殿本生产配置；v0.10.10 总表记「已知项·缺省变化，殿本未升钉」，
   # 不算回退，殿本 e2e 这一版不 promote。这一条在殿本升钉、书层写回旧值之前会红。
   - {bench: read-3a-e2e, ws: 96mid1ogzk, eval: match_bench,       book: 殿本,   set: char-clustering/samples/004-siku-v2-human, metric: same 精度, dir: min, baseline: 97.14, limit: 96.6, lib: 96mid1ogzk, since: "12-01 册 02 配置、g24"}
-  - {bench: read-3a-e2e, ws: 988g3f0wsu, eval: match_bench_shiji, book: 史記,   set: char-clustering/samples/005-shiji-human,   metric: same 精度, dir: min, baseline: 99.83, limit: 99.3, lib: 988g3f0wsu, since: "12-01 册 02 配置、g28、金标 #223"}
+  - {bench: read-3a-e2e, ws: 988g3f0wsu, eval: match_bench_shiji, book: 史記,   set: char-clustering/samples/005-shiji-human,   metric: same 精度, dir: min, baseline: 99.83, limit: 99.3, lib: 988g3f0wsu, since: "12-01 册 02 配置、现行库（g30＋11-30 订正）、金标 #223；g28 快照库为 100.0（SJ 12-01 复核）"}
   - {bench: read-3a-e2e, ws: 995ejelvk0, eval: match_bench_qtw,   book: 全唐文, set: char-clustering/samples/006-qtw-human,     metric: same 精度, dir: min, baseline: 99.87, limit: 99.4, lib: 995ejelvk0, since: "12-01 册 008 配置（qtw_v2＋stages）"}
   - {bench: read-3a-e2e, ws: 96mid1ogzk, eval: match_bench,       book: 殿本,   set: char-clustering/samples/004-siku-v2-human, metric: novel 误放, dir: max, baseline: 1, limit: 2, lib: 96mid1ogzk}
-  - {bench: read-3a-e2e, ws: 988g3f0wsu, eval: match_bench_shiji, book: 史記,   set: char-clustering/samples/005-shiji-human,   metric: novel 误放, dir: max, baseline: 0, limit: 1, lib: 988g3f0wsu}
+  - {bench: read-3a-e2e, ws: 988g3f0wsu, eval: match_bench_shiji, book: 史記,   set: char-clustering/samples/005-shiji-human,   metric: novel 误放, dir: max, baseline: 0, limit: 1, lib: 988g3f0wsu, since: "12-01 册 02 配置、现行库（g30＋11-30 订正）"}
   - {bench: read-3a-e2e, ws: 995ejelvk0, eval: match_bench_qtw,   book: 全唐文, set: char-clustering/samples/006-qtw-human,     metric: novel 误放, dir: max, baseline: 0, limit: 1, lib: 995ejelvk0}
 
   # ── 3a A5 退化：真实残损格被误放成别的字 ──
