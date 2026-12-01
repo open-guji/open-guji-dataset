@@ -43,3 +43,14 @@ pages:                      # 一页一行
 | mbj 朱楓林集 | 55 | 6 | 49 | 0 | 其中 39 页 `cut_split: none` |
 
 没做的：朱楓林集的 regress 清单还没有带页图 sha 的金标分片，没进表；各书 `blind`、`holdout` 还是空的。
+
+## 按步冻结包（`<书>/frozen/after-<layout|cut|read>/<指纹前 12 位>.json`）
+
+各 bench 从同一份上游产物起跑用的冻结包。**这里只放索引，包体在 R2，按内容寻址**（CV0 2026-12-01 定；格式与指纹算法见 cv `doc/参考/跨板块接口.md` 第六节）。
+
+- 一份索引对应一个包：manifest（每页的页图 sha、各 Step 的指纹、`partial_steps`）加 `pack{sha256, bytes}`。同一本书各册参数不同，就有多份索引。
+- 生成：cv `python -m open_guji_cv.eval.frozen_pack build --book <书> --stage <layout|cut> --pages-yaml testsets/<书>/pages.yaml --pack <册>=<产物包> … --out <目录>`，把出来的 `.json` 拷到这里，`.tar.zst` 按 sha256 经 guji-data 的内容寻址上传口传。产物取各册现行生产包，不重跑。
+- 读：cv `frozen_pack.fetch(索引, 目录)`；核缺页 `testset.check_frozen(pages, 本目录)`。
+- 改了 pages.yaml 的页单，或册的生产包换了，要重打并换索引（旧索引删掉）。第一、二步后的包 CV2 出，第三步后的包 CV3 出。
+
+现有（2026-12-01，CV2）：脉经 114 页、史記 45 页、全唐文 64 页的 after-layout 与 after-cut。史記 42 册是 cv 0.7 的老包，`column_band` 等四步只有 1 页有，记在 `partial_steps`（bench 对没有的页记 skipped）。殿本、汉书、朱楓林集还没打。
