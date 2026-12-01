@@ -1,0 +1,53 @@
+# 训练评测隔离清单（CV2、CV3 共用）。**生成物，勿手改**：由 testsets/<书>/pages.yaml 经 `python testsets/gen.py testset` 生成。
+# 规矩：test 里的册和页，不进任何模型的训练、校准、调参，也不进评测时的字形库；dev 用来调参、拟校准表、看错例；
+#       没列出的册都是 train。条目可以是整册或「册＋pages」；按页的 test 条目从该册的 dev／train 里扣掉。
+# 读法：scripts/testset.py（load()、is_test(书, 册, 页)、vols(书, 集)）。要改清单改 testsets/<书>/pages.yaml。
+version: 2
+books:
+  96mid1ogzk:            # 殿本 四库总目
+    test:
+      - {"vol": "01", "why": "cut-bench（CV2）；11-29 前册名 vol01"}
+      - {"vol": "04", "why": "glyph-near/bench3b test 册；11-29 前册名 vol04"}
+    dev: []
+  988g89tszv:            # 汉书（文淵閣写本）
+    test:
+      - {"vol": "26", "why": "cut-bench（CV2）"}
+      - {"vol": "02", "why": "cut-bench（CV2）"}
+    dev: []
+  99k3i35yww:            # 脉经
+    test:
+      - {"vol": "1", "pages": [5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65], "why": "testsets/maijing/pages.yaml 的 split=test 页"}
+    dev: []
+  98y6h42f41:            # 朱楓林集
+    test:
+      - {"vol": "1", "why": "cut-bench（CV2）；全书可能只有少数册，训练要用本书时改按页"}
+    dev: []
+  995ejelvk0:            # 全唐文
+    test:
+      - {"vol": "053", "why": "cut-bench（CV2），识字 read-3a-page 字金标"}
+      - {"vol": "046", "why": "glyph-near/bench3b test 册"}
+      - {"vol": "004", "why": "decide-bench 冻结册（CV4）"}
+      - {"vol": "031", "pages": [117], "why": "testsets/qtw/pages.yaml 的 split=test 页"}
+      - {"vol": "039", "pages": [77], "why": "testsets/qtw/pages.yaml 的 split=test 页"}
+      - {"vol": "040", "pages": [44], "why": "testsets/qtw/pages.yaml 的 split=test 页"}
+      - {"vol": "041", "pages": [118], "why": "testsets/qtw/pages.yaml 的 split=test 页"}
+      - {"vol": "047", "pages": [99, 140], "why": "testsets/qtw/pages.yaml 的 split=test 页"}
+      - {"vol": "050", "pages": [66, 67, 68, 93], "why": "testsets/qtw/pages.yaml 的 split=test 页"}
+      - {"vol": "051", "pages": [134], "why": "testsets/qtw/pages.yaml 的 split=test 页"}
+      - {"vol": "054", "pages": [167, 169, 174, 176, 178], "why": "testsets/qtw/pages.yaml 的 split=test 页"}
+      - {"vol": "057", "pages": [90, 91], "why": "testsets/qtw/pages.yaml 的 split=test 页"}
+      - {"vol": "058", "pages": [64, 97, 115], "why": "testsets/qtw/pages.yaml 的 split=test 页"}
+    dev:
+      - {"vol": "014", "why": "Q1 调参"}
+      - {"vol": "020", "why": "Q1 调参"}
+  988g3f0wsu:            # 史記（文淵閣写本）
+    test:
+      - {"vol": "42", "why": "cut-bench（CV2），识字 read-3a-page 字金标"}
+      - {"vol": "05", "why": "glyph-near/bench3b test 册"}
+      - {"vol": "03", "why": "decide-bench 冻结册（CV4）"}
+      - {"vol": "30", "pages": [2], "why": "testsets/shiji/pages.yaml 的 split=test 页"}
+      - {"vol": "37", "pages": [25, 86, 181], "why": "testsets/shiji/pages.yaml 的 split=test 页"}
+    dev:
+      - {"vol": "20", "why": "Q1（3a）调参；切字判官 boundary_net_shiji_v1 训练用过（20–40 册），调判官不能拿它当 dev"}
+      - {"vol": "30", "why": "Q1（3a）调参；切字判官 boundary_net_shiji_v1 训练用过（20–40 册），调判官不能拿它当 dev"}
+also_exclude: glyph-match/train_exclude

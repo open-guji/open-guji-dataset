@@ -1,0 +1,45 @@
+# testsets —— 各书共用测试页表
+
+每套书一份 `testsets/<书短名>/pages.yaml`，是「哪些页是测试页」的**唯一权威**（跨板块接口对齐 2026-11-30 第六节、第十三节；格式由 CV0 定，CV2 维护生成脚本）。各步金标仍放各自分片，靠同一份页表和页图 sha256 绑在一起。
+
+## 格式
+
+```yaml
+book: 史記（文淵閣写本）
+book_id: 988g3f0wsu
+version: 1.0.0              # 改页单就升版本
+volumes:                    # 整册留出
+  test: [{vol, why}]        # 不进训练、校准、调参
+  tune: [{vol, why}]        # 调参用（旧名 dev）
+  blind: []
+  holdout: {vols: [], pages: []}
+pages:                      # 一页一行
+  - {vol, page, tier, split, added_by, why, page_image_sha256, gold: [分片名…]}
+```
+
+- `tier`：页的来路。`random` 随机整页（估真实准确率）、`hard` 难例、`regress` 出过错的回归页。
+- `split`：留出用途，`test`／`tune`／`blind`。主指标按 `split=test` 且 `tier≠regress` 算，regress 单列报。
+- `gold`：这页在哪些分片里有金标（cut-bench、cut-frame、cut-lattice、cut-foreign、shrink-ink、band-ink、shiji-seg-fix-1130 …）。
+- `cut_split: none`：这页在 cut-bench 里只冻结、不计 2d 分（只有 silver 草稿，供 cut-frame 用）。
+- `pages_sha` 只按 `vol、page、tier、split` 四个字段算（算法以 cv `open_guji_cv/eval/testset.py` 为准），改 `why`、`gold`、补页图 sha 不算改页单。
+- 格级／字级留出目录写在 `_common.yaml` 的 `also_exclude`。
+
+## 改页单的步骤
+
+1. 只改 `testsets/<书>/pages.yaml`，升 `version`。新册第一次进 cut-bench 时，先在 `char-segmentation/cut-bench/<书>/bench.json` 的 `vols` 里补这册的 `source`／`pack`（册信息不是页单，留在 bench.json）。
+2. `python testsets/gen.py bench` 重出各书 cut-bench `bench.json` 的 `vols.pages`、`splits`、`pages_ref`、`pages_sha`；`python testsets/gen.py testset` 重出 `splits/testset.yaml`。**这两样是生成物，不手改。**
+3. `python testsets/gen.py check` 过了再提 PR（入库的生成物与再生成结果不一致会退出 1）。
+4. 页单变了，相关 bench 的基线要请 GM2 重标。
+
+## 现状（1.0.0，2026-11-30）
+
+| 书 | 页 | random | hard | regress | 备注 |
+|---|---|---|---|---|---|
+| shiji 史記 | 45 | 15 | 25 | 5 | regress＝shiji-seg-fix-1130 的 5 列所在页（30:2、37:25、37:86、37:181、42:121），不在 cut-bench |
+| qtw 全唐文 | 64 | 18 | 46 | 0 | 053 册 40 页＋11-30 新增 031–058 共 11 册 24 页难例 |
+| dianben 殿本 | 40 | 27 | 13 | 0 | |
+| maijing 脉经 | 59 | 12 | 47 | 0 | 册 1；按页留出（册数少）。册 2 待标完再加 |
+| hanshu 汉书 | 47 | 20 | 27 | 0 | 其中 17 页 `cut_split: none` |
+| mbj 朱楓林集 | 55 | 6 | 49 | 0 | 其中 39 页 `cut_split: none` |
+
+没做的：朱楓林集的 regress 清单还没有带页图 sha 的金标分片，没进表；各书 `blind`、`holdout` 还是空的。

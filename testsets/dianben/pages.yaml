@@ -1,0 +1,55 @@
+# 殿本 四库总目 的共用测试页表（唯一权威；跨板块接口对齐第六节、第十三节）。改页单只改这里，升 version，再跑 python testsets/gen.py bench && python testsets/gen.py testset。
+book: 殿本 四库总目
+book_id: 96mid1ogzk
+version: 1.0.0
+# volumes：整册留出。test＝不进训练／校准／调参；tune＝调参用（旧名 dev）；blind＝定稿前才跑；holdout＝另外按页留出的清单
+volumes:
+  test:
+    - {"vol": "01", "why": "cut-bench（CV2）；11-29 前册名 vol01"}
+    - {"vol": "04", "why": "glyph-near/bench3b test 册；11-29 前册名 vol04"}
+  tune: []
+  blind: []
+  holdout: {vols: [], pages: []}
+# pages：一页一行。tier＝页的来路（random 随机整页／hard 难例／regress 出过错的回归页）；split＝留出用途；gold＝这页有金标的分片；
+#        cut_split: none＝cut-bench 里只冻结、不计 2d 分。pages_sha 只按 vol、page、tier、split 四个字段算。
+pages:
+  - {"vol": "01", "page": 2, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "0f635fb87c7f1019514907b521533716524ef2dfc0882c21bfe256108c207b9c", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 3, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "9b4b378376db7eedbc34d7ca0a80632aa41dc2d85e02dbfba79f180cd69c3e3e", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 4, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "2e15114dc2fd67889cdf174f3e08e7ec0e284725e06d98699e08808525eab6e5", "gold": ["cut-bench", "cut-frame"]}
+  - {"vol": "01", "page": 5, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "cef8aae33a0a6e6254260e78518d85463bcf9da50b0a5767514159222bfc0968", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 10, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "b357b0d165ea059469ca0da8d16c88adca40f48a5fef057998774d21676c5e18", "gold": ["cut-bench", "cut-frame"]}
+  - {"vol": "01", "page": 12, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "08ebf4c130e38c2b09578b7db3dfc668a1531cd11f16d0e5bf5649a376cc16c5", "gold": ["cut-bench", "cut-lattice"]}
+  - {"vol": "01", "page": 18, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "035a2239823a2ad68e394cde997b78d7df517513fa1aa95f0500afedddf619dc", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 25, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "e5c078ed9a6738f6e0f5a74daafa26125b61f408fffdba5ceb6775642b77c23d", "gold": ["cut-bench", "cut-frame"]}
+  - {"vol": "01", "page": 30, "tier": "hard", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（难例）", "page_image_sha256": "34f0987dafd6a69d934aa961dd468d7c4dae05ec7007ab84c444702f99018274", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 32, "tier": "hard", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（难例）", "page_image_sha256": "6efe38792782d05ee933cf7c1a28c449dbbbeb1a3075afa188ffdf6b59e8ceaf", "gold": ["cut-bench", "cut-frame", "cut-lattice"]}
+  - {"vol": "01", "page": 42, "tier": "hard", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（难例）", "page_image_sha256": "100deb0920430dea5ab604d2a32e7fc8abc1a139b334c208d63eac5277d59933", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 45, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "4159abee358898eaef0faff2e28d650ec87a6e4cd629835e4166aca53e9a9593", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 48, "tier": "hard", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（难例）", "page_image_sha256": "4481b5ad192e46402b517eb6297f54cc31f9fe4fa0ceece34dd0a00c76d1a341", "gold": ["cut-bench", "cut-frame", "cut-lattice"]}
+  - {"vol": "01", "page": 62, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "7381e98b4448473f49b6691915b7c62dab97ec7aeedabec69475499d53c6f273", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 63, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "233f08d62c80ba9a820524e4540795467bae308d4c206c55fb93e4760e5c615c", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 66, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "3356017afbffc6e3b708136d5b9be82ca8e4ae607be0526f80b86f776dad2de1", "gold": ["cut-bench", "cut-frame"]}
+  - {"vol": "01", "page": 70, "tier": "hard", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（难例）", "page_image_sha256": "a9d0f0ea6b3307dcc569321c0e90f432be37024cc7b681b56318ed271da784f2", "gold": ["cut-bench", "cut-lattice"]}
+  - {"vol": "01", "page": 79, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "c7d723d2965f0248eda89403ee1996a066af3517a56f970a36b9383199fca26d", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 82, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "65ad684ecfb1197ed3a2fba53c9d4128d984a0072e866bfeb09c4d0739e42a8b", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 85, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "0a411fd0fd49697849fe864e9b93d40a2b10a72cd20f499aa95c8e247d48adcb", "gold": ["cut-bench", "cut-frame"]}
+  - {"vol": "01", "page": 87, "tier": "hard", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（难例）", "page_image_sha256": "b98d1138ee7c5ae6a1a55082d18c473591ee539207bcf356e52cd26139a1450a", "gold": ["cut-bench", "cut-frame"]}
+  - {"vol": "01", "page": 88, "tier": "hard", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（难例）", "page_image_sha256": "cc3e517bebb5fab6da77628772124d199b63efd30654d45c0ff0d6590be87006", "gold": ["cut-bench", "cut-frame"]}
+  - {"vol": "01", "page": 89, "tier": "hard", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（难例）", "page_image_sha256": "1ca9473c90becc9eb0cc133c969852dae8300af056c60d810fec8953c00dd678", "gold": ["cut-bench", "cut-lattice"]}
+  - {"vol": "01", "page": 117, "tier": "hard", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（难例）", "page_image_sha256": "af925c4323921ef5359eb22e3d889fadc3f30c4f35357142f32af68e7655bf5b", "gold": ["cut-bench", "cut-lattice"]}
+  - {"vol": "01", "page": 129, "tier": "hard", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（难例）", "page_image_sha256": "f2e7199fd1f86c3e360998c06bba1c72a1fe471ff7145bfe8e0ff84f94bef304", "gold": ["cut-bench", "cut-frame", "cut-lattice"]}
+  - {"vol": "01", "page": 132, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "7b882417a5acedf2a248f8aba5e279c07a5a85c066d7ffede76b50d45be47fc4", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 137, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "325e1f739900d201a37779776ee512dc85bfdc2e1366782ab44d65f970daf58c", "gold": ["cut-bench", "cut-lattice"]}
+  - {"vol": "01", "page": 138, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "112c3d6e2f1f048219d262619383e03f730c6f33de299c4a4f34654bf3e7a433", "gold": ["cut-bench", "cut-lattice"]}
+  - {"vol": "01", "page": 143, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "c697488541c3e7a2bcb4fe697d610dc1dff981df319faabfedc43705bec41dc6", "gold": ["cut-bench", "cut-lattice"]}
+  - {"vol": "01", "page": 144, "tier": "hard", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（难例）", "page_image_sha256": "cc16d8fcda0c03a17e092c392b1010e2f9081ae94ea372d8652ce398c9ef9560", "gold": ["cut-bench", "cut-frame"]}
+  - {"vol": "01", "page": 145, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "6fc084f3e0c88ac11d53d48985db37d21b6f1aa0136a974a142e1e9da5510257", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 161, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "8082ddf670dff080be80df38b1613c4d536e5c4097d7f0b9eb83421b129e731c", "gold": ["cut-bench", "cut-lattice"]}
+  - {"vol": "01", "page": 162, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "cd02f601aac024c64aa7e1aa39ecd6f63e62e26ad99d04554c0a34225e9d2f84", "gold": ["cut-bench", "cut-lattice"]}
+  - {"vol": "01", "page": 168, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "f1ddc7da06429d4f2d7d11ca8b842020f935cbcbe0e50e7f735b35ae5d2a5f0f", "gold": ["cut-bench", "cut-lattice"]}
+  - {"vol": "01", "page": 169, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "1ae1aeff7a8d0fb8eee0f6fba49557dbdcdd0ec70dba5a1ddb8e6ea71600f85f", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 179, "tier": "hard", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（难例）", "page_image_sha256": "9e58dc0328e7a67f2fcfff75883d17a555e4d47468ca81c95b1c1af3c486d796", "gold": ["cut-bench", "cut-lattice"]}
+  - {"vol": "01", "page": 182, "tier": "hard", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（难例）", "page_image_sha256": "0b4cafed8047786bba347af63ac5170adfcbe89078f28bf4fd7c9b3357cf083d", "gold": ["cut-bench", "cut-lattice"]}
+  - {"vol": "01", "page": 189, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "ad68cc9fc2c28b5c7a01a685d75a4107ea481b19335a2dbc38d5ce1c9a7e65a8", "gold": ["cut-bench", "cut-frame", "cut-lattice"]}
+  - {"vol": "01", "page": 195, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "61d66955ad5dcab72fa30663720c52fcc470f28ac7eea2a5d7c9e9e13734ca63", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 200, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "085b27489a9af92112eb43cd53cc879c71451273ae7f6d5e45c9b8b072051711", "gold": ["cut-bench", "cut-lattice"]}

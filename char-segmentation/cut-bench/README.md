@@ -16,7 +16,7 @@
 朱楓林集、汉书只核到字数与大致位置（checked_level count），9 列待修（26:10:2、6、7、8 与 02:2:2、3、5、8 两个卷首页，02:159:5）。
 
 ## 文件
-- `<书>/bench.next.json`（有才看）：已入库、还没并进 bench.json 的新页（页单、来源包、页图 sha256）。`status: fixed_pending`＝看图改过框、等确认页的列，`origin_before` 记它原来的 label_origin。
+- 页单以 `testsets/<书>/pages.yaml` 为准：`bench.json` 的 `vols.pages`、`splits`、`pages_ref`、`pages_sha` 由 `python testsets/gen.py bench` 生成，不手改（见 testsets/README.md）。`status: fixed_pending`＝看图改过框、等确认页的列，`origin_before` 记它原来的 label_origin。
 - `<书>/bench.json`：册、页、冻结时的产物包、测试集划分 `splits`（random＝随机整页，量真实准确率；hard＝有人钉的页与点名难例，偏低）。
 - `<书>/<册>-<页4位>.jsonl`：一列一行。`label_origin`：human＝人钉或人修过、Sheldon 确认；checked＝算法格经人抽查全对（`checked_level`：count 只核到字数与大致位置，cut 切点也核过）；silver＝没抽查的草稿（`status: draft`，不计分）。`status: needs_fix` 金标待修，不计分。
 - 每列：`n`、`kinds`（L1 字数与类型序列），`cells[]`：`slot`、`sub`、`kind`、`quad`（L2 格四边形）、`tight`（冻结时的紧框，**不是金标**：人钉只定上下，左右沿用列宽）。坐标一律原图 raw_page_px@top-right。
@@ -26,11 +26,20 @@
 冻结输入（原图、第一步产物、册配置）要从中心库与产物包取，见 cv `open_guji_cv/eval/cut_bench.py` 模块头；
 `freeze --gold-from <本目录>/<书>` 直接拷本集金标，不再从产物包起草稿。
 
+## 字金标 chars.jsonl（CV3，2026-11-30 起）
+实页端到端识字 bench（`read-3a-page`，CV3 Q9）与本集共用页单：每书 `chars.jsonl` 给 `splits` 页里计分列的每个非空白格挂一个字，一格一行。
+- 第一行是文件头 `{"_meta": …}`：对应的 cut-bench 版本、book-text 提交、产物包标签、各来源档格数、`agree_audit`（抽检结果）。
+- 主键＝`page_image_sha256`＋`bbox_xywh`（page_image_px@top-left，金标 quad 的外接框），有 `u` 带上；`col`／`slot`／`sub` 只备查。
+- `char` 取 book-text 现行字格表里这个 u 的字；`src`：`human` 人裁放行、`agree` 放行字＝参校字＝现行文本、`text` 其余有字的格、`unknown` 没有文本。识字主指标只在 human＋agree 上算。
+- 生成：`python scripts/build_cut_bench_chars.py --book <短名> --pack <产物包根> --book-text <检出> --raw <原图根> --write`。本集改了格（升版本）后要重跑；CV2 改金标格数时在版本节列出受影响的列，CV3 跟着重出。
+- 现有：史記 42（6,412 格：agree 6,324、human 27、text 43、unknown 18）、全唐文 053（6,644 格：agree 6,438、human 26、text 171、unknown 9）。
+
 ## 版本
 - 1.3.1（2026-11-30，CV2）：史記 12 列 checked 金标改 18 条格线（Sheldon cut_check 页逐条核，旧线压字），见 `shiji/reviews/line-fix-1130.json`。
 - 1.3.2（2026-11-30，CV2）：史記 61 列 checked 金标再改 99 条格线（压墨线 81＋现行切线偏差 30，Sheldon cut_check 页逐条核：88 认建议线、11 拖新线），见 `shiji/reviews/line-fix-1130b.json`。新旧金标下同一产物列全对 281→279／310。
 - 1.4.0（2026-11-30，CV2）：新增脉经册 1 剩余 24 页（checked 247＋人钉 4 列）、全唐文 031–058 难例 24 页（checked 152＋人钉 37 列），页单在 `<书>/bench.next.json`，**bench.json 等 v0.10.9 发完再并**；34 列改过框待确认（`status: fixed_pending`，不计分）；脉经册 1 改 16 条格线。详见 metadata.json changelog。
 - 1.4.1（2026-11-30，CV2）：全唐文 053 册 6 格类型改右半格 jiazhu_a（「闕 N 字」跨列的单个右半小字，原标大字 4、雙行 2），见 `qtw/reviews/que-half-1130.json`。
+- 1.5.0（2026-11-30，CV2）：页单改由 `testsets/<书>/pages.yaml` 生成；两份 bench.next.json 并进 bench.json 后删除，脉经 35→59 页、全唐文 40→64 页（新增页都在 hard 档），其余四书页单不变。
 - 1.0.0（2026-11-28，CV2）：从 ai-team cut-bench gold 原样搬来（截至 11-25 v1.1 修正、11-27 折线不在这里，折线在 `cut-lattice/polylines.jsonl`）。
 - 1.2.1（2026-11-29，CV0）：殿本册号 vol01→01（统一册号位数），只改文件名与册键。
 - 1.2.0（2026-11-29，CV2）：加朱楓林集册 1 共 16 页（hard＝主包上按列难度分挑，random＝10–113 页 seed 1129；抽样与脚本见 ai-team domain/CV/A22/切字标注页-2026-11-29/）。
