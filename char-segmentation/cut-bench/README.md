@@ -43,6 +43,7 @@
 - 1.5.1（2026-12-01，CV2）：脉经册 1 两格类型改正：22:6 第 20 格（列尾並排两小字）大字改 a＋b；63:7 第 10 格删空的左半格。见 `maijing/reviews/kind-fix-1201.json`。
 - 1.5.2（2026-12-01，CV2）：34 列修框确认页收回：27 列转 checked 计分，7 列点错改 needs_fix 待再修。见 `<书>/reviews/confirm-q1-1201.json`。
 - 1.5.3（2026-12-01，CV2）：点错的 7 列看图重修，改回 fixed_pending 等确认。见 `<书>/reviews/refix-q1-1201.json`。
+- 1.6.0（2026-12-01，CV2）：加脉经册 2 难例 55 页（hard 档）：计分 80 列（checked 43＋MJ 人钉 37），25 列点错待修，其余 silver 草稿。详见 metadata.json changelog。
 - 1.0.0（2026-11-28，CV2）：从 ai-team cut-bench gold 原样搬来（截至 11-25 v1.1 修正、11-27 折线不在这里，折线在 `cut-lattice/polylines.jsonl`）。
 - 1.2.1（2026-11-29，CV0）：殿本册号 vol01→01（统一册号位数），只改文件名与册键。
 - 1.2.0（2026-11-29，CV2）：加朱楓林集册 1 共 16 页（hard＝主包上按列难度分挑，random＝10–113 页 seed 1129；抽样与脚本见 ai-team domain/CV/A22/切字标注页-2026-11-29/）。
