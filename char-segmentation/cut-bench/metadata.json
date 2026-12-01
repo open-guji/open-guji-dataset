@@ -1,6 +1,6 @@
 {
   "name": "cut-bench",
-  "version": "1.6.5",
+  "version": "1.6.6",
   "schema_version": 1,
   "description": "第二步切字整步固定样本集：六书 360 页的字数（L1）与格四边形（L2）金标；按页一个 jsonl，测试集分 random／hard。页单以 testsets/<书>/pages.yaml 为准，bench.json 的 vols.pages 与 splits 是生成物。",
   "created": "2026-11-23",
@@ -38,6 +38,7 @@
     "1.6.2（2026-12-01 CV2，Q1）：脉经册 2 73:10 第 10 格「一止」两字并在一格（Q2 对参校本发现；12-01 核对页上点了对），拆成两格、20→21 格，checked 撤回成 fixed_pending（origin_before checked），待再确认。册 2 计分列 80→79（checked 42＋human 37）。",
     "1.6.3（2026-12-01 CV2，Q1）：收回两张再确认页（Sheldon 12-01，tail-gaps 都 0 缺）。①7 列页（脉经册 1 四列、全唐文三列，1.5.3 重修的）全点对：fixed_pending→checked（count）、active。②脉经册 2 重修 22 列页：点对 16 列→checked（count）、active（含 73:10 与原人钉 42:2、73:11）；点错 6 列（25:7、36:2、40:3、48:3、6:7、7:2）退回 needs_fix，tag 记他点的格。册 2 计分列 79→95（checked 58＋human 37）。记录 <书>/reviews/confirm-refix-q1-1201.json、maijing/reviews/confirm-mj2fix-1201.json。",
     "1.6.4（2026-12-01 CV2，Q1）：脉经册 2 重修确认页上又点错的 6 列再修：25:7、40:3 界线再下移；36:2 第 12 格「下」由右半格改回大字；48:3「尸」「至」并成「屋」；6:7 右半列 20a 拆「相」「涉」；7:2 第 1–7 格左半格外沿左移 15px。状态 fixed_pending、tag refix2_1201，不计分，待确认。记录 maijing/reviews/refix2-mj2-1201.json。计分列不变。",
-    "1.6.5（2026-12-01 CV2，Q1）：给 1.5.0 起新加的页补稳定锚 u（scripts/anchor_cv2_cut.py --cut-bench-only maijing,qtw，对 book-text 现行 cord／char，页图 sha 相同才认）：脉经册 1 新 24 页 4233 格（IoU 4119＋包含 114，3 格无对应），全唐文新 24 页 3991 格（IoU 3013＋包含 978，25 格无对应）。脉经册 2 book-text 还没有，u 留 null。格的几何、状态都没动。脚本改成可只跑指定书、本地没有冻结原图的页跳过并保留原锚、不再写 bench.json（页图 sha 表归 testsets/gen.py）。"
+    "1.6.5（2026-12-01 CV2，Q1）：给 1.5.0 起新加的页补稳定锚 u（scripts/anchor_cv2_cut.py --cut-bench-only maijing,qtw，对 book-text 现行 cord／char，页图 sha 相同才认）：脉经册 1 新 24 页 4233 格（IoU 4119＋包含 114，3 格无对应），全唐文新 24 页 3991 格（IoU 3013＋包含 978，25 格无对应）。脉经册 2 book-text 还没有，u 留 null。格的几何、状态都没动。脚本改成可只跑指定书、本地没有冻结原图的页跳过并保留原锚、不再写 bench.json（页图 sha 表归 testsets/gen.py）。",
+    "1.6.6（2026-12-01 CV2，Q1）：收回脉经册 2 第三轮 6 列确认页（Sheldon 12-01，tail-gaps 0 缺）：5 列点对→checked（count）、active（25:7、36:2、40:3、6:7、7:2）；48:3 点错——上一轮把「尸」「至」误并成「屋」（原文「蜚尸至困」），拆回两格、界线改到至的首横之上（2768），fixed_pending、tag refix3_1201，待确认。册 2 计分列 95→100（checked 63＋human 37）。记录 maijing/reviews/confirm-mj2fix2-1201.json、refix3-mj2-1201.json。"
   ]
 }
