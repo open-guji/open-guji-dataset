@@ -127,3 +127,4 @@
 - `diaojun/items.jsonl` 4 格：全部 鈞（与 nearform gold 一致，判别器错）；002:74:6:11、002:176:7:5 现行文本作 釣，人看是 鈞。
 - 每行带 `u`（book-text 现行 char.json）、`anchor`（页图 sha256＋格框）、`verdict`（页上点的键）、`silver`（nearform gold）。原始点选在各组 `source-1201/decisions.json`，生成脚本 `scripts/build_cv3_jionghui_diaojun_1201.py`。
 - **2026-12-01 补**：jionghui 14 格全部改 `status: recheck`，**暂不可当金标**。原因：标注页上待审格图是 nearform 64px 归一图放大的低清图，「迴」示例排里混有 𮞉 形；同日 Sheldon 看字形库高清刻例，「迴」20 例只认 2 例是 𮞉。等高清图复核后再定。
+- **2026-12-01 高清复核（v2）**：Sheldon 在原图像素裁图页（`jionghui/recheck-crops-1201/`）逐格复核，14 格全部仍判 **𮞉**，与低清页一致；`status` 回 `active`、`version: v2`，原判存 `char_v1`，点选原样 `source-1201/decisions-recheck.json`。可当金标。
