@@ -14,7 +14,7 @@ channel（事故通道／批次）、human、written、expect（block_or_review�
 
 ## known_exception（CV4，2026-11-30，A20／SJ 定）
 - 回归例行里可写 `known_exception`＝没过的原因＋「下次重跑后复测移除」。`decide-guards`（cv 0.10.4 起读）把这类没过例单列进 `cases.known`（指标 `cases_known`），**不算 `cases_bad`**、不拦护栏；没写的没过例照旧算坏。
-- shiji-incidents 登记 4 例（史記 10 册现役包是旧产物，人裁／撤放行已落库，要下次重跑后才能复测）：03:126:7:15a、03:138:1:20（人裁已落库，GM4 11-29）、24:197:7:16（圗，SJ-guard-1130）、34:99:8:20a（已撤放行，待审单 034-r2 pi_98ff1eae8c45 等人审）。另（12-01，SJ 复跑 cv 0.10.11）：史記 34 残页类两例 u17914（34:99:8:20a）、u9008（34:49:4:2b）也登 known_exception，待史記 34 用新包重跑后复测移除。换包复测过了就删对应行的 `known_exception`。
+- shiji-incidents 登记 4 例（史記 10 册现役包是旧产物，人裁／撤放行已落库，要下次重跑后才能复测）：03:126:7:15a、03:138:1:20（人裁已落库，GM4 11-29）、24:197:7:16（圗，SJ-guard-1130）、34:99:8:20a（已撤放行，待审单 034-r2 pi_98ff1eae8c45 等人审）。另（12-01，SJ 复跑 cv 0.10.11）：史記 34 残页类两例 u17914（34:99:8:20a）、u9008（34:49:4:2b）也登 known_exception，待史記 34 用新包重跑后复测移除。换包复测过了就删对应行的 `known_exception`。（12-01：03:138:1:20 在史記 03 整册重跑（cv v0.10.11，任务 #20145／#20146）里已过，`known_exception` 已删；现登记 shiji-incidents 余 3 例＋史記 34 两例。）
 
 ## 全唐文新册（CV4，2026-11-30）
 `qtw-newvol-human.jsonl`：全唐文 031、046 的 100 格人裁（来自 `decide-bench/qtw-new` v0.1.0 active 格），category=wrong_admit_human＝该格不得放行成别的字（不放行，或放行字＝人裁字）。格号取冻结包 key，随重切分会漂（no_cell 计数照报）；`vol` 写全（031、046）。
