@@ -106,3 +106,9 @@
 - **v1.4（2026-12-01，组外答案改 misread）**：朱楓林集 4 格（u2916 jisi「決」，u3714「沐」、u7253「𣱵」、u13667「求」，weimo）原记 `active`，但 AI 读出的字不在本组：是机器把别的字读进了本组，不是文意判字。改 `status=pending_human`、`route=misread`、`char` 置空，AI 读的字留在 `ai_suggest`，按普通待审。CV4 核文意缓存读口时指出。llm 定字因此由 295 降为 291。
 - riyue ai v1.1（2026-11-30）：原 11 格待人确认的，改由 claude-fable-5-2 带 60 字上下文重判，全部有字（conf≥0.93），`ai.jsonl` 现 45 格全为 `status=active`（曰 27／日 18）；仍是 ai 判（label_origin=ai），不是人裁。
 - **v1.5（2026-12-01，jisi／riyue 史記 30 格补锚）**：`jisi/items.jsonl` 15 格、`riyue/items.jsonl` 史記 15 格原先只有 `u`，按 book-text 现行 char／cord（rev 5ae404c0，char.json 0.1.3）补 `anchor`：`u`、`page`、`bbox_xywh`（cord 格框，页图像素，左上角原点 x,y,w,h）、`page_image_sha256`、`page_image_size`、`cell_key_at_labeling`、`text_char`（现行文本那格的字）。30 格的 u 都找得到、格号与标注时相同、文本字＝金标字；`char` 一个没改。脚本 `scripts/anchor_cv3_jisi_riyue.py`（做法同 near-form-guard v1，#239）。注意这 30 行的锚是 book-text 口径，与本目录其他行的 `content_sha`＋`raw_page_px@top-right` 口径不同，字段名不同以免混用。
+## 殿本 06 官宫 guan v2（CV4，Sheldon 人裁，2026-11-30 点完、12-01 入）
+- `guan/items.jsonl` 追加 48 行（`version=v2`，`split=test`）；与 v1 已有的 06 册 7 格同格不重复。合计 06 册 55 格：官 38、宫 5（宮宫同字记宫）、其他字（对照）12。**全部 55 格 Sheldon 逐格点过**（官 38 + 宫 5 + 其他 12，见 `source-vol06-1130/verdicts.jsonl`，时刻 `t`），没有一格改判机器定字：机器官 38／宫 5 全对，12 个「3a 前三含官宫但机器没定成官宫」的对照格全是别的字。
+- 来源页：CV4 按 review-artifact 壳自建（`source-vol06-1130/build_page.py`），按机器定字聚类，只看刻形；候选＝殿本 06 册 main 包（`cv0.7.116-c23-g24-m3-rename`）seed_admit 定字或 align_ref 参校字是官／宫／宮的 43 格，加 12 格对照。`cards.jsonl` 是建页时冻结的候选（机器定字、通道、3a 前五、页图 sha、bbox）。
+- 挂不随切分变的键：`u`（字格身份账 feedback/uid，取每页最后一条）、`anchor.page`、`anchor.content_sha`（页图 sha256）、`anchor.bbox`（`raw_page_px@top-right`，x 从页右边量）；`cell_at_cut` 只记当时是哪一格。
+- 局限：宫只有 5 格（成员 <10），按准入下限只作回归门、不报准确率；对照格 `char=其他` 不知道具体是什么字。构建脚本 `scripts/build_cv4_guan_vol06_1130.py`。
+- 同批回归例 `decide-bench/gate-cases/dianben-gold.jsonl`（43 格，category=`gold_char`），接 cv `decide-guards`（`guji bench run decide-guards --book 96mid1ogzk --vol 06`）：放行了就必须等于金标字。06 册现役包（cv0.7.116）判 43/43 过，放错 0。
