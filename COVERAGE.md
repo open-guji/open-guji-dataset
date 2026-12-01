@@ -1,0 +1,46 @@
+# 每书金标覆盖表
+
+> 由 `scripts/coverage_by_book.py` 生成，CV0「标注调度」维护，勿手改。口径见脚本头：只数人标／人核过的有效条目。
+> 「—」＝这一书在这一小步一条金标都没有（缺口）。小步与分片对应见 [STEP_MAP.md](STEP_MAP.md)。
+
+| 小步 | 殿本 | 史記 | 汉书 | 全唐文 | 脈經 | 朱楓林集 | 北行 |
+|---|---|---|---|---|---|---|---|
+| 1a 页面预检 | 212 | 46 | 195 | 227 | 81 | — | — |
+| 1b 版框界行 | 512 | 56 | 19 | 10 | 11 | 20 | — |
+| 1b 闸·页型 | 460 | 35 | 24 | 35 | 36 | — | — |
+| 1c 印章 | 22 | 40 | 15 | 76 | 16 | 10 | — |
+| 2a 拉直 | 145 | — | — | — | — | — | 31 |
+| 2b 字带左右边 | 276 | 30 | 30 | 30 | — | 30 | — |
+| 2c 列端字 | 1,172 | 137 | 248 | 121 | 36 | 63 | — |
+| 2d 字间切分（cut-bench 列） | 333 | 6,733 | 230 | 7,161 | 671 | 133 | — |
+| 2d 字间切分（其他） | 15,725 | 87 | — | 85 | 184 | 81 | — |
+| 2d 切错正例 | 129 | 502 | 71 | 392 | 189 | 29 | — |
+| 2e 字框压缩 | 1,168 | 188 | 188 | 191 | — | 192 | 130 |
+| 3a 字形库匹配 | 2,109 | 1,180 | — | 1,704 | — | — | — |
+| 3b 形近字组 | 1,248 | 272 | — | 2,730 | — | — | — |
+| 3c 按图候选 | 4,227 | 1,505 | — | 4,014 | — | 321 | — |
+| 3d 其他特征 | 140 | 176 | — | 8 | — | — | — |
+| 4b 上下文 | 916 | 1,639 | — | — | — | — | — |
+| 4c 格况 | 1,244 | 3,007 | — | 5,404 | — | — | — |
+| 定字收尾 | 3,742 | 21,882 | — | 8,536 | 8,822 | 221 | — |
+
+## 各小步计入的分片
+
+- **1a 页面预检**：`page-survey`
+- **1b 版框界行**：`layout`、`border-detection/bottom-offset`、`border-detection/column-split`、`border-detection/head-raise-presence`、`border-detection/outer-edge`
+- **1b 闸·页型**：`page-type`
+- **1c 印章**：`seal-box`
+- **2a 拉直**：`page-geometry`、`char-segmentation/column-warp`
+- **2b 字带左右边**：`char-segmentation/band-ink`、`char-segmentation/side-rule`
+- **2c 列端字**：`char-segmentation/cut-frame`、`char-segmentation/frame-end-crop`、`char-segmentation/frame-recall/v1`、`char-segmentation/column-end-class`、`char-segmentation/frame-strip`、`char-segmentation/stain-ruler/v1`
+- **2d 字间切分（cut-bench 列）**：`char-segmentation/cut-bench`
+- **2d 字间切分（其他）**：`cut-lattice`、`char-segmentation/book-columns/maijing`、`char-segmentation/column-counts`、`char-segmentation/touching-cuts-rev5`、`char-segmentation/column-level`、`char-segmentation/cut-foreign`
+- **2d 切错正例**：`char-segmentation/cut-errors`
+- **2e 字框压缩**：`char-segmentation/shrink-ink`、`char-segmentation/denoise`、`char-segmentation/instances`
+- **3a 字形库匹配**：`glyph-match/advset-qtw`、`glyph-match/advset-shiji`、`glyph-match/advset-siku-v2`、`glyph-match/damaged-shiji`、`glyph-match/damaged-siku-v2`、`glyph-match/pairs`、`glyph-match/triplets`（另有 193 条认不出书）
+- **3b 形近字组**：`char-groups/jys`、`char-groups/rr`、`char-groups/ry`、`char-groups/gold/ci`、`char-groups/gold/dt`、`char-groups/gold/guan`、`char-groups/gold/hou`、`char-groups/gold/jisi`、`char-groups/gold/mn`、`char-groups/gold/rimu`、`char-groups/gold/riyue`、`char-groups/gold/rr`、`char-groups/gold/sui`、`char-groups/gold/tx`、`char-groups/gold/wu`、`char-groups/labels/unified-rebind-check-2026-11-29`、`char-groups/labels/zhiyi-shape-2026-11-29`、`char-normalization/codepoint-qtw-995ejelvk0/lishi-1105-v1`、`char-normalization/codepoint-qtw-995ejelvk0/sanpair-1115-v1`、`char-normalization/codepoint-qtw-995ejelvk0/shi-1127-v1`、`char-normalization/codepoint-qtw-995ejelvk0/yaoyao-1127-v1`、`human-review/qtw-995ejelvk0-pairs/v1`、`human-review/pairkind-1121/v1`（另有 25 条认不出书）
+- **3c 按图候选**：`char-candidates`、`human-review/qtw-995ejelvk0/v1`、`rare-char`、`rare-char/mbj-98y6h42f41`、`rare-char/qtw-995ejelvk0`
+- **3d 其他特征**：`cell-traits/gold/border`、`cell-traits/gold/cut`、`cell-traits/gold/merged`、`cell-traits/gold/residue`、`cell-traits/gold/stain`
+- **4b 上下文**：`context-correction`、`human-review/zm-wenyi-gold-1120/v1`、`decide-bench/context-rank/988g3f0wsu`（另有 1 条认不出书）
+- **4c 格况**：`decide-bench/cell-state/988g3f0wsu`、`decide-bench/cell-state/995ejelvk0`、`decide-bench/cell-state/siku-zongmu`
+- **定字收尾**：`decide-bench/small`、`decide-bench/large`、`decide-bench/human-rulings/988g3f0wsu`、`decide-bench/human-gold-1130/v1`、`decide-bench/human-gold-1130/v2`、`decide-bench/human-gold-1130/v3`、`decide-bench/book-human/98y6h42f41`、`decide-bench/book-human/99k3i35yww/events-no-u`、`decide-bench/book-human/99k3i35yww/glyph-human`、`decide-bench/book-human/99k3i35yww/v2-clean-1130`、`decide-bench/book-human/99k3i35yww/v2-quick-1129`、`decide-bench/book-human/99k3i35yww/v2-quick-1130`、`decide-bench/book-human/99k3i35yww/vol1-u`、`decide-bench/shiji-multi/v1`、`decide-bench/qtw-new`、`rough-bench`

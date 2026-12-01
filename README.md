@@ -2,6 +2,7 @@
 
 古籍计算机视觉 benchmark 数据集：给 [open-guji-cv](https://github.com/open-guji/open-guji-cv) 管线的**四大步、各小步**当固定尺子，改了某一步不用整册重跑就能知道变好还是变坏。
 
+- **按书看金标覆盖与缺口** → [COVERAGE.md](COVERAGE.md)（`scripts/coverage_by_book.py` 生成，CV0 标注调度维护）。
 - **按大步、小步找测试集** → [STEP_MAP.md](STEP_MAP.md)（每个分片挂在哪个小步、多少条、覆盖哪几部书、缺口在哪）。
 - **每个小步跑哪个 benchmark、主指标、护栏、基线报告** → cv [`doc/bench登记表.md`](https://github.com/open-guji/open-guji-cv/blob/dev/doc/bench登记表.md)。
 - **验收标准**（小步 S1–S12、大步 B1–B6；本仓对应 S12：分片、信封、按书覆盖）→ cv [`doc/验收标准.md`](https://github.com/open-guji/open-guji-cv/blob/dev/doc/验收标准.md)。
