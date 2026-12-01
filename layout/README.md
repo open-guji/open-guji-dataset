@@ -92,7 +92,7 @@ python -m open_guji_cv.eval.layout_bench --products <产物根> --book vol05 \
 命中区放大（触屏 26px、鼠标 18px 半径，点更大）；按下任意线的端点即选中并拖动，不必先选线；触屏在空白处拖动不再平移画面，要平移先点工具栏「平移」。以后由本文件生成的标注页（artifact）都带这些行为。
 ## 来源、标注人与批次（11-30 补，CV1）
 
-全部 165 条 `label_origin: human`，标注人 Sheldon；每条挂 `anchor.book`＋`page`＋`input.image_sha256`（原图文件 sha256，换图源后据此判金标是否失效）。标注页包原件在项目文件 `A21/版面基准/标注包_*`（草稿 drafts.json＋页图），bench 只读本分片冻结的这份，不读标注页。
+全部 166 条 `label_origin: human`，标注人 Sheldon；每条挂 `anchor.book`＋`page`＋`input.image_sha256`（原图文件 sha256，换图源后据此判金标是否失效）。标注页包原件在项目文件 `A21/版面基准/标注包_*`（草稿 drafts.json＋页图），bench 只读本分片冻结的这份，不读标注页。
 
 | 批次 | 日期 | 页数 | 书 | 标注包 |
 |---|---|---|---|---|
@@ -109,3 +109,6 @@ python -m open_guji_cv.eval.layout_bench --products <产物根> --book vol05 \
 
 ## 补收两页（12-01，CV1）
 汉书 hs26:60（粗外框靠内口径，A21 吸附）、朱楓林集 mbj5:60 用户 12-01 标完，补进本分片；其余 19＋20 页 11-30 已合，12-01 回读标注页存档逐页核对线位未变、无丢页（版面页一页一文档，无 s_ 文档）。标注人 Sheldon，2026-12-01。
+
+## 殿本 03:98 抬头列（12-01，CV1）
+殿本 vol03:98 第 7 列抬头（世祖章皇…）折线金标，`keben-body|headraise`，页表 rev5，原图 sha256 `9b9cd0c1…7151`。0.7.116 估值预填，Sheldon 12-01 在标注页核定。用途：回归护栏，dev 版 vline_track 曾把该页 head_raise 判没（0.7.116 有），殿本升钉前必须过。
