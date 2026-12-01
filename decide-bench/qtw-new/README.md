@@ -1,4 +1,4 @@
-# decide-bench/qtw-new：全唐文新册（031、046）定字评测集 v0.2.0（2026-11-30，CV4）
+# decide-bench/qtw-new：全唐文新册（031、046）定字评测集 v0.3.0（2026-11-30，CV4）
 
 全唐文 031 起是 cv 0.9.4 的新册（001–030 与 small／large 的 004、005、008 是旧册），此前定字 bench 没有新册金标。本分片是起步版：**只收已有人裁，没新增标注**。
 
@@ -54,3 +54,5 @@ QTW 形近字线两路盲判一致才写 AI 级事件（rev 1934494）；留 She
 - 送审点错 9 格不给正字、不进评测；放行错 3 格已有正字（匕、千、氐），不进评测、只作回归例。
 - **decide-guards 回归例**：`gate-cases/qtw-newvol-audit.jsonl`（`tools/split_qtw_audit.py` 生成）：抽查 195 格（放行则字须＝金标）＋点错 16 格（不放行或字≠错字；放行点错的 7 格带 known_exception），decide-guards 按通道报「抽到／放行对／放行错／送审、Wilson 95% 上限」（放行错 3 格带 known_exception，修后移除），送审首选单看。
 - CV3 交回 2 格（031:108:3:5 示、046:15:1:17 以）CV4 看原图判定，入集 `label_origin: llm_audit`（模型判读，非人裁）；共 197 格新增。
+## v0.3.0（2026-11-30）
+新增 `silver/`（与 v0.2.0 的 239 格抽查不重叠）：放行格银标抽查 75 格（模型盲读预筛＋Sheldon 点错），见 [silver/README.md](silver/README.md)。`items.jsonl` 本版不变。
