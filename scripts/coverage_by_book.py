@@ -43,7 +43,7 @@ STEPS = [
     ('4c 格况', ['decide-bench/cell-state/*']),
     ('定字收尾', ['decide-bench/small', 'decide-bench/large', 'decide-bench/human-rulings/*', 'decide-bench/human-gold-1130/*',
               'decide-bench/book-human/*', 'decide-bench/book-human/*/*', 'decide-bench/shiji-multi/*', 'decide-bench/qtw-new',
-              'rough-bench']),
+              'rough-bench', 'decide-bench/new-books-1201/*']),
 ]
 
 
