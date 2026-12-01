@@ -35,7 +35,7 @@ STEPS = [
     ('2e 字框压缩', ['char-segmentation/shrink-ink', 'char-segmentation/denoise', 'char-segmentation/instances']),
     ('3a 字形库匹配', ['glyph-match/*']),
     ('3b 形近字组', ['char-groups/*', 'char-groups/gold/*', 'char-groups/labels/*', 'char-normalization/codepoint-qtw-995ejelvk0/*',
-                 'human-review/qtw-995ejelvk0-pairs/*', 'human-review/pairkind-1121/*']),
+                 'human-review/qtw-995ejelvk0-pairs/*', 'human-review/pairkind-1121/*', 'near-form-guard/*']),
     ('3c 按图候选', ['char-candidates', 'human-review/qtw-995ejelvk0/*', 'rare-char', 'rare-char/*']),
     ('3d 其他特征', ['cell-traits/gold/*']),
     ('4b 上下文', ['context-correction', 'context-correction/*/*', 'human-review/zm-wenyi-gold-1120/*', 'confusable-context',
@@ -78,6 +78,9 @@ def path_default(rel):
     return None
 
 
+STALE = collections.Counter()
+
+
 def count_items(rel):
     f = os.path.join(ROOT, rel, 'items.jsonl')
     c = collections.Counter()
@@ -89,6 +92,8 @@ def count_items(rel):
             d = json.loads(line)
         except Exception:
             continue
+        if d.get('status') == 'stale' and not NOT_GOLD_ORIGIN.match(str(d.get('label_origin', ''))):
+            STALE[rel] += 1
         if NOT_GOLD_ORIGIN.match(str(d.get('label_origin', ''))) or d.get('status') in NOT_ACTIVE:
             continue
         a = d.get('anchor') or {}
@@ -137,5 +142,11 @@ def main():
         w(f'- **{name}**：' + ('、'.join(f'`{s}`' for s in shards) or '无') + (f'（另有 {unk} 条认不出书）' if unk else '') + '\n')
 
 
+def stale_footer(w):
+    w('\n## 待重键（stale，不计入上表）\n\n人标过、但锚点随切分或图源变动失效的条目；能重键的请原线补回。\n\n')
+    for rel, n in sorted(STALE.items()):
+        w(f'- `{rel}`：{n:,} 条\n')
+
 if __name__ == '__main__':
     main()
+    stale_footer(sys.stdout.write)
