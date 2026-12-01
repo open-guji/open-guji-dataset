@@ -2,9 +2,9 @@
  "schema": 1,
  "book": "hanshu",
  "stage": "layout",
- "fingerprint": "ebd59c518153",
+ "fingerprint": "38a617cb03f1",
  "fingerprint_algo": "sha256('\\n'.join('<step>=<self_hash 排序后逗号连>' 按 step 名排序))[:12]",
- "pages_ref": "testsets/hanshu/pages.yaml@1.0.0",
+ "pages_ref": "testsets/hanshu/pages.yaml@1.1.0",
  "pipeline": "keben_body_v2",
  "packed_by_cv": "0.10.7",
  "steps": {
@@ -18,7 +18,9 @@
    "cv_version": [
     "0.10.7"
    ],
-   "code_rev": []
+   "code_rev": [
+    "af4a7aab"
+   ]
   },
   "invert_detect": {
    "self_hash": [
@@ -30,19 +32,23 @@
    "cv_version": [
     "0.10.7"
    ],
-   "code_rev": []
+   "code_rev": [
+    "af4a7aab"
+   ]
   },
   "border_detect": {
    "self_hash": [
-    "37365e679d9df28e8a35116c"
+    "3d98ca40e0c7bb42ec4ab46a"
    ],
    "params_hash": [
-    "73830baea074da36"
+    "82474bedba0de91f"
    ],
    "cv_version": [
     "0.10.7"
    ],
-   "code_rev": []
+   "code_rev": [
+    "af4a7aab"
+   ]
   },
   "seal_detect": {
    "self_hash": [
@@ -54,33 +60,23 @@
    "cv_version": [
     "0.10.7"
    ],
-   "code_rev": []
-  },
-  "border_detect_gate": {
-   "self_hash": [
-    "7f02dee26d8a06e6a84ba32b"
-   ],
-   "params_hash": [
-    "eb0a2b12c8a57bf8"
-   ],
-   "cv_version": [
-    "0.10.7"
-   ],
-   "code_rev": []
+   "code_rev": [
+    "af4a7aab"
+   ]
   }
  },
  "partial_steps": {},
  "sources": {
   "26": {
-   "pack": "cv0.10.7-c6-g-e3b0c4-pins1201",
+   "pack": "26",
    "book_id": "988g89tszv",
    "vol": "26",
    "rev": 3
   }
  },
  "pack": {
-  "sha256": "9fd461170c9a965c18bfc1406d89dc8d1df31dfb32e1d87628d1495d83bc0009",
-  "bytes": 27789,
+  "sha256": "9a25e7e28d104b13419c9b8f9809016a4c612891d8c8f8cafbde886ff651be96",
+  "bytes": 20905,
   "ext": "txt",
   "format": "tar.zst"
  },
@@ -103,19 +99,14 @@
      "self_hash": "ee1d8c887b4791d9b4a2a722"
     },
     "border_detect": {
-     "fingerprint": "a21a31bf6bfe1c1d89bc7a6f",
-     "sha256": "6fcab22dffd0de6f6b6843ac86795c264dfc5a80aef6d85ed5d69447f23fb39d",
-     "self_hash": "37365e679d9df28e8a35116c"
+     "fingerprint": "210e2ff04b29961b9a33a844",
+     "sha256": "f9f90ec6ac8147512de8b6c9f50d071e3279af42072f987d9f1fc9d155e542b0",
+     "self_hash": "3d98ca40e0c7bb42ec4ab46a"
     },
     "seal_detect": {
-     "fingerprint": "b6aca7f45ec59e38c65964f2",
+     "fingerprint": "f2b1b3052201c100b791be4d",
      "sha256": "62e6e20883fd47941541086c491bda4202136b08022ea6c845325816c25674fe",
      "self_hash": "84c06235d52267692ed81b07"
-    },
-    "border_detect_gate": {
-     "fingerprint": "84a6a9de43b0bde396456f06",
-     "sha256": "88aba0c1056cd887d926418f485ace4c96b5a41cdad9728032a43876706d2ab6",
-     "self_hash": "7f02dee26d8a06e6a84ba32b"
     }
    }
   },
@@ -137,19 +128,14 @@
      "self_hash": "ee1d8c887b4791d9b4a2a722"
     },
     "border_detect": {
-     "fingerprint": "82e4136100c55894c0fa068f",
-     "sha256": "769017092fd75becf56bb06a18e511fe371f8c5cdfc7966d7a9adeb3b5116b7c",
-     "self_hash": "37365e679d9df28e8a35116c"
+     "fingerprint": "c8e77d1a4678f8785aa816f2",
+     "sha256": "5995f98c0e7be290ff9232f2f629f49eaf1a80e32893529ba448419064c6abac",
+     "self_hash": "3d98ca40e0c7bb42ec4ab46a"
     },
     "seal_detect": {
-     "fingerprint": "246302bfbda43e9d6370627f",
+     "fingerprint": "23a4f00ff42b82a608e80424",
      "sha256": "28ac24bc3c86b7ab5b318a08a2b554d40d802f198a6b3b576cf3bd25dda3879e",
      "self_hash": "84c06235d52267692ed81b07"
-    },
-    "border_detect_gate": {
-     "fingerprint": "ec6f7ec1ec0c256a0b44ad14",
-     "sha256": "b8658459cd6d6ba4e2928c20c8cd143436a34430124fbecaa59376c9647e6bef",
-     "self_hash": "7f02dee26d8a06e6a84ba32b"
     }
    }
   },
@@ -171,19 +157,14 @@
      "self_hash": "ee1d8c887b4791d9b4a2a722"
     },
     "border_detect": {
-     "fingerprint": "3f022c7d5e28fb584fd9550a",
-     "sha256": "9a2d461f06a93c55f3e3de14a5bac5bb666f0f80e84e821eeff2afae697bf01e",
-     "self_hash": "37365e679d9df28e8a35116c"
+     "fingerprint": "397848d1d1205fda8655371e",
+     "sha256": "918a41d3e368c9a03b5bbba1aee1f512e5be46baed3fa155552d88572211635a",
+     "self_hash": "3d98ca40e0c7bb42ec4ab46a"
     },
     "seal_detect": {
-     "fingerprint": "13693b9615de945bdbd0045f",
+     "fingerprint": "25427c9887e63d6aefca619e",
      "sha256": "958a80efe80625bf849f12f3c06cd3dbb93111f8f6849a51691c5ad66f6b6208",
      "self_hash": "84c06235d52267692ed81b07"
-    },
-    "border_detect_gate": {
-     "fingerprint": "92dc69cc6310674b355cbae5",
-     "sha256": "e157587bd2a784e98add7961cb81050be9b05796a961ae6dd0a19565016d1ce8",
-     "self_hash": "7f02dee26d8a06e6a84ba32b"
     }
    }
   },
@@ -205,19 +186,14 @@
      "self_hash": "ee1d8c887b4791d9b4a2a722"
     },
     "border_detect": {
-     "fingerprint": "b12f0914ac9f7c6229e48742",
-     "sha256": "627a4da888ba54d015ff331877737a7b62e25c59d29dcaa512c298b2491c0dea",
-     "self_hash": "37365e679d9df28e8a35116c"
+     "fingerprint": "b257942795a9a82e0ce417a3",
+     "sha256": "45f14854eff0bd288b9db6c3bc4c6d76cf1f2d20ed508ba6647cd2029ecc8552",
+     "self_hash": "3d98ca40e0c7bb42ec4ab46a"
     },
     "seal_detect": {
-     "fingerprint": "13aed8baf5cd5f6caaa78b0c",
+     "fingerprint": "2356f8899aec6a6fbcf36854",
      "sha256": "541a950eee05bbf5af671034147a21400d97f01b362654ae36eefd41222f0e73",
      "self_hash": "84c06235d52267692ed81b07"
-    },
-    "border_detect_gate": {
-     "fingerprint": "9c482140107a5a01ae48d563",
-     "sha256": "e8c292836ca2b3c0a1499175829eeac58f36c5e4bd0876f68584c51d9f1a0a34",
-     "self_hash": "7f02dee26d8a06e6a84ba32b"
     }
    },
    "cut_split": "none"
@@ -240,19 +216,14 @@
      "self_hash": "ee1d8c887b4791d9b4a2a722"
     },
     "border_detect": {
-     "fingerprint": "4f97d0f1e2b8f245189950d6",
-     "sha256": "09b7d0ccafc35e12a113bc57d634432fe22e04b2d4ae09e79fed8fab19775142",
-     "self_hash": "37365e679d9df28e8a35116c"
+     "fingerprint": "ee9557d09dc6bb13d45dd23d",
+     "sha256": "31fd23198179ca2ed185572c30f7466aee188bae5a776ab97b60e6ffcbf40c54",
+     "self_hash": "3d98ca40e0c7bb42ec4ab46a"
     },
     "seal_detect": {
-     "fingerprint": "8e53b1129120615b996e2a15",
+     "fingerprint": "e5a732af0f14245fdc53640c",
      "sha256": "35f0b775e9c1864ed097d09c2ef8110a06aca63ed560c32e4cb04245e4446362",
      "self_hash": "84c06235d52267692ed81b07"
-    },
-    "border_detect_gate": {
-     "fingerprint": "dd3a57dbcfab2df0512e0d21",
-     "sha256": "1ff50fec93035812b01f6665e303d7ce0e86377d340b14aaf98104e3c8c0fcfa",
-     "self_hash": "7f02dee26d8a06e6a84ba32b"
     }
    }
   },
@@ -274,19 +245,14 @@
      "self_hash": "ee1d8c887b4791d9b4a2a722"
     },
     "border_detect": {
-     "fingerprint": "49b77d8bfb059df6d7ba4dda",
-     "sha256": "a300235975b534e5a888df60ed12742f7d9f17cd2dff1cb78d433f8c5078ea36",
-     "self_hash": "37365e679d9df28e8a35116c"
+     "fingerprint": "f709b9e9f4769976f699d13b",
+     "sha256": "a41da1a97a62efd87da7b76f68ceba3235ddf527ad624b8fa996835072e4d95f",
+     "self_hash": "3d98ca40e0c7bb42ec4ab46a"
     },
     "seal_detect": {
-     "fingerprint": "91126f0abb6f3c40a6348c71",
+     "fingerprint": "43bb76e9c24c9c76eba184b7",
      "sha256": "41fe24ed898055924b61175a41f324cc1404a7a715bfae98cf201e709cccbc9a",
      "self_hash": "84c06235d52267692ed81b07"
-    },
-    "border_detect_gate": {
-     "fingerprint": "144155a2335fd35823cda722",
-     "sha256": "7d78aced8b712d38eb4e2beeb446885ec6da2a6b3a3b91c5fa23028a6d933ac2",
-     "self_hash": "7f02dee26d8a06e6a84ba32b"
     }
    }
   },
@@ -308,19 +274,14 @@
      "self_hash": "ee1d8c887b4791d9b4a2a722"
     },
     "border_detect": {
-     "fingerprint": "bd856e572078a4c241e9d38e",
-     "sha256": "dfd2a0d8bb23334b217b757a9a1b0a7d6aa518334f057c2c31032a130aed0ea9",
-     "self_hash": "37365e679d9df28e8a35116c"
+     "fingerprint": "478ed9ca3b035a5f053fe900",
+     "sha256": "7a1bdbe85b13e8f171d8bdf74144627fc6f1ea2151c9a108908938cec8d6859a",
+     "self_hash": "3d98ca40e0c7bb42ec4ab46a"
     },
     "seal_detect": {
-     "fingerprint": "96a08da5c92b3119616a608d",
+     "fingerprint": "8beaff70d29ff0fa597a0058",
      "sha256": "be8344663467778fcb087af8a99e83ea3f3d461176b20367ebd2a3efdc0aeccf",
      "self_hash": "84c06235d52267692ed81b07"
-    },
-    "border_detect_gate": {
-     "fingerprint": "483a0a1036bf1a24bae70701",
-     "sha256": "7799466be74d0d85db0f671c2eee9a062628023c13f9981c71cb50cd51c4a6fa",
-     "self_hash": "7f02dee26d8a06e6a84ba32b"
     }
    }
   },
@@ -342,19 +303,14 @@
      "self_hash": "ee1d8c887b4791d9b4a2a722"
     },
     "border_detect": {
-     "fingerprint": "4dcf3967e9adf14362da1300",
-     "sha256": "980453631651e4f756f4b08889afd753d1d00aaf8ac71e00abe5f536892135d6",
-     "self_hash": "37365e679d9df28e8a35116c"
+     "fingerprint": "9e063ce1a9300edee48bba95",
+     "sha256": "5e76c9b6b0957060ef9ddbc00ba12ac34f22fb5537964583260cc2cc5557839d",
+     "self_hash": "3d98ca40e0c7bb42ec4ab46a"
     },
     "seal_detect": {
-     "fingerprint": "dc94f4ee5a4396c4c7727eb0",
+     "fingerprint": "0192e1676ec95e23fed0d3be",
      "sha256": "ca4cb3e9feba732d4253a5358dbe23f380546db870184b9ad6853f0ca65d5a71",
      "self_hash": "84c06235d52267692ed81b07"
-    },
-    "border_detect_gate": {
-     "fingerprint": "4031346aece54982d8a4e011",
-     "sha256": "385f55b920976be15e97ce5eb65823a81acad412e48525f7e8a8bdf9ecc3cbd1",
-     "self_hash": "7f02dee26d8a06e6a84ba32b"
     }
    }
   },
@@ -376,19 +332,14 @@
      "self_hash": "ee1d8c887b4791d9b4a2a722"
     },
     "border_detect": {
-     "fingerprint": "c61907cebbdea3823012e46a",
-     "sha256": "9e3f5495c26aeb5cbb71434ac4d6caeffe0867b3790ab71cf5f853428c38b2d0",
-     "self_hash": "37365e679d9df28e8a35116c"
+     "fingerprint": "41d64d52d882d9cc4e89180c",
+     "sha256": "7cd8435ee48b2411d2df3af30141578c670455e8d36166656f39857a49fcc52a",
+     "self_hash": "3d98ca40e0c7bb42ec4ab46a"
     },
     "seal_detect": {
-     "fingerprint": "0d92c39e91e8ca917d77d213",
+     "fingerprint": "63d550e77af5c57e3af29076",
      "sha256": "c6ed0e19cfec971cc0583c231915a8b2c9c84da95108b31e332730c5deece897",
      "self_hash": "84c06235d52267692ed81b07"
-    },
-    "border_detect_gate": {
-     "fingerprint": "fca69141f051c8ede0ee5665",
-     "sha256": "927b21153ef87a74e127c446c2e743d064a993cbdee5dac0585f10b8b4532418",
-     "self_hash": "7f02dee26d8a06e6a84ba32b"
     }
    }
   },
@@ -410,19 +361,14 @@
      "self_hash": "ee1d8c887b4791d9b4a2a722"
     },
     "border_detect": {
-     "fingerprint": "adf7dba368deeeebf7237f4b",
-     "sha256": "c4bdfa8e2a5814af3b8f1f577ef979e8dccef0e9de80f1dac9e2b7bbe3a5a40d",
-     "self_hash": "37365e679d9df28e8a35116c"
+     "fingerprint": "68d47a89cc1ff8b8844d294c",
+     "sha256": "c3c5fce329b0dc6d6bdd3063697c994d6ab891508706686227493b5aedca6ad5",
+     "self_hash": "3d98ca40e0c7bb42ec4ab46a"
     },
     "seal_detect": {
-     "fingerprint": "28ddec1d996b46d28e6db004",
+     "fingerprint": "b2fc1ac235c4d449bb5c40ea",
      "sha256": "c168ea80ea37c76e948344e8f9a111b119064489fdc3d16aa93deabf8caa1c60",
      "self_hash": "84c06235d52267692ed81b07"
-    },
-    "border_detect_gate": {
-     "fingerprint": "374f8ae779b223abfba94aaa",
-     "sha256": "bdd21faafeec03e46fdbf0cd47e998ddab88d3530441340c15d0af1128f59e84",
-     "self_hash": "7f02dee26d8a06e6a84ba32b"
     }
    }
   },
@@ -444,19 +390,14 @@
      "self_hash": "ee1d8c887b4791d9b4a2a722"
     },
     "border_detect": {
-     "fingerprint": "9159e631693fdde6aaf68206",
-     "sha256": "3b969352be26789d04a32ed08888ad88f2dfc8620bcfd3a3050ec51bcd859e5d",
-     "self_hash": "37365e679d9df28e8a35116c"
+     "fingerprint": "0a629f7af7fcd648771f6573",
+     "sha256": "972df870a4f5510bd5ecf9841edd5d5407a4ca4a8b43f48ed6ca7ae1a56a5f7b",
+     "self_hash": "3d98ca40e0c7bb42ec4ab46a"
     },
     "seal_detect": {
-     "fingerprint": "5fe3de1e83df2e4a6ff06bc9",
+     "fingerprint": "3bd6b7922635536b9827ccdf",
      "sha256": "2982a826de84cfa47334bdb5011369f1435d64a996a8a6d03217c885da0538cb",
      "self_hash": "84c06235d52267692ed81b07"
-    },
-    "border_detect_gate": {
-     "fingerprint": "4618ec56c38f972079a8d0dd",
-     "sha256": "207065e7b487ee7f89edb639055abdd643ba20ff73dcd01c9d195a265934c545",
-     "self_hash": "7f02dee26d8a06e6a84ba32b"
     }
    },
    "cut_split": "none"
@@ -479,19 +420,14 @@
      "self_hash": "ee1d8c887b4791d9b4a2a722"
     },
     "border_detect": {
-     "fingerprint": "748d7f2f29d521417cccfc81",
-     "sha256": "a8c58207b8b6511cfb6ea176530d52ae2a7e65bd75cdeea10884003e6f9a3636",
-     "self_hash": "37365e679d9df28e8a35116c"
+     "fingerprint": "d938365c5ec96378f1f6048f",
+     "sha256": "26d6544a4d3eda7e4fa3b5cb3a75d10264edfc493f5223fce11369cc659f89ce",
+     "self_hash": "3d98ca40e0c7bb42ec4ab46a"
     },
     "seal_detect": {
-     "fingerprint": "478c1fd3750627f710ac546d",
+     "fingerprint": "700bd3c8751b38c8cac42c60",
      "sha256": "f1cf9fdbac8a8adf64f36e391c4ef4cc91fe994538225da861cae6f9d9aaf995",
      "self_hash": "84c06235d52267692ed81b07"
-    },
-    "border_detect_gate": {
-     "fingerprint": "ce76f00ba0cf853f9958d5ea",
-     "sha256": "a83631700b0aa457ddcb152d363d6a3b851ad2292718682f07814d47bc66d9e4",
-     "self_hash": "7f02dee26d8a06e6a84ba32b"
     }
    }
   },
@@ -513,19 +449,14 @@
      "self_hash": "ee1d8c887b4791d9b4a2a722"
     },
     "border_detect": {
-     "fingerprint": "7810efc50b60df8c805ddb25",
-     "sha256": "84295cf8d3ef794da5edbe9324aeb8f8cbee312f5bc873b1c2a13e94cdda59f1",
-     "self_hash": "37365e679d9df28e8a35116c"
+     "fingerprint": "1c785970f71dbc86a331557f",
+     "sha256": "07419195b545322b79886d6f9d78318f95cf247a038a1448daf66355e0c5d213",
+     "self_hash": "3d98ca40e0c7bb42ec4ab46a"
     },
     "seal_detect": {
-     "fingerprint": "8ced2072ed6e79316e5d3c6b",
+     "fingerprint": "14bccdc85cb90a29c674fe75",
      "sha256": "69772b61f949ac3f487a956f6bede4ec2921cb37599b6b61de7963d9ad0cffd6",
      "self_hash": "84c06235d52267692ed81b07"
-    },
-    "border_detect_gate": {
-     "fingerprint": "695b25b40b6e16bd13948321",
-     "sha256": "f73bde06699bbc7724c64e4ebd35c5497172c96b0a70922e69dc82e7e774b71a",
-     "self_hash": "7f02dee26d8a06e6a84ba32b"
     }
    }
   },
@@ -547,19 +478,14 @@
      "self_hash": "ee1d8c887b4791d9b4a2a722"
     },
     "border_detect": {
-     "fingerprint": "312e372da585945a9f01325f",
-     "sha256": "968f1a4ff9ef5e23dbac659422b94378e2882592f52ee025d3cbff9be7af28f5",
-     "self_hash": "37365e679d9df28e8a35116c"
+     "fingerprint": "a4e01f65c72294c1fd13c40a",
+     "sha256": "c6b9845cd81fd703828deef0949e98bb9c784bce1c2e5df22e4f22715061dba0",
+     "self_hash": "3d98ca40e0c7bb42ec4ab46a"
     },
     "seal_detect": {
-     "fingerprint": "4b1d71aea5f7bb3300b3e206",
+     "fingerprint": "58bf803444d7094e596d06c2",
      "sha256": "ee2c3d4c86fc40571e5e7acacda2d8b32a416982e7f23e44e67172c6a0860465",
      "self_hash": "84c06235d52267692ed81b07"
-    },
-    "border_detect_gate": {
-     "fingerprint": "72056bf46703dc9e0857889f",
-     "sha256": "90cf32a5a19892f9f9adb8ec5b24eee8d742edf5007fd3679026c335efae88e8",
-     "self_hash": "7f02dee26d8a06e6a84ba32b"
     }
    }
   },
@@ -581,19 +507,14 @@
      "self_hash": "ee1d8c887b4791d9b4a2a722"
     },
     "border_detect": {
-     "fingerprint": "c1b239888f36bcb080d76e04",
-     "sha256": "4d71913e512f80addd3cb2a5fb009e00d39d7cc4ef0f40eb6469a8e525877c60",
-     "self_hash": "37365e679d9df28e8a35116c"
+     "fingerprint": "5b45353254b55b40dbb24058",
+     "sha256": "4d78075dad48b11b4de73a11760c21e1cca91d39da46bc90dc1e6ab436ea0b8e",
+     "self_hash": "3d98ca40e0c7bb42ec4ab46a"
     },
     "seal_detect": {
-     "fingerprint": "a3f8f51a4ec6c7645036dc90",
+     "fingerprint": "4340822d8d22f55c628435fb",
      "sha256": "143ea60332663cef278f71a02b704765814d6f5a5cd03d1ddeea0f18b32b139d",
      "self_hash": "84c06235d52267692ed81b07"
-    },
-    "border_detect_gate": {
-     "fingerprint": "74cdd3df607b6be0884e86e7",
-     "sha256": "97f5c7dabcbb5f7d4423662ea6bef5825023143bc98745d30f376e1fac6ac19b",
-     "self_hash": "7f02dee26d8a06e6a84ba32b"
     }
    }
   },
@@ -615,19 +536,14 @@
      "self_hash": "ee1d8c887b4791d9b4a2a722"
     },
     "border_detect": {
-     "fingerprint": "eaaa96783eb7d50c7178c3a6",
-     "sha256": "e4ec35da7ece94304b0e003a4e7a07655e73fb3e775f273699855e02873c339a",
-     "self_hash": "37365e679d9df28e8a35116c"
+     "fingerprint": "063dd81d3e618f92289d8cff",
+     "sha256": "db7f103d0b600654917c88e8b845e16540d7e9a71f040c01964635fc49e9b8d4",
+     "self_hash": "3d98ca40e0c7bb42ec4ab46a"
     },
     "seal_detect": {
-     "fingerprint": "13467d7172683515d6d96c71",
+     "fingerprint": "e1c20e2b0627989b07b7dcc6",
      "sha256": "4dceef0f0f078611c78c8d5a8d692a1dea8c9d8bb1bc60eff034612e414a387f",
      "self_hash": "84c06235d52267692ed81b07"
-    },
-    "border_detect_gate": {
-     "fingerprint": "299005e2fe210cc3b31cd411",
-     "sha256": "323fe17ef422f1d2d59384bf5c009a19268e8862cbf4d3fc795e953ba3eb71b2",
-     "self_hash": "7f02dee26d8a06e6a84ba32b"
     }
    },
    "cut_split": "none"
@@ -650,19 +566,14 @@
      "self_hash": "ee1d8c887b4791d9b4a2a722"
     },
     "border_detect": {
-     "fingerprint": "37bce8982603ae01b60a33a0",
-     "sha256": "70b14c4a3e34c6ea4555b101163128a83dfd6f87baaebebad2f8cb775967d541",
-     "self_hash": "37365e679d9df28e8a35116c"
+     "fingerprint": "8d58de3f606541f488067fc5",
+     "sha256": "69cee92ee770cd248136b11ddbf0bcd945c268c2e14b2513be71a075012187bd",
+     "self_hash": "3d98ca40e0c7bb42ec4ab46a"
     },
     "seal_detect": {
-     "fingerprint": "3308bd37d0e7c78019c99b66",
+     "fingerprint": "88d64dc9ca949faa339caa66",
      "sha256": "6b15078905eb4b5e5e18407735ea552a8ab1d5d65ea6520254271927d4cac8f4",
      "self_hash": "84c06235d52267692ed81b07"
-    },
-    "border_detect_gate": {
-     "fingerprint": "baddc4b1ca48ad1573a5baea",
-     "sha256": "d7697bdb0924d015ab29881cc7b6ed0f1936d2de6270f752fe71e7e512454e1b",
-     "self_hash": "7f02dee26d8a06e6a84ba32b"
     }
    }
   },
@@ -684,19 +595,14 @@
      "self_hash": "ee1d8c887b4791d9b4a2a722"
     },
     "border_detect": {
-     "fingerprint": "aacbbc93844e15b43e214923",
-     "sha256": "ca7bd38343a975bd6bb3ed233a4d1f39016499c82906573789a5b6d5bce97018",
-     "self_hash": "37365e679d9df28e8a35116c"
+     "fingerprint": "b1ffd682f056fd64184057db",
+     "sha256": "43702c762e39a0dcf66ecbb3078d6d6d20eece67f2120d00fd82aa7236d958eb",
+     "self_hash": "3d98ca40e0c7bb42ec4ab46a"
     },
     "seal_detect": {
-     "fingerprint": "aec7c05a84e5dd24f1324a3e",
+     "fingerprint": "41128b107134e806b409c807",
      "sha256": "7cda8869ab174bc016b4ccbd38cddf59e965fd8200634354635d6ae9977a4d65",
      "self_hash": "84c06235d52267692ed81b07"
-    },
-    "border_detect_gate": {
-     "fingerprint": "8f40b817be5a7c0f94d14e76",
-     "sha256": "5eb4cac8cf21c6e0c2a397cf56cf05b5e52b19d293a29c97b6234d1a42e1dcd4",
-     "self_hash": "7f02dee26d8a06e6a84ba32b"
     }
    }
   }

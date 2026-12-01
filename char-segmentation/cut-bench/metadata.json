@@ -1,6 +1,6 @@
 {
   "name": "cut-bench",
-  "version": "1.6.13",
+  "version": "1.6.14",
   "schema_version": 1,
   "description": "第二步切字整步固定样本集：六书 360 页的字数（L1）与格四边形（L2）金标；按页一个 jsonl，测试集分 random／hard。页单以 testsets/<书>/pages.yaml 为准，bench.json 的 vols.pages 与 splits 是生成物。",
   "created": "2026-11-23",
@@ -46,6 +46,7 @@
     "1.6.10（2026-12-01 CV2）：全唐文「闕N字」半格五列改金标（小注段判定线程开 jiazhu_net_v3 对比时发现，看图核实）：050:67:1、050:68:1、054:167:9 第 22 格只有右半一个字，删空的 b 半格；041:118:2 第 1 格、058:64:8 第 21 格是右半小字，char 改 jiazhu_a。记录 qtw/reviews/refix-q3-1201.json",
     "1.6.11（2026-12-01 CV2，Q1）：收回第十批合并确认页（Sheldon 12-01，8 列全点对，tail-gaps 0 缺）：汉书 26:95:8、26:151:8（1.6.8 重定的线）与朱楓林集 2:1、9:5、9:6（1.6.9 删非字格）由 fixed_pending → checked、active；全唐文 050:93:2、046:87:4（1.6.7 改的）补一条确认记录。记录各书 reviews/confirm-batch10-1201.json",
     "1.6.12（2026-12-01 CV2，Q1）：脉经册 2 的 22:2 列首格（Q3 小注线程核出）改并排小注：slot 1 拆 a＋b，26→27 格，状态 fixed_pending 待下一轮确认。",
-    "1.6.13（2026-12-01 CV2，Q1）：史記 03 册加 4 页（35、76、84、96，tier regress）夹注段尾单字回归：Sheldon 12-01 确认 5 列全对（35:4、76:4、84:3、84:8、96:1）转 checked、active，其余列保持 silver draft 不计分；bench.json 加 03 册；03 册冻结包 after-layout dd6f0a636d9b、after-cut 7b9033ac3757（cv0.7.112 包，4 页）。页表 shiji 1.1.0。"
+    "1.6.13（2026-12-01 CV2，Q1）：史記 03 册加 4 页（35、76、84、96，tier regress）夹注段尾单字回归：Sheldon 12-01 确认 5 列全对（35:4、76:4、84:3、84:8、96:1）转 checked、active，其余列保持 silver draft 不计分；bench.json 加 03 册；03 册冻结包 after-layout dd6f0a636d9b、after-cut 7b9033ac3757（cv0.7.112 包，4 页）。页表 shiji 1.1.0。",
+    "1.6.14（2026-12-01 CV2，Q1）：汉书 02／26 册冻结包重冻（CV0 12-01 定）：cv 0.10.7＋中心库现行书层（vline_track 生效 false），GM2 代跑 #20245／#20246 从版面重切；after-layout 05de496d2d77（02）／38a617cb03f1（26），after-cut 80e6417b08f7（02）／164e76f3aaa5（26）；旧 02／26 索引（pins1130b／pins1201 包）撤下。金标不变。"
   ]
 }
