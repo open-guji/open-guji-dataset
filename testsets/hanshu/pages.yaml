@@ -1,7 +1,7 @@
 # 汉书（文淵閣写本） 的共用测试页表（唯一权威；跨板块接口对齐第六节、第十三节）。改页单只改这里，升 version，再跑 python testsets/gen.py bench && python testsets/gen.py testset。
 book: 汉书（文淵閣写本）
 book_id: 988g89tszv
-version: 1.0.0
+version: 1.1.0
 # volumes：整册留出。test＝不进训练／校准／调参；tune＝调参用（旧名 dev）；blind＝定稿前才跑；holdout＝另外按页留出的清单
 volumes:
   test:
@@ -13,6 +13,11 @@ volumes:
 # pages：一页一行。tier＝页的来路（random 随机整页／hard 难例／regress 出过错的回归页）；split＝留出用途；gold＝这页有金标的分片；
 #        cut_split: none＝cut-bench 里只冻结、不计 2d 分。pages_sha 只按 vol、page、tier、split 四个字段算。
 pages:
+  - {"vol": "01", "page": 52, "tier": "hard", "split": "test", "added_by": "CV2", "why": "非正文列（版心列、假竖线劈出的半列）金标页，Q12 要；只有 col-kind 金标，不计 2d 分", "page_image_sha256": "0f3cbddbfbde4f81b66030682131ea60470dffca3ade52c0d7b074bf6e7bd9af", "gold": ["col-kind"]}
+  - {"vol": "01", "page": 53, "tier": "hard", "split": "test", "added_by": "CV2", "why": "非正文列（版心列、假竖线劈出的半列）金标页，Q12 要；只有 col-kind 金标，不计 2d 分", "page_image_sha256": "ed920ed3fac312bccf40a3a7345bd975f86d554373a013c254c250a50ecada8f", "gold": ["col-kind"]}
+  - {"vol": "01", "page": 54, "tier": "hard", "split": "test", "added_by": "CV2", "why": "非正文列（版心列、假竖线劈出的半列）金标页，Q12 要；只有 col-kind 金标，不计 2d 分", "page_image_sha256": "2a62193203306326872fa1aa07541410717757d296e152e6eda71123435bb648", "gold": ["col-kind"]}
+  - {"vol": "01", "page": 61, "tier": "hard", "split": "test", "added_by": "CV2", "why": "非正文列（版心列、假竖线劈出的半列）金标页，Q12 要；只有 col-kind 金标，不计 2d 分", "page_image_sha256": "c5ac5807a776cd262b74f0aa9ab2c84642cc2e008bb163a930c9b604cbe7219e", "gold": ["col-kind"]}
+  - {"vol": "01", "page": 179, "tier": "hard", "split": "test", "added_by": "CV2", "why": "非正文列（版心列、假竖线劈出的半列）金标页，Q12 要；只有 col-kind 金标，不计 2d 分", "page_image_sha256": "3845adb2d2e4a490365b3971f0b1492451b27f0da3431a91b375e8a85ca3a1f9", "gold": ["col-kind"]}
   - {"vol": "02", "page": 2, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "dba70289822fbe924ee1dff61ac44901ec28f17ce2e9094b945a423f557fea60", "gold": ["cut-bench", "cut-frame"]}
   - {"vol": "02", "page": 4, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "008cfe906c0294ef1316bfb8a33df5d6aec5bfe2d4f80a599e224123c0ed9376", "gold": ["cut-bench", "cut-frame", "shrink-ink"]}
   - {"vol": "02", "page": 5, "tier": "hard", "split": "test", "added_by": "CV2", "why": "cut-frame 冻结用的页，cut-bench 里只有 silver 草稿、不计 2d 分", "page_image_sha256": "9030cb5ac6d9bd651070636e039b7e86d7c193bae31a6ac455931b035f73c01d", "gold": ["cut-bench", "cut-frame"], "cut_split": "none"}
@@ -43,7 +48,7 @@ pages:
   - {"vol": "02", "page": 190, "tier": "hard", "split": "test", "added_by": "CV2", "why": "cut-frame 冻结用的页，cut-bench 里只有 silver 草稿、不计 2d 分", "page_image_sha256": "11bde7e1f09e607f9de80ae3aca7b1859606a7fdcf57f7c0115c4d6389484a27", "gold": ["cut-bench", "cut-frame"], "cut_split": "none"}
   - {"vol": "02", "page": 193, "tier": "hard", "split": "test", "added_by": "CV2", "why": "cut-frame 冻结用的页，cut-bench 里只有 silver 草稿、不计 2d 分", "page_image_sha256": "1ebb2dc55e4727fbd14b48ff9b1198c6efa15e89ab5f51e4d2346cbcc2a4ed46", "gold": ["cut-bench", "cut-frame"], "cut_split": "none"}
   - {"vol": "26", "page": 6, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "2b902c9f8a9f63e1bdd8afefbafd2b1a9302174c19c3d06918ee130dcfda5d15", "gold": ["cut-bench", "cut-frame", "shrink-ink", "band-ink"]}
-  - {"vol": "26", "page": 10, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "8919e482a8518812facd00493f520c80a5d3fbf391909bd2d0488598efeff02d", "gold": ["cut-bench", "cut-frame", "shrink-ink", "band-ink"]}
+  - {"vol": "26", "page": 10, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "8919e482a8518812facd00493f520c80a5d3fbf391909bd2d0488598efeff02d", "gold": ["cut-bench", "cut-frame", "shrink-ink", "band-ink", "col-kind"]}
   - {"vol": "26", "page": 18, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "fa20e220a279602d4e818a42fb16c47e4ab120767fa10f9dce97ec4338537e2f", "gold": ["cut-bench", "shrink-ink"]}
   - {"vol": "26", "page": 20, "tier": "hard", "split": "test", "added_by": "CV2", "why": "cut-frame 冻结用的页，cut-bench 里只有 silver 草稿、不计 2d 分", "page_image_sha256": "de326323e43ee6168a84f0a51879689731bde8310e89fea87502a296e8e3f1a6", "gold": ["cut-bench", "cut-frame"], "cut_split": "none"}
   - {"vol": "26", "page": 50, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "33798d4b123ab4e241f07a5da1ff40e7f9857cd0c0e570789db90b63df4501a1", "gold": ["cut-bench", "cut-frame", "shrink-ink", "band-ink"]}
