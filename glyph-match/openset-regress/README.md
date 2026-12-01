@@ -1,0 +1,12 @@
+# openset-regress —— 3a 库外反证（open_set）真错回归集
+
+CV3 Q2，2026-12-01 起。收「整册影子里库外反证超阈（会被降档）的 same 格」中**有人裁金标**的格，改 3a／open_set／异体表后回放，看该拦的还拦不拦、不该拦的会不会误伤。
+
+- `cells.jsonl`：一格一行。身份＝`book`＋`vol`＋`u`（字格永久编号）；`cell` 是出数时的格号，只作参考。
+  - `gold`：人裁字，`label_origin=human`，`label_src` 写事件来源。
+  - `same_3a`：出数时 3a（关人裁、留一）判 same 的字；`expect`：`demote`（3a 认错，应降档）／`keep`（3a 对，降档算误伤）。
+  - `shadow`：出数时的证据（lead、库外首位字、cv 版本、库版本、bench 运行）。
+  - `patch`：字块图（当时沙箱 char_patch），`patch_sha256` 是文件哈希。
+- 现有 4 格（殿本 01，cv dev 4d698ab3、库 g24、阈 0.03）：3 格 demote（凡/几、總/管、碩/額），1 格 keep（菉）。
+- 条数到 30 以上再登 bench（拟 `read-3a-openset-regress`）进护栏表；每跑一册影子往里加，没有人裁的格经 CV0 标注调度标完再进。
+- 出数与分析：ai-team `domain/CV/CV3/Q2-库外拒识-2026-12-01/README.md`。
