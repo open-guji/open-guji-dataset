@@ -1,6 +1,6 @@
 {
   "name": "cut-bench",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "schema_version": 1,
   "description": "第二步切字整步固定样本集：六书 305 页的字数（L1）与格四边形（L2）金标；按页一个 jsonl，测试集分 random／hard。页单以 testsets/<书>/pages.yaml 为准，bench.json 的 vols.pages 与 splits 是生成物。",
   "created": "2026-11-23",
@@ -29,6 +29,7 @@
     "1.3.2（2026-11-30 CV2）：史記 42 册 61 列 checked 金标再改 99 条格线（Q1 线位核对）。挑法：268 列 3042 条正文格线里取「金标线压墨且 ±0.30 字高内有干净缝」81 条＋「现行切线（cv dev 67da24f）与金标差 >0.15 字高」30 条（重叠 12）。Sheldon 11-30 在 cut_check 页（https://claude.ai/artifact/23AqyLyxqqWPE4YqZc4pKX）逐条核：88 条认建议线、11 条拖成新线（折线取中位 y 存直线），线位移动中位 15px。改动表 shiji/reviews/line-fix-1130b.json；列加 tag line_fix_1130b，label_origin、字数、紧框、锚 u 不变。同一份现行产物对新旧金标：列全对 281→279（／310）、格 F1 0.9804→0.9801、金标线压墨格 1577→1493。",
     "1.4.0（2026-11-30 CV2，Q1 补金标缺口）：①新增金标页（**bench.json 暂不变**，页单与原图 sha 记在各书 bench.next.json，v0.10.9 发完后并进 vols／splits 的 hard 档，免得改变 rc 护栏在比的页集）：脉经册 1 剩余 24 页（7,10,12,15,17,19,20,21,23,24,25,27,33,34,35,41,48,49,50,53,54,56,59,61；草稿＝cv dev 67da24f 重切）：checked 247 列（checked_level count）＋人钉 4 列；全唐文 031–058 共 11 册 24 页难例（草稿＝各册现行主包的格，含人钉）：checked 152 列＋人钉 37 列。Sheldon 11-30 整列核对页（脉经 https://claude.ai/artifact/5SiE6jxxXJzUuon6Ex79H7 、全唐文 https://claude.ai/artifact/TnsyXFGVVpcuJ36M8WReMu ）。②待确认 34 列（status fixed_pending、label_origin 暂记 silver、origin_before 记原来源，不计分）：Sheldon 点错 23 列（脉经 10、全唐文 13）CV2 看图改框；另脉经 11 列是 Sheldon 点了对、但参校本对位字数（Q2 对位明细）不符，看图确是切错（并格 20:7、劈字 53:4、56:3、35:1 标题并字、61:7 一劈一并、12:12 与 15:5 小注并劈、59:7 小注对当正文、19:1／48:10／54:4 列尾空格）。操作见各书 reviews/fix-q1-1130*.json，确认页 https://claude.ai/artifact/Kz35yuYFv19ebg1486G53v 。全唐文 057:90:8、9 两列是印章列，留 needs_fix。③脉经册 1 已有金标 16 列改 16 条格线（线位核对页 https://claude.ai/artifact/CFL1zBef9t6Tyemb7pLNwi ：8 认建议线、8 拖新线，中位移动 24px），maijing/reviews/line-fix-1130b.json，tag line_fix_1130b。提醒：整页「其余都对」式核对漏检不低（脉经 262 列里至少 11 列），checked(count) 列用前最好再过一遍参校本字数。新页的格还没补 u（scripts/anchor_cv2_cut.py 待跑），先以页图 sha＋原图坐标为锚。",
     "1.4.1（2026-11-30 CV2）：全唐文 053 册 6 格类型改右半格 jiazhu_a（「闕 N 字」小注跨列，下一行只有右半一个小字）：74:5:1、74:5:22、74:6:22、94:9:1 原标正文大字，99:5:22、128:7:5 原标雙行。Q3 分类器对比时发现、逐格看图（ai-team domain/CV/A22/inbox/q3-jiazhu-hard-1130/qtw053-疑金标错6格.png），Q1 再看图确认；与 Sheldon 11-30 说的「闕 x 字是常见小注模式」一致。格的上下沿不变，左右取原格右半。记录 qtw/reviews/que-half-1130.json，tag que_half_1130。",
-    "1.5.0（2026-11-30 CV2）：页单改由 testsets/<书>/pages.yaml（1.0.0）生成。各书 bench.json 加 pages_ref、pages_sha，vols.pages 与 splits 由 `python testsets/gen.py bench` 生成、不再手改；两份 bench.next.json（脉经册 1 的 24 页、全唐文 031–058 的 24 页，1.4.0 入库）并进 vols 与 splits.hard 后删除。史記、殿本、汉书、朱楓林集的页单与划分不变；脉经 35→59 页（hard 23→47）、全唐文 40→64 页（hard 22→46）。金标 jsonl 不动。汉书 bench.json 册键顺序改为按册号排。"
+    "1.5.0（2026-11-30 CV2）：页单改由 testsets/<书>/pages.yaml（1.0.0）生成。各书 bench.json 加 pages_ref、pages_sha，vols.pages 与 splits 由 `python testsets/gen.py bench` 生成、不再手改；两份 bench.next.json（脉经册 1 的 24 页、全唐文 031–058 的 24 页，1.4.0 入库）并进 vols 与 splits.hard 后删除。史記、殿本、汉书、朱楓林集的页单与划分不变；脉经 35→59 页（hard 23→47）、全唐文 40→64 页（hard 22→46）。金标 jsonl 不动。汉书 bench.json 册键顺序改为按册号排。",
+    "1.5.1（2026-12-01 CV2）：脉经册 1 两格类型改正（Q3 小注分类器对比时发现，Q3、Q1 各看图确认）：22:6 第 20 格是列尾並排两小字「陽｜脉」，原标一个大字，改 jiazhu_a＋jiazhu_b（左右对半，紧框按墨重取，u 置空）；63:7 第 10 格小注段尾只有右半「收」，原标 a＋b（b 无墨），删去空的 b。上下沿不变，列加 tag kind_fix_1201，记录 maijing/reviews/kind-fix-1201.json。页单没变，pages_sha 不变。"
   ]
 }
