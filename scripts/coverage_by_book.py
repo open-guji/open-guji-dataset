@@ -84,6 +84,8 @@ STALE = collections.Counter()
 
 def count_items(rel):
     f = os.path.join(ROOT, rel, 'items.jsonl')
+    if not os.path.exists(f):  # 部分分片用 cells.jsonl（如 glyph-match/openset-regress）
+        f = os.path.join(ROOT, rel, 'cells.jsonl')
     c = collections.Counter()
     if not os.path.exists(f):
         return c
