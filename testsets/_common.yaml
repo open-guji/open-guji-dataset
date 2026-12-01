@@ -1,0 +1,4 @@
+# 各书共用的留出设置（CV3 11-30 定：also_exclude 统一放这里，不放各书 volumes.holdout）
+testset_version: 2
+# 另外继续有效的格级／字级留出（训练脚本 --exclude／--exclude-chars）：glyph-match/train_exclude/<书>.cells.txt、<书>.held_chars.txt
+also_exclude: glyph-match/train_exclude
