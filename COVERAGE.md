@@ -13,6 +13,7 @@
 | 2b 字带左右边 | 276 | 30 | 30 | 30 | — | 30 | — |
 | 2c 列端字 | 1,172 | 137 | 248 | 121 | 36 | 63 | — |
 | 2d 字间切分（cut-bench 列） | 333 | 310 | 230 | 523 | 792 | 133 | — |
+| 整页字金标（cut-bench 字，human＋agree） | — | 6,341 | — | 10,347 | 10,394 | — | — |
 | 2d 字间切分（其他） | 15,725 | 144 | 57 | 141 | 246 | 125 | — |
 | 2d 切错正例 | 129 | 502 | 71 | 392 | 189 | 29 | — |
 | 2e 字框压缩 | 1,168 | 188 | 188 | 191 | — | 192 | 130 |
@@ -34,6 +35,7 @@
 - **2b 字带左右边**：`char-segmentation/band-ink`、`char-segmentation/side-rule`
 - **2c 列端字**：`char-segmentation/cut-frame`、`char-segmentation/frame-end-crop`、`char-segmentation/frame-recall/v1`、`char-segmentation/column-end-class`、`char-segmentation/frame-strip`、`char-segmentation/stain-ruler/v1`
 - **2d 字间切分（cut-bench 列）**：`char-segmentation/cut-bench`
+- **整页字金标（cut-bench 字，human＋agree）**：`char-segmentation/cut-bench/*/chars.jsonl`
 - **2d 字间切分（其他）**：`cut-lattice`、`char-segmentation/book-columns/maijing`、`char-segmentation/column-counts`、`char-segmentation/touching-cuts-rev5`、`char-segmentation/column-level`、`char-segmentation/cut-foreign`
 - **2d 切错正例**：`char-segmentation/cut-errors`
 - **2e 字框压缩**：`char-segmentation/shrink-ink`、`char-segmentation/denoise`、`char-segmentation/instances`

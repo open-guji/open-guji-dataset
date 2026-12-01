@@ -29,6 +29,7 @@ STEPS = [
     ('2c 列端字', ['char-segmentation/cut-frame', 'char-segmentation/frame-end-crop', 'char-segmentation/frame-recall/*',
                 'char-segmentation/column-end-class', 'char-segmentation/frame-strip', 'char-segmentation/stain-ruler/*']),
     ('2d 字间切分（cut-bench 列）', ['@cut-bench']),
+    ('整页字金标（cut-bench 字，human＋agree）', ['@cut-bench-chars']),
     ('2d 字间切分（其他）', ['cut-lattice', 'char-segmentation/book-columns/*', 'char-segmentation/column-counts',
                        'char-segmentation/touching-cuts-rev5', 'char-segmentation/column-level', 'char-segmentation/cut-foreign']),
     ('2d 切错正例', ['char-segmentation/cut-errors']),
@@ -117,11 +118,25 @@ def count_cutbench():
     return c
 
 
+def count_cutbench_chars():
+    # cut-bench/<书>/chars.jsonl：逐字金标，主指标只算 src∈{human,agree}
+    c = collections.Counter()
+    for f in glob.glob(os.path.join(ROOT, 'char-segmentation/cut-bench/*/chars.jsonl')):
+        b = CUTBENCH_DIR.get(os.path.basename(os.path.dirname(f)))
+        for line in open(f, encoding='utf-8'):
+            d = json.loads(line)
+            if d.get('src') in ('human', 'agree'):
+                c[b] += 1
+    return c
+
+
 def main():
     rows = []
     for name, pats in STEPS:
         tot = collections.Counter(); shards = []
         for p in pats:
+            if p == '@cut-bench-chars':
+                tot += count_cutbench_chars(); shards.append('char-segmentation/cut-bench/*/chars.jsonl'); continue
             if p == '@cut-bench':
                 tot += count_cutbench(); shards.append('char-segmentation/cut-bench'); continue
             for d in sorted(glob.glob(os.path.join(ROOT, p))):
