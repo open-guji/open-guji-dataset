@@ -1,7 +1,7 @@
 # 史記（文淵閣写本） 的共用测试页表（唯一权威；跨板块接口对齐第六节、第十三节）。改页单只改这里，升 version，再跑 python testsets/gen.py bench && python testsets/gen.py testset。
 book: 史記（文淵閣写本）
 book_id: 988g3f0wsu
-version: 1.0.0
+version: 1.1.0
 # volumes：整册留出。test＝不进训练／校准／调参；tune＝调参用（旧名 dev）；blind＝定稿前才跑；holdout＝另外按页留出的清单
 volumes:
   test:
@@ -16,6 +16,10 @@ volumes:
 # pages：一页一行。tier＝页的来路（random 随机整页／hard 难例／regress 出过错的回归页）；split＝留出用途；gold＝这页有金标的分片；
 #        cut_split: none＝cut-bench 里只冻结、不计 2d 分。pages_sha 只按 vol、page、tier、split 四个字段算。
 pages:
+  - {"vol": "03", "page": 35, "tier": "regress", "split": "test", "added_by": "CV2", "why": "史記夹注段尾单字（Sheldon 12-01 确认 5 列：35:4、76:4、84:3、84:8、96:1），回归用", "page_image_sha256": "309128e31d87a79ad1a99f1fdb472d7bc3309275e05cf3ecfecd1a2d3e576c7e", "gold": ["cut-bench"]}
+  - {"vol": "03", "page": 76, "tier": "regress", "split": "test", "added_by": "CV2", "why": "史記夹注段尾单字（Sheldon 12-01 确认 5 列：35:4、76:4、84:3、84:8、96:1），回归用", "page_image_sha256": "4c19cc5784712fdc0bec483fe1a9fbd0d43601603b6eb884532579c07719f5d5", "gold": ["cut-bench"]}
+  - {"vol": "03", "page": 84, "tier": "regress", "split": "test", "added_by": "CV2", "why": "史記夹注段尾单字（Sheldon 12-01 确认 5 列：35:4、76:4、84:3、84:8、96:1），回归用", "page_image_sha256": "e89fb02ab53511855fb0df6dc6d4ef7c5583055db07607bb3ff182cbb8ad2c14", "gold": ["cut-bench"]}
+  - {"vol": "03", "page": 96, "tier": "regress", "split": "test", "added_by": "CV2", "why": "史記夹注段尾单字（Sheldon 12-01 确认 5 列：35:4、76:4、84:3、84:8、96:1），回归用", "page_image_sha256": "57074ad8e3e8bfe7e8cf2046faa4997d1b2e306c4c22ab82d6600a9b714fb3b0", "gold": ["cut-bench"]}
   - {"vol": "30", "page": 2, "tier": "regress", "split": "test", "added_by": "CV2", "why": "Sheldon 11-30 待审页标的切分错列，现靠钉子修好，回归用", "page_image_sha256": "dc000966940150d41f12881b55de462fda3365d2d030480b71605f0343405f76", "gold": ["shiji-seg-fix-1130"]}
   - {"vol": "37", "page": 25, "tier": "regress", "split": "test", "added_by": "CV2", "why": "Sheldon 11-30 待审页标的切分错列，现靠钉子修好，回归用", "page_image_sha256": "c9b3fe8004315ff685f19d0e53f66e62c91806e65cb0b92a7d37cb07cd7df137", "gold": ["shiji-seg-fix-1130"]}
   - {"vol": "37", "page": 86, "tier": "regress", "split": "test", "added_by": "CV2", "why": "Sheldon 11-30 待审页标的切分错列，现靠钉子修好，回归用", "page_image_sha256": "15eb0c049b706384fc39e2fb3172d3b71a8de40125c084df5280d9e5b857eb34", "gold": ["shiji-seg-fix-1130"]}
