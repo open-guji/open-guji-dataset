@@ -50,8 +50,15 @@ cell_shrink 给的字紧框里，有没有带进**上下邻字的一截笔画**�
 
 框＝各册产物包的 cell_shrink：史記 10 `cv0.7.112-c11-g30-m2-k27-g30`、11 `…-k28-v02fix`、25 `…-k27-g30-a2`，全唐文 050 `cv0.9.4-c80-g-350dd9-k13-qtw050-ms7-a2`、054 `cv0.9.4-c79-g-350dd9-k13-qtw054-ms7`、039 为 12-01 的 main 指针包，朱楓林集册 2 `cv0.9.12-c--g-0854f4-20261128T1042`，脉经册 2 同第二轮，汉书 01 `cv0.10.7-c6-g-e3b0c4-swap-cv0107-wy5`（钉子之前的包）。
 
+## 0.3.1（2026-12-01）：67 格标 stale——按矩形框判的，实际字块已按折线抠过
+cell_shrink 对带折线的格会按折线把缝另一侧（邻字）的墨抹白再出字块（`_apply_seam`），`bbox_page` 只是抠完后的外接矩形；给第三步的是抠过的字块。三轮人审页都是在页图上按矩形框看的，所以带折线的格里「框里有邻字」不等于字块里有。
+
+评测份（tune／blind）里，在 cv dev 无人钉 bench 产物（cut-2e-frame，2026-11-30）上带折线且被抠掉的墨 ≥50px 的 67 格标 `status=stale`（`seam_erased_px`＝抠掉的墨像素，`stale_reason`），其中原 `major=true` 的 25 格（史記 12、全唐文 5、脉经 5、朱楓林集 3）。CV2 照实际字块看过这 25 格：约 8 格仍是大错，3–4 格是折线没抠干净留的残笔，其余小残留或干净。**这批待 Sheldon 按实际字块重看（标注页并排放实际字块）；重看前评测跳过，原标签与框不动。**
+
+没覆盖到的：评测份里现行产物已没有同一个框的格（约 40 格）无从判断是否带折线，照旧；训练份（第三轮）的框来自旧产物包，折线很少，未标。
+
 ## 字段（items.jsonl 一行一格）
-`key`（书:册:页:列:slot[sub]）、`book`、`book_id`、`vol`、`page`、`col`、`slot`、`sub`、`page_sha256`、`img_wh`、`bbox_page`（审时卡上的框）、`label`（bad／ok）、`stratum`（挑进来的理由；第一轮 nb／out／hline／ctl，第二、三轮见各节）、`split`、`score_at_build`（挑样时的 nb、out、hline、hl_rows、ink；第二轮另带 `cellq_m5` 四头分数）、`round`（1／2，最近一次审的轮次）、`major`（true／false／null，见上）、`label_round1`／`stratum_round2`（两轮都审过的格才有）。
+`key`（书:册:页:列:slot[sub]）、`book`、`book_id`、`vol`、`page`、`col`、`slot`、`sub`、`page_sha256`、`img_wh`、`bbox_page`（审时卡上的框）、`label`（bad／ok）、`stratum`（挑进来的理由；第一轮 nb／out／hline／ctl，第二、三轮见各节）、`split`、`score_at_build`（挑样时的 nb、out、hline、hl_rows、ink；第二轮另带 `cellq_m5` 四头分数）、`round`（1／2，最近一次审的轮次）、`major`（true／false／null，见上）、`label_round1`／`stratum_round2`（两轮都审过的格才有）、`status`（缺省＝可用；`stale`＝待按实际字块重看，评测跳过）、`seam_erased_px`、`stale_reason`（0.3.1）。
 
 ## 初步结果（第一轮，cv #2283 缺省阈值）
 | 旗 | 史記 | 全唐文 | 朱楓林集 | 脉经 |
