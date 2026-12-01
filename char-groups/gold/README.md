@@ -111,4 +111,4 @@
 - 来源页：CV4 按 review-artifact 壳自建（`source-vol06-1130/build_page.py`），按机器定字聚类，只看刻形；候选＝殿本 06 册 main 包（`cv0.7.116-c23-g24-m3-rename`）seed_admit 定字或 align_ref 参校字是官／宫／宮的 43 格，加 12 格对照。`cards.jsonl` 是建页时冻结的候选（机器定字、通道、3a 前五、页图 sha、bbox）。
 - 挂不随切分变的键：`u`（字格身份账 feedback/uid，取每页最后一条）、`anchor.page`、`anchor.content_sha`（页图 sha256）、`anchor.bbox`（`raw_page_px@top-right`，x 从页右边量）；`cell_at_cut` 只记当时是哪一格。
 - 局限：宫只有 5 格（成员 <10），按准入下限只作回归门、不报准确率；对照格 `char=其他` 不知道具体是什么字。构建脚本 `scripts/build_cv4_guan_vol06_1130.py`。
-- 同批回归例 `decide-bench/gate-cases/dianben-gold.jsonl`（43 格，category=`gold_char`），接 cv `decide-guards`（`guji bench run decide-guards --book 96mid1ogzk --vol 06`）：放行了就必须等于金标字。06 册现役包（cv0.7.116）判 43/43 过，放错 0。
+- 同批回归例 `decide-bench/gate-cases/dianben-gold.jsonl`（43 格，category=`wrong_admit_gold`），接 cv `decide-guards`（`guji bench run decide-guards --book 96mid1ogzk --vol 06`）：放行了就必须等于金标字。06 册现役包（cv0.7.116）判 43/43 过，放错 0。
