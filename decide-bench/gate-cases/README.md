@@ -21,3 +21,5 @@ channel（事故通道／批次）、human、written、expect（block_or_review�
 
 ## 全唐文新册放行抽查（CV4，2026-11-30）
 `qtw-newvol-audit.jsonl`（`tools/split_qtw_audit.py` 生成，211 行）：qtw-new v0.2.0 的放行抽查。`category=wrong_admit_audit`（199 格，金标＝`human`，不放行或放行字＝金标；含抽查点错经复核机器字对的 4 格）；`category=audit_bad_char`（12 格＝送审点错 9＋终判放行错 3，`written`＝机器错字，要求不放行或放行字≠错字）。`channel`＝抽样时的通道（送审格写「送审(未放行)」，它们不是放行通道）。终判放行错 3 格（031:40:3:16 七→匕、046:83:4:20a 干→千、046:139:3:11 氏→氐）带 `known_exception`，修后移除。decide-guards 读本文件时另出 `channel_audit`（按通道的 抽到／放行对／放行错／送审／Wilson 95% 上限）。
+## 2026-12-01 殿本 `dianben-gold.jsonl`（CV4）
+`gold_char` 类：人确认的金标字（`gold`），不放行不算错，放行就必须＝金标字（宮宫同字）。现有殿本 06 册官宫 43 格（官 38、宫 5），来源见 `char-groups/gold/README.md` 「殿本 06 官宫 guan v2」。读取方式：cv `eval/decide_bench/guards_check.py`（PR 见 cv 仓 `cv4/guard-guan-gold`）。回归例按 u 或格号找格；册名用 11-29 改名后的 `06`。
