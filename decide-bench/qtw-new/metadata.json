@@ -1,6 +1,6 @@
 {
   "name": "decide-bench/qtw-new",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "schema_version": 1,
   "description": "第四步定字全唐文新册（031、046；cv 0.9.4、code 13）小型人裁金标：事件人裁＋包内人裁，按原图框＋页图 sha 锚定",
   "created": "2026-11-30",
@@ -45,5 +45,10 @@
     }
   ],
   "fold_rule": "己已巳、日曰 组内任一字算对（Sheldon 定）",
-  "known_limitation": "评测须关人裁（use_human_verdicts=false），并且不带人裁来源的排除名单；殿本基线里 review:excluded 77 格就是冻结输入带进的人裁排除，不算算法规则。人裁多来自审查队列，易格偏多；只有正文页。"
+  "known_limitation": "评测须关人裁（use_human_verdicts=false），并且不带人裁来源的排除名单；殿本基线里 review:excluded 77 格就是冻结输入带进的人裁排除，不算算法规则。人裁多来自审查队列，易格偏多；只有正文页。",
+  "silver": {
+    "path": "silver/",
+    "cells": 75,
+    "note": "放行格银标抽查，见 silver/README.md；items.jsonl（bench 金标）本版未改"
+  }
 }
