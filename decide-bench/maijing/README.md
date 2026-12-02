@@ -1,4 +1,4 @@
-# decide-bench/maijing：脉经定字测试集（v1.1.0，CV4，2026-12-02）
+# decide-bench/maijing：脉经定字测试集（v1.1.1，CV4，2026-12-02）
 
 量第四步定字收尾（`char_decide`）在《脉经》上的放错字、放行率；`decide`／`decide-gate`／`decide-groups` 三项护栏对脉经缺省用这个集（cv `eval/benches/decide.py` 的 `BOOK_SET`）。只有第 1 册。
 
@@ -13,7 +13,7 @@
 | `dropped.jsonl` | 50 | 剔掉的格与理由 |
 | `wenyi-check-1202.jsonl` | 6 | 己已巳、日曰 6 格的文意核对（依据、上下文、谁判） |
 | `build-stats.json` | — | 生成时逐类计数 |
-| `near-1202/` | 266＋9 | 形近簇快审补标（12-02，Sheldon）：对 266 格、不对 9 格待选字；**不并进 `items.jsonl`**，见该目录 README |
+| `near-1202/` | 274＋1 | 形近簇快审＋组内选字（12-02，Sheldon）：定字 274 格（严格码位）、切分错 1 格不计分；**不并进 `items.jsonl`**，见该目录 README |
 
 ## 锚与跑法
 
@@ -53,5 +53,6 @@
 
 ## 版本
 
+- 1.1.1（2026-12-02）：near-1202 不对 9 格选字收回：8 格定字（刺→剌 6、令→冷、間→閒）并进 near-1202/items.jsonl，1 格切分错进 seg.jsonl 不计分。
 - 1.1.0（2026-12-02）：加 `near-1202/`：形近簇快审 266 格（15 个形近组，8 组补到 30 格）＋不对 9 格待选字；`items.jsonl` 不变。
 - 1.0.0（2026-12-02）：首版，CV4。
