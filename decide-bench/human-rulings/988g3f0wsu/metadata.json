@@ -1,6 +1,6 @@
 {
   "name": "decide-bench/human-rulings/988g3f0wsu",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "schema_version": 1,
   "description": "史記（文淵閣本，988g3f0wsu）全部真人逐格裁定的定字金标：每格一条人裁字，按字格永久编号 u 和原图坐标锚定，不挂格号",
   "created": "2026-11-29",
@@ -12,9 +12,9 @@
   },
   "counts": {
     "items": 11805,
-    "active": 11778,
+    "active": 11777,
     "stale": 22,
-    "superseded": 5
+    "superseded": 6
   },
   "source": "ai-team domain/史記/史記人裁真值表-2026-11-29.tsv（12,221 条人裁事件，同格多事件已合并成 11,805 格）＋ 中心库事件 anchor＋book-text dev b6cc0a5cfc 的 char.json／cord.json",
   "label_origin_values": [
@@ -34,6 +34,12 @@
       "date": "2026-12-02",
       "by": "GM2",
       "note": "5 格用户 12-02 重判，status 改 superseded，新字见 human-review/sj-pick26-1202/v1"
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-12-02",
+      "by": "GM2",
+      "note": "01 u7853 用户改判「部」，status 改 superseded，新字见 human-review/sj-u7853-1202/v1"
     }
   ]
 }
