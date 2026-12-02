@@ -18,7 +18,6 @@
   "coord": "raw_page_px@top-right",
   "scorer": "cv open_guji_cv/eval/cut_bench.py（score：2d；gate：出口闸 cut_gate）",
   "changelog": [
-    "1.7.0（2026-12-02 CV2）：脉经册 1 的 10 列、13 条格线按人审改（金标变化）：脉经借用史記判官挪线后，Sheldon 12-02 人审，cut-2d 里这些 checked 列「翻转变坏」的线都是新线对（旧金标线偏粗；52:3 slot14 一条取 Sheldon 拖的折线）。来源 dataset cut-judge-review 0.1.0（#343）；明细 maijing/reviews/judge-flip-1202.json。线按折线在格角点处取值写成直线边，tight 不动。旧版不动。",
     "1.0.0（2026-11-28 CV2）：从 ai-team domain/CV/A22/cut-bench/gold/ 搬来，内容不改",
     "1.0.1（2026-11-29 CV2）：脉经册号 01→1（统一册号位数），金标文件 01-*.jsonl 改名 1-*.jsonl、bench.json 册键与 source.vol 改 1；格与列内容不变",
     "1.1.0（2026-11-29 CV2）：加汉书 hanshu/（册 26、02 各 15 页，random 10＋hard 5；草稿＝cv dev 3a8afab 切字，Sheldon 11-28 整列抽查 239 列：230 列 checked（checked_level count）、9 列 needs_fix 不计分；26:10、02:2 是卷首页）",
@@ -54,6 +53,7 @@
     "1.6.17（2026-12-01 CV2）：汉书 26 册 75:2 一列格线改正（A21 查出原金标 6 处线穿字、最深约 18px；原线是旧产物银标）：改用 cv dev 5116263＋border_detect.vline_track 关的切法，Sheldon 12-01 cut_check 页逐格核 26 格全对→checked_level cut。字数、类型、tight 不变。记录 hanshu/reviews/line-fix-75-2-1201.json",
     "1.6.18（2026-12-01 CV2，Q1）：汉书 01／02／26 冻结包升钉重冻（cv 0.10.12、crop_fix 开、vline_track 关，GM2 #20505–20507，12 步含 border_detect_gate／cut_gate），索引带逐字段 param_parts；旧索引撤下，金标不变。",
     "1.6.19（2026-12-01 CV2，Q1）：汉书 01／02／26 冻结包第三次重冻（cv 0.10.12，删 stain_fit:false 后书层 db_rev≥1942121，seal_detect stain_fit 开、crop_fix 开、vline_track 关；GM2 #20666–20668，12 步含 border_detect_gate／cut_gate），#308 过渡版作废；金标不变。",
-    "1.6.20（2026-12-02 CV2）：脉经册 2 金标订正 2 处：76:2 删第 20 格（页脚框线碎段，非字格，n 12→11）；22:8 第 5 格 b（「也」）框底 1538.9→1474.5（原框过高吞下一字顶）。依据 MJ pins1202b 钉后看图。"
+    "1.6.20（2026-12-02 CV2）：脉经册 2 金标订正 2 处：76:2 删第 20 格（页脚框线碎段，非字格，n 12→11）；22:8 第 5 格 b（「也」）框底 1538.9→1474.5（原框过高吞下一字顶）。依据 MJ pins1202b 钉后看图。",
+    "1.7.0（2026-12-02 CV2）：脉经册 1 的 10 列、13 条格线按人审改（金标变化）：脉经借用史記判官挪线后，Sheldon 12-02 人审，cut-2d 里这些 checked 列「翻转变坏」的线都是新线对（旧金标线偏粗；52:3 slot14 一条取 Sheldon 拖的折线）。来源 dataset cut-judge-review 0.1.0（#343）；明细 maijing/reviews/judge-flip-1202.json。线按折线在格角点处取值写成直线边，tight 不动。旧版不动。"
   ]
 }
