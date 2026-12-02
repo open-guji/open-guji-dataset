@@ -1,0 +1,10 @@
+# decide-bench/maijing 冻结输入（2026-12-02，CV4）：脉经第 1 册定字测试集。跑分：cv open_guji_cv/eval/decide_bench/run.py --shard <这里>
+# 快照＝第 1 册现行 main 产物包（cv 0.9.11，11-25 切字拆步之后，带 column_band，不用 --warm-cv）；第三步 3b（glyph_near）起重跑到定字收尾（快照早于 3b 步，包里没有 glyph_near；书配置开着 group_flow_near_from_3b，从 align_ref 起跑 3b 通道不生效）。
+# 金标＝decide-bench/book-human/99k3i35yww/vol1-u 里带 u 的人裁（Sheldon），按 u 的身份账框绑到快照格号；见 README。
+from: glyph_near
+to: seed_admit
+eval:
+  use_human_verdicts: false
+books:
+  - {title: 脉经, ws: 99k3i35yww, vol: "1", pack: cv0.9.11-c1-g-577c2a-k2-cover8,
+     digest: 89f9b178fefcb0ed3fde297cc5dbb6df75b9328adff0d7d041da6e3c824adc6a}

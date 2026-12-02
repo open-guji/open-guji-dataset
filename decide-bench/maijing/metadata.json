@@ -1,0 +1,77 @@
+{
+ "name": "decide-bench/maijing",
+ "version": "1.0.0",
+ "schema_version": 1,
+ "description": "第四步定字·脉经第 1 册测试集：从 decide-bench/book-human/99k3i35yww（Sheldon 人裁）冻结，按 u 的身份账框绑到冻结包格号，不新标",
+ "created": "2026-12-02",
+ "status": "可用",
+ "owner": "CV4",
+ "labeler": "Sheldon",
+ "labeled": "2026-11-18 ~ 2026-11-27",
+ "books": {
+  "99k3i35yww": "脉经 第 1 册（vol \"1\"）"
+ },
+ "pack": {
+  "vol": "1",
+  "label": "cv0.9.11-c1-g-577c2a-k2-cover8",
+  "digest": "89f9b178fefcb0ed3fde297cc5dbb6df75b9328adff0d7d041da6e3c824adc6a",
+  "from": "glyph_near",
+  "to": "seed_admit(char_decide)"
+ },
+ "sample_unit": "格（id＝工作区:冻结格号；anchor 带 u、原图框 bbox、页图 sha256）",
+ "counts": {
+  "test_items": 1520,
+  "test_pages": 59,
+  "tune_items": 10,
+  "dropped": 50
+ },
+ "build_stats": {
+  "events-no-u:01旧格号在身份账查不到": 8,
+  "events-no-u:01框绑不上冻结包格": 10,
+  "events-no-u:01非字金标(seg_defect)": 17,
+  "events-no-u:tune": 9,
+  "events-no-u:与已收格重格": 13,
+  "events-no-u:第02册挂不上u": 498,
+  "events-no-u:第03册挂不上u": 569,
+  "events-no-u:第04册挂不上u": 557,
+  "events-no-u:第05册挂不上u": 235,
+  "events-no-u:第06册挂不上u": 168,
+  "events-no-u:重格且字不同·剔": 12,
+  "glyph-human:不收（即本书字形库）": 3515,
+  "vol1-u:test": 1520,
+  "vol1-u:tune": 1,
+  "vol1-u:框绑不上冻结包格": 20,
+  "vol1-u:非字金标(not_a_char)": 1,
+  "vol1-u:非字金标(seg_defect)": 16,
+  "沿用large复核改字": 1
+ },
+ "source": "decide-bench/book-human/99k3i35yww@0.2.4（vol1-u 自 0.1.0 未变）：vol1-u（测试集）、events-no-u 第 01 册（只进 tune）",
+ "build": "scripts/build_cv4_maijing_decide_1202.py",
+ "split": "testsets/maijing/pages.yaml 1.1.0 里第 1 册 split=test 的页（59 页）进 items.jsonl；其余进 tune.jsonl",
+ "random_sample": false,
+ "metrics": [
+  {
+   "name": "wrong_admit",
+   "target": "0",
+   "description": "放行且字错（严格码位之外的异体选形另记 variant_admit）"
+  },
+  {
+   "name": "human_leak",
+   "target": "0"
+  }
+ ],
+ "baseline": {
+  "cv": "dev 2b17f23 + cv4/maijing-decide-set",
+  "date": "2026-12-02",
+  "放对": 1244,
+  "放成异体": 21,
+  "放错字": 2,
+  "拦住·首选对": 206,
+  "拦住·首选错": 47,
+  "缺格": 0,
+  "admit_rate": 0.8336,
+  "review_top1_ok": 0.814,
+  "human_leak": 0,
+  "covered": 0
+ }
+}

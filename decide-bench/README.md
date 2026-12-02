@@ -9,6 +9,7 @@
 | 大型 | [large/](large) | 几册冻结现数据，标注可稍错，定期更新 |
 | 动态 | （不进本仓，脚本 `dyn.py`） | 随时取各册现行 main 包跑，金标沿用 small＋large |
 | 新册 | [qtw-new/](qtw-new) | 全唐文 031、046（cv 0.9.4 新册）的人裁金标，起步 100 格，见其 README |
+| 脉经 | [maijing/](maijing) | 脉经第 1 册测试集 1,520 格（从 book-human 人裁冻结，不新标）；decide／decide-gate／decide-groups 对脉经缺省用它，见其 README |
 
 ## small（v0.2.0，9,422 格）
 
