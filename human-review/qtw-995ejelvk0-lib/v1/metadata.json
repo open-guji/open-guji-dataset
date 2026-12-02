@@ -1,0 +1,16 @@
+{
+ "name": "human-review/qtw-995ejelvk0-lib",
+ "version": "1.0.0",
+ "schema_version": 1,
+ "total_samples": 10763,
+ "sample_unit": "字格",
+ "volumes": 105,
+ "status": {
+  "active": 10288,
+  "stale": 475
+ },
+ "label_origin": "human",
+ "also_in_human_review_v1": 1743,
+ "book_text_char_differs": 457,
+ "build_command": "python scripts/build_qtw_lib_human_gold.py --book-text <book-text> --prev human-review/qtw-995ejelvk0/v1/items.jsonl --out human-review/qtw-995ejelvk0-lib/v1"
+}
