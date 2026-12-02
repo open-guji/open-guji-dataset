@@ -1,0 +1,4563 @@
+{
+ "02:99:4:3a": [
+  {
+   "actor": "user",
+   "batch": "char-review-02",
+   "id": "evt_char-review-02_000105",
+   "kind": "confirm",
+   "payload": {
+    "shape": "泥",
+    "source": "char_review",
+    "v": "confirm"
+   },
+   "reviewer": null,
+   "seq": 105,
+   "source_format": null,
+   "target": {
+    "anchor": null,
+    "book": "02",
+    "col": 4,
+    "key": "02:99:4:3a",
+    "page": 99,
+    "slot": 3,
+    "step": "seed_admit",
+    "unit": "cell"
+   },
+   "ts": "2026-10-30T02:08:00Z"
+  },
+  {
+   "actor": "user",
+   "batch": "char-review-02~u",
+   "id": "evt_char-review-02_000105~u",
+   "kind": "confirm",
+   "payload": {
+    "shape": "泥",
+    "source": "char_review",
+    "v": "confirm"
+   },
+   "reviewer": null,
+   "seq": 105,
+   "source_format": null,
+   "target": {
+    "anchor": {
+     "u": 24703
+    },
+    "book": "02",
+    "col": 4,
+    "key": "02:99:4:3a",
+    "page": 99,
+    "slot": 3,
+    "step": "seed_admit",
+    "unit": "cell"
+   },
+   "ts": "2026-10-30T02:08:00Z"
+  },
+  {
+   "actor": "user",
+   "batch": "GM4-human-1129-sj-a",
+   "id": "evt_GM4-human-1129-sj-a_000053",
+   "kind": "confirm",
+   "payload": {
+    "level": "human",
+    "note": "史記自查：SJ 分类 a 类（人裁带 u/框，同一物理格），人裁字按 u 锚落（CV0 11-29 定）",
+    "shape": "泥",
+    "source": "SJ-史記自查-2026-11-29",
+    "v": "confirm",
+    "by": "sheldon",
+    "channel": "script"
+   },
+   "reviewer": "sheldon",
+   "seq": 53,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "u": 24703
+    },
+    "book": "02",
+    "col": 4,
+    "key": "02:99:4:3a",
+    "page": 99,
+    "slot": 3,
+    "step": "seed_admit",
+    "unit": "cell",
+    "sub": "a"
+   },
+   "ts": "2026-11-29T04:00:00Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-ref2b-1130-02",
+   "id": "evt_SJ-ref2b-1130-02_000002",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-ref2b-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "Sheldon 11-30 同意改写旧人裁：看图确认，两份参校本一致",
+    "overrides": "evt_GM4-human-1129-sj-a_000053",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3d9549439ce4d1da",
+    "shape": "其",
+    "source": "SJ 两参校本核错 5格 1130（002-r2）；意见来源 SJ-ref2b-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-ref2b-1130",
+   "seq": 2,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      687.47,
+      351.39,
+      788.9,
+      466.02
+     ],
+     "cells_sha": {
+      "row_segment": "513368ef587b883399df40820e9c57bfd9a6b606738a4703ba78ed1eac864f45"
+     },
+     "content_sha": "d267f9854affcfe10dd5b7b85302c1cadbf59697",
+     "ctx": [
+      "板置",
+      "泥上"
+     ],
+     "evidence": {
+      "fp": "/////////////v/////6f4LS//////////////////////////////2Eyff///9vADz0////////////////////////////8SwKP/P//48AGc/////////////////////////////dEAAAVeTyUwAUbcCchaf//////////////////7GBUIALCwAANlgCAAEFBgYMXP//////////////////iBAlX0ESAAA6qrYrAAAvVidR6v////////////////+rX5+aqAYAAJn//4gAHdj53+b2///////////////////9//7KHgAAC155KABP//////////////////////////////pXAAAQY3QAAC7/////////////////////////////7mQaAD1xbiAAEdn////////////////////////////3UgMAVF5WWQAQ3P////////////////////////////a2AAAqPj5dABPi////////////////////////////9FEAAFSLrW4AAb3/////////////////////////////uQADyP//9BQAuv7+/v39/v7/////////////////zr07ACtw8P/BAgBieUBsFBROVsng+v////b5vr3/92tJMyY6AABu/c00IiFdAgAAAAAGGgYVlvr/GBoaYP7yRwp2kOYGADj7/73UmMecfXx/fz4PAgAFufcbRjdf/f/r2vj/8goSxv/////R3f///////817RCKu87Saxf///////u1iACj2////zyxm9P////////bx9P////////////iqNwsHoP7///+7HQBZjfn/////////////////////fhQAKpX0///////dFwMGoP///////////////////8pRH2PB+P7///////+WMgKN////////////////////qoWm+/////////////TZW7H////////////////////+/P3////////////////g7f//////////",
+      "fp_of": "char_patch",
+      "fp_size": [
+       32,
+       24
+      ],
+      "key": "p0099",
+      "manifest_fp": "bb7a002fc3a929260d2536af",
+      "params_hash": "c937fc8907e1d791",
+      "sha256": "513368ef587b883399df40820e9c57bfd9a6b606738a4703ba78ed1eac864f45",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       787.24,
+       351.39
+      ],
+      [
+       687.47,
+       351.39
+      ],
+      [
+       689.21,
+       466.02
+      ],
+      [
+       788.9,
+       466.02
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 24703,
+     "v": 1
+    },
+    "book": "02",
+    "col": 4,
+    "key": "02:99:4:3a",
+    "page": 99,
+    "slot": 3,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T09:53:45Z"
+  }
+ ],
+ "02:200:3:4a": [
+  {
+   "actor": "user",
+   "batch": "char-review-sj-r1",
+   "id": "evt_char-review-sj-r1_000755",
+   "kind": "confirm",
+   "payload": {
+    "shape": "人",
+    "source": "char_review",
+    "v": "confirm"
+   },
+   "reviewer": null,
+   "seq": 755,
+   "source_format": null,
+   "target": {
+    "anchor": null,
+    "book": "02",
+    "col": 3,
+    "key": "02:200:3:4a",
+    "page": 200,
+    "slot": 4,
+    "step": "seed_admit",
+    "unit": "cell"
+   },
+   "ts": "2026-10-31T07:57:29Z"
+  },
+  {
+   "actor": "user",
+   "batch": "char-review-sj-r1~u",
+   "id": "evt_char-review-sj-r1_000755~u",
+   "kind": "confirm",
+   "payload": {
+    "shape": "人",
+    "source": "char_review",
+    "v": "confirm"
+   },
+   "reviewer": null,
+   "seq": 755,
+   "source_format": null,
+   "target": {
+    "anchor": {
+     "u": 49964
+    },
+    "book": "02",
+    "col": 3,
+    "key": "02:200:3:4a",
+    "page": 200,
+    "slot": 4,
+    "step": "seed_admit",
+    "unit": "cell"
+   },
+   "ts": "2026-10-31T07:57:29Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-ref2b-1130-02",
+   "id": "evt_SJ-ref2b-1130-02_000001",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-ref2b-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "Sheldon 11-30 同意改写旧人裁：看图确认，两份参校本一致",
+    "overrides": "evt_char-review-sj-r1_000755~u",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3d9549439ce4d1da",
+    "shape": "入",
+    "source": "SJ 两参校本核错 5格 1130（002-r2）；意见来源 SJ-ref2b-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-ref2b-1130",
+   "seq": 1,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      525.56,
+      443.43,
+      631.96,
+      559.89
+     ],
+     "cells_sha": {
+      "row_segment": "c1c261ff32be38718475bfe04a17934fb540bed9bf1f3cf67ec1711f90932301"
+     },
+     "content_sha": "5f980ec31f903f9d9fbdd054b3057a1f256df160",
+     "ctx": [
+      "軍之",
+      "則以"
+     ],
+     "evidence": {
+      "fp": "////////////2Mj8///////////////////////////////////////FEEHc/////////////////////////////////////9oMETXZ////////////////////////////////////+lErAEjY/////////////////////////////////////9AtDCf3/////////////////////////////////////64zArD/////////////////////////////////////wUgAXPv///////////////////////////////////+hLgAOZP///////////////////////////////////FoqAA4c6v////////////////////////////////Z/KhAaOwgir///////////////////////////////uksSUtLgPgB6+v////////////////////////////+FGRrT8/+EAAeF///////////////////////////osUEUtP////FoAAx3/////////////////////////9ESAQXP/////9wqAAh+//////////////////////++bAAHYvz//////tomBCW+/v//////////////////+VQAGYX6/////////9k+Cwqc7////////////////dRtBhOoyf///////////80rAACHyf//////////++2gPAIAi+v9/////////////q0wAA8PYbDe7//////irDULCTvi/////////////////MYgAAADBQ4/qPn//5YtHAIt2v//////////////////55UkAAAAAAAN8Ns3ICoTovH/////////////////////+PS3k3t2ZCTj4JMhYKL9//////////////////////////Tu/fDz0vP0f2Pl//////////////////////////////////////vj9v//////////////////////////////////////",
+      "fp_of": "char_patch",
+      "fp_size": [
+       32,
+       24
+      ],
+      "key": "p0200",
+      "manifest_fp": "0ff5e639f83cd748606f86e4",
+      "params_hash": "c937fc8907e1d791",
+      "sha256": "c1c261ff32be38718475bfe04a17934fb540bed9bf1f3cf67ec1711f90932301",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       631.96,
+       443.43
+      ],
+      [
+       526.24,
+       443.43
+      ],
+      [
+       525.56,
+       559.89
+      ],
+      [
+       631.24,
+       559.89
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 49964,
+     "v": 1
+    },
+    "book": "02",
+    "col": 3,
+    "key": "02:200:3:4a",
+    "page": 200,
+    "slot": 4,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T09:53:45Z"
+  }
+ ],
+ "04:89:5:4": [
+  {
+   "actor": "user",
+   "batch": "L-r2-sheet-04",
+   "id": "evt_L-r2-sheet-04_000010",
+   "kind": "confirm",
+   "payload": {
+    "shape": "傳",
+    "source": "char_review",
+    "v": "confirm"
+   },
+   "reviewer": null,
+   "seq": 10,
+   "source_format": null,
+   "target": {
+    "anchor": null,
+    "book": "04",
+    "col": 5,
+    "key": "04:89:5:4",
+    "page": 89,
+    "slot": 4,
+    "step": "seed_admit",
+    "unit": "cell"
+   },
+   "ts": "2026-11-03T01:40:38Z"
+  },
+  {
+   "actor": "user",
+   "batch": "L-r2-sheet-04~u",
+   "id": "evt_L-r2-sheet-04_000010~u",
+   "kind": "confirm",
+   "payload": {
+    "shape": "傳",
+    "source": "char_review",
+    "v": "confirm"
+   },
+   "reviewer": null,
+   "seq": 10,
+   "source_format": null,
+   "target": {
+    "anchor": {
+     "u": 19418
+    },
+    "book": "04",
+    "col": 5,
+    "key": "04:89:5:4",
+    "page": 89,
+    "slot": 4,
+    "step": "seed_admit",
+    "unit": "cell"
+   },
+   "ts": "2026-11-03T01:40:38Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-ref2-1130-04",
+   "id": "evt_SJ-ref2-1130-04_000001",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-ref2-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "两份参校本（殆知阁、维基文库）一致，看图确认，终稿原字有误",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-f80263e3c3e51967",
+    "shape": "縛",
+    "source": "SJ 两参校本核错 1130（004-r3）；意见来源 SJ-ref2-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-ref2-1130",
+   "seq": 1,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      863.92,
+      460.24,
+      1054.8,
+      579.12
+     ],
+     "cells_sha": {
+      "row_segment": "2ca53babbbe3abc5bca51b800ca34c618287937fdac496e677a35b1874501542"
+     },
+     "content_sha": "6275f2412d7bee29c2fb24e7c07d09c866ea8b21",
+     "ctx": [
+      "殿門",
+      "衞令"
+     ],
+     "evidence": {
+      "fp": "////////////////////ejJg1Pnt5+f6+P/////////////////Ahf7/////pYxZAAAOQRkGBnb6+f//////////////800A5v////+GODkgAgwDh3eN3v////////////////1aACf2/P3/7N7UzjcAABhnSjk2TJ77///////////jggMCsv+Qi+EbBws1PQkEl/bxpw8AA5n/////////nxAACZr8/2Ef8TUAkf2uAABfzPj9PRwFsf////////42AA4Jb7qrDYX/ywQyhj4BAwInxP1KAD3//////////VIDAAAAAABh/P/zHARhegYIgfX/+CMAkP//////////+8mdgTIALOf///9fCubbBwBAYmJHF6Dy///////////////lMgBSwv///5ACGw8AAUpgYGHB////////////////9T0RqSAKqv7/31qslg8Y7////////////////////8FEArn/gQAL6v/////8NCDR6OjfvH9/f39xd5/7///0JQABGh4IAACTvLeJSBoBHQwAAAY+Q0NDQxMAACv///1LDg0AB5m/o3o6NAIKjqPnjBMKJ/j/////6KRKgf///6wjF2bSst7/////VAFp/P/GABoJ5v////////3/8O7//8Fz8/9dG+P////gDgKV//QTAwno//////////82Qej/8SNU+9ccIND///+GBpf//1IABcv//////////38AL/j/TATL/6Il4P////7r/v//Vg4Asf//////////1gUBs/+3Aq///u7///////////+PAACz///////////qEgBB9PCi8////////////9rv/YgOALj///////////8/AHb9////////////////dREuEQ4K5f///////////9+Y7P//////////////////oggJAALC////////////////////////////////////bAUAWfv////////////////////////////////////bCg/V////////////",
+      "fp_of": "char_patch",
+      "fp_size": [
+       32,
+       24
+      ],
+      "key": "p0089",
+      "manifest_fp": "e0ac366357aec075323d3a33",
+      "params_hash": "c937fc8907e1d791",
+      "sha256": "2ca53babbbe3abc5bca51b800ca34c618287937fdac496e677a35b1874501542",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       1054.8,
+       460.24
+      ],
+      [
+       864.59,
+       460.24
+      ],
+      [
+       863.92,
+       579.12
+      ],
+      [
+       1053.48,
+       579.12
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 19418,
+     "v": 1
+    },
+    "book": "04",
+    "col": 5,
+    "key": "04:89:5:4",
+    "page": 89,
+    "slot": 4,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T08:45:10Z"
+  }
+ ],
+ "08:60:3:3": [
+  {
+   "actor": "user",
+   "batch": "L-r2-sheet-08",
+   "id": "evt_L-r2-sheet-08_000009",
+   "kind": "confirm",
+   "payload": {
+    "shape": "翟",
+    "source": "char_review",
+    "v": "confirm"
+   },
+   "reviewer": null,
+   "seq": 9,
+   "source_format": null,
+   "target": {
+    "anchor": null,
+    "book": "08",
+    "col": 3,
+    "key": "08:60:3:3",
+    "page": 60,
+    "slot": 3,
+    "step": "seed_admit",
+    "unit": "cell"
+   },
+   "ts": "2026-11-03T01:40:46Z"
+  },
+  {
+   "actor": "user",
+   "batch": "L-r2-sheet-08~u",
+   "id": "evt_L-r2-sheet-08_000009~u",
+   "kind": "confirm",
+   "payload": {
+    "shape": "翟",
+    "source": "char_review",
+    "v": "confirm"
+   },
+   "reviewer": null,
+   "seq": 9,
+   "source_format": null,
+   "target": {
+    "anchor": {
+     "u": 11797
+    },
+    "book": "08",
+    "col": 3,
+    "key": "08:60:3:3",
+    "page": 60,
+    "slot": 3,
+    "step": "seed_admit",
+    "unit": "cell"
+   },
+   "ts": "2026-11-03T01:40:46Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-ref2-1130-08",
+   "id": "evt_SJ-ref2-1130-08_000002",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-ref2-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "两份参校本（殆知阁、维基文库）一致，看图确认，终稿原字有误",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-6cf6567971c4cdfc",
+    "shape": "弦",
+    "source": "SJ 两参校本核错 1130（008-r2）；意见来源 SJ-ref2-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-ref2-1130",
+   "seq": 2,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      495.0,
+      340.21,
+      682.89,
+      459.15
+     ],
+     "cells_sha": {
+      "row_segment": "01a36ff802d0a135f8ad83ce728cfa0f6e1183f83846cbff439c9ead406b5d58"
+     },
+     "content_sha": "3a5194e0c9a08ab62f5933d34bc1c55fdd154a13",
+     "ctx": [
+      "五十",
+      "瑟悲"
+     ],
+     "evidence": {
+      "fp": "////////////////////mJ224///////////////////////8vTvqVs7kf7///5nDgAbr/7//////////////////+gwMioAAAAJ9f/////cGwAD6P/+9vCsxcWZ6v///////rE8CwAAAF7//////+hIDwBFWSYXDwAAAAAi+v////////3sQAUEs3ihroM1HgQKCy01OoPKyrlNKlT9//////////5HAmjlbBcFCydLFASl+/////////v5+///////////tAUAjf//+tHg//9KBFD//////////////////+VlZGQlABC+////////1QkJY85keKf9////////////9RgGD0eQ3v////////ddAAjJ1Q8AAmn////////////XCxCr///////////nRAAWtv7/Xw0Aev///////////4sAB9T////////+jBYBAHTMz/dCF2f7///////////7MABO/P///////94IABYDAgABKgAc4f///////////9cYD9LWtLS9/v///X5LS2iBgUINAZv////////////9XAAMJBAAAAXj///////////4TwBB+////////////78AAA1lpUAMAeL//////////oEBOtr/////////////7jJqz///ag0d9v////////xzBDby/////fHsvK6uUM////////+dEEX+//////70jgJH3NCmh3tNEwoFAAAAaP///////5YLj//////8WgEAACYaAAALPz9KQQwCABbA////////WQDZ/////64CAB0iN4jAxNL/////5smk8P///IPk+ugLDfD/////qk2v+v/////////////////////7PAM8TwBv///////////////////////////////////qMQ0AEeX///////////////////////////////////+mAA2U//////////////////////////////////////V8sv//////////////////////////////////",
+      "fp_of": "char_patch",
+      "fp_size": [
+       32,
+       24
+      ],
+      "key": "p0060",
+      "manifest_fp": "eba306cd08a6c02649991287",
+      "params_hash": "c937fc8907e1d791",
+      "sha256": "01a36ff802d0a135f8ad83ce728cfa0f6e1183f83846cbff439c9ead406b5d58",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       682.89,
+       340.21
+      ],
+      [
+       496.15,
+       340.21
+      ],
+      [
+       495.0,
+       459.15
+      ],
+      [
+       681.77,
+       459.15
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 11797,
+     "v": 1
+    },
+    "book": "08",
+    "col": 3,
+    "key": "08:60:3:3",
+    "page": 60,
+    "slot": 3,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T08:53:52Z"
+  }
+ ],
+ "25:114:8:20": [
+  {
+   "actor": "model",
+   "batch": "r62-ctx2b",
+   "id": "evt_r62-ctx2b_025001",
+   "kind": "confirm",
+   "payload": {
+    "note": "两轮四路文意盲读一致high（±10，跨列接上下文）选曰（机器四）：綺里季夏黄公上乃大驚□吾求公數嵗公辟逃我今",
+    "pending_reason": "unknown",
+    "shape": "曰",
+    "source": "文意两路 r62 双轮",
+    "v": "confirm"
+   },
+   "reviewer": null,
+   "seq": 25001,
+   "source_format": null,
+   "target": {
+    "anchor": {
+     "bbox": [
+      1500.66,
+      2303.65,
+      1695.86,
+      2418.05
+     ],
+     "cells_sha": {
+      "row_segment": "2f7da796a8c7c4f16bead2891749c6841da5237c6f12dd303b876a97ce772972"
+     },
+     "evidence": {
+      "key": "p0114",
+      "manifest_fp": "42ce342e6c812a18bb7557dc",
+      "params_hash": "83aa731e661410d4",
+      "sha256": "2f7da796a8c7c4f16bead2891749c6841da5237c6f12dd303b876a97ce772972",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       1695.46,
+       2303.65
+      ],
+      [
+       1500.66,
+       2303.65
+      ],
+      [
+       1501.21,
+       2418.05
+      ],
+      [
+       1695.86,
+       2418.05
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "v": 1
+    },
+    "book": "25",
+    "col": 8,
+    "key": "25:114:8:20",
+    "page": 114,
+    "slot": 20,
+    "step": "seed_admit",
+    "unit": "cell"
+   },
+   "ts": "2026-11-14T09:47:38Z"
+  },
+  {
+   "actor": "user",
+   "batch": "H-v03-sj-1117",
+   "id": "evt_H-v03-sj-1117_000017",
+   "kind": "confirm",
+   "payload": {
+    "source": "v01_low3_card",
+    "unk": "无法识别",
+    "v": "figure",
+    "via": "char_card"
+   },
+   "reviewer": "Sheldon",
+   "seq": 17,
+   "source_format": null,
+   "target": {
+    "anchor": {
+     "bbox": [
+      1500.66,
+      2303.65,
+      1695.86,
+      2418.05
+     ],
+     "cells_sha": {
+      "row_segment": "2f7da796a8c7c4f16bead2891749c6841da5237c6f12dd303b876a97ce772972"
+     },
+     "ctx": [
+      "大驚",
+      "吾"
+     ],
+     "quad": [
+      [
+       1695.46,
+       2303.65
+      ],
+      [
+       1500.66,
+       2303.65
+      ],
+      [
+       1501.21,
+       2418.05
+      ],
+      [
+       1695.86,
+       2418.05
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "v": 1
+    },
+    "book": "25",
+    "col": 8,
+    "key": "25:114:8:20",
+    "page": 114,
+    "slot": 20,
+    "step": "seed_admit",
+    "unit": "cell"
+   },
+   "ts": "2026-11-17T08:09:29Z"
+  },
+  {
+   "actor": "user",
+   "batch": "H-v03-sj-1117~u",
+   "id": "evt_H-v03-sj-1117_000017~u",
+   "kind": "confirm",
+   "payload": {
+    "source": "v01_low3_card",
+    "unk": "无法识别",
+    "v": "figure",
+    "via": "char_card"
+   },
+   "reviewer": "Sheldon",
+   "seq": 17,
+   "source_format": null,
+   "target": {
+    "anchor": {
+     "bbox": [
+      1500.66,
+      2303.65,
+      1695.86,
+      2418.05
+     ],
+     "cells_sha": {
+      "row_segment": "2f7da796a8c7c4f16bead2891749c6841da5237c6f12dd303b876a97ce772972"
+     },
+     "ctx": [
+      "大驚",
+      "吾"
+     ],
+     "quad": [
+      [
+       1695.46,
+       2303.65
+      ],
+      [
+       1500.66,
+       2303.65
+      ],
+      [
+       1501.21,
+       2418.05
+      ],
+      [
+       1695.86,
+       2418.05
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 20032,
+     "v": 1
+    },
+    "book": "25",
+    "col": 8,
+    "key": "25:114:8:20",
+    "page": 114,
+    "slot": 20,
+    "step": "seed_admit",
+    "unit": "cell"
+   },
+   "ts": "2026-11-17T08:09:29Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-ref2b-1130-25",
+   "id": "evt_SJ-ref2b-1130-25_000001",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-ref2b-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "Sheldon 11-30 同意改写旧人裁：看图确认，两份参校本一致",
+    "overrides": "evt_H-v03-sj-1117_000017~u",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-887e91d173a508fa",
+    "shape": "曰",
+    "source": "SJ 两参校本核错 5格 1130（025-r2）；意见来源 SJ-ref2b-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-ref2b-1130",
+   "seq": 1,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      1500.66,
+      2303.65,
+      1695.86,
+      2418.05
+     ],
+     "cells_sha": {
+      "row_segment": "d60c5e6eede0a9bef30cf87cd837780c0cafe607e6760005625633372e658c1b"
+     },
+     "content_sha": "0b53e05b9f14292eb33c994923f4055d3219da91",
+     "ctx": [
+      "大驚",
+      "吾"
+     ],
+     "evidence": {
+      "fp": "5PX/////////////////////////////7YNxcYDh+////////////////////////////////746AQAo4v7//////////////////////////PHx8dtUBgALYLz////////////////////////////aGw4OCwAAMsX8///////////////////////////////SJgsTTq30///////////////////////////////////y7vH///////////////////////////////////////////////////////////////////////////////////////////////////////////////////77+/v7+/v7962goLfVx/7//////////fr68cHAs4BNPRgYGBgYGRkXCAUDAAkKPcf+///00Yg9AAAAB0MXV1hrhJqUkbCqxsj3/9qELAAAAF3a/9cLAACfwarZ/uv////////////////////aDQAAAFn8/+kbADv8//////////////////////////49AAAABLX//VsAAPP//////9zPm8TP2///////////+TQAAAAK0///fQAAYXyNax8bDwAAAAAHrv/////////iAQAAAFj+///RCQAJPSYSFxMvIwAFGR/P/////////6wBAAAAp////+gUADf8/vb49vv77vD4+P//////////MwAAAB3v/////2AANvv///////////////////////kpAAAAa/3/////nQA1+v/////////////////////vhwAAAAvU//////9WACPs/efl5dGKlpCEg4eIre316j8FAAAAev3/////9CsAACwwBwAAAB0UIA4JBQsBEigJAAAAAGL6///////9uZmRiYyWwMDA5OP37+TW63wCAAAAABqr9f///////////////////////////////o8FFGRa6f//////////////////////////////////+8Tx////////////",
+      "fp_of": "char_patch",
+      "fp_size": [
+       32,
+       24
+      ],
+      "key": "p0114",
+      "manifest_fp": "4fb2929de9904897653ec4b4",
+      "params_hash": "d74f1524dd51e079",
+      "sha256": "d60c5e6eede0a9bef30cf87cd837780c0cafe607e6760005625633372e658c1b",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       1695.46,
+       2303.65
+      ],
+      [
+       1500.66,
+       2303.65
+      ],
+      [
+       1501.21,
+       2418.05
+      ],
+      [
+       1695.86,
+       2418.05
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 20032,
+     "v": 1
+    },
+    "book": "25",
+    "col": 8,
+    "key": "25:114:8:20",
+    "page": 114,
+    "slot": 20,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T10:02:51Z"
+  }
+ ],
+ "20:115:7:11": [
+  {
+   "actor": "user",
+   "batch": "H-cold-sj-1115b",
+   "id": "evt_H-cold-sj-1115b_000003",
+   "kind": "confirm",
+   "payload": {
+    "shape": "𦊅",
+    "source": "cold_start_char_card",
+    "v": "confirm",
+    "via": "char_card"
+   },
+   "reviewer": "Sheldon",
+   "seq": 3,
+   "source_format": null,
+   "target": {
+    "anchor": {
+     "bbox": [
+      1291.29,
+      1278.62,
+      1480.35,
+      1378.61
+     ],
+     "cells_sha": {
+      "row_segment": "a992b4145d7eb8003fb3f98e19818709f634664c8a952f3d0f6f11dd80bb83e6"
+     },
+     "ctx": [
+      "以立",
+      "為鄭"
+     ],
+     "evidence": {
+      "key": "p0115",
+      "manifest_fp": "9e62088e773df9d9b9a7dfc6",
+      "params_hash": "df59c63441915c70",
+      "sha256": "a992b4145d7eb8003fb3f98e19818709f634664c8a952f3d0f6f11dd80bb83e6",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       1479.32,
+       1278.62
+      ],
+      [
+       1291.29,
+       1278.62
+      ],
+      [
+       1292.27,
+       1378.61
+      ],
+      [
+       1480.35,
+       1378.61
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "v": 1
+    },
+    "book": "20",
+    "col": 7,
+    "key": "20:115:7:11",
+    "page": 115,
+    "slot": 11,
+    "step": "seed_admit",
+    "unit": "cell"
+   },
+   "ts": "2026-11-15T07:39:10Z"
+  },
+  {
+   "actor": "user",
+   "batch": "H-cold-sj-1115b~u",
+   "id": "evt_H-cold-sj-1115b_000003~u",
+   "kind": "confirm",
+   "payload": {
+    "shape": "𦊅",
+    "source": "cold_start_char_card",
+    "v": "confirm",
+    "via": "char_card"
+   },
+   "reviewer": "Sheldon",
+   "seq": 3,
+   "source_format": null,
+   "target": {
+    "anchor": {
+     "bbox": [
+      1291.29,
+      1278.62,
+      1480.35,
+      1378.61
+     ],
+     "cells_sha": {
+      "row_segment": "a992b4145d7eb8003fb3f98e19818709f634664c8a952f3d0f6f11dd80bb83e6"
+     },
+     "ctx": [
+      "以立",
+      "為鄭"
+     ],
+     "evidence": {
+      "key": "p0115",
+      "manifest_fp": "9e62088e773df9d9b9a7dfc6",
+      "params_hash": "df59c63441915c70",
+      "sha256": "a992b4145d7eb8003fb3f98e19818709f634664c8a952f3d0f6f11dd80bb83e6",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       1479.32,
+       1278.62
+      ],
+      [
+       1291.29,
+       1278.62
+      ],
+      [
+       1292.27,
+       1378.61
+      ],
+      [
+       1480.35,
+       1378.61
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 21937,
+     "v": 1
+    },
+    "book": "20",
+    "col": 7,
+    "key": "20:115:7:11",
+    "page": 115,
+    "slot": 11,
+    "step": "seed_admit",
+    "unit": "cell"
+   },
+   "ts": "2026-11-15T07:39:10Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-ref2b-1130-20",
+   "id": "evt_SJ-ref2b-1130-20_000001",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-ref2b-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "Sheldon 11-30 同意改写旧人裁：看图确认，两份参校本一致",
+    "overrides": "evt_H-cold-sj-1115b_000003~u",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-532455a77e5150f2",
+    "shape": "突",
+    "source": "SJ 两参校本核错 5格 1130（020-r2）；意见来源 SJ-ref2b-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-ref2b-1130",
+   "seq": 1,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      1291.29,
+      1278.62,
+      1480.35,
+      1378.61
+     ],
+     "cells_sha": {
+      "row_segment": "e93b9edf03fc2ef2994332cd69aa4a85e342e85d9b9ccb42f7a3e7acd2017a9c"
+     },
+     "content_sha": "88ea98216f96e2cef03114db0ad6c0695303dcbc",
+     "ctx": [
+      "以立",
+      "為鄭"
+     ],
+     "evidence": {
+      "fp": "////9P/////////////////////////ur6H///////////9wpPz////IV3Hf8ODIpW9OISEhIRwBAT3Q/////////2UJea2rhCMAAAkZBgQCAAlAJhpNDgAAEBu7////////SgAAABQbFAsAEABbyycAjfz49v6KAAADAGH///////8+AACO3/TyfwAEAIf/XgHa/////34DCwBE3v///////0EABdX///tCAAAOyP+MACvF0cabHYXgvez/////////QwAo+v//4AAABN///6oaAAEEAACE//////////////UKAFf//7ojAAACgd3//9lgEwAJU+P/////////////tQAAlv/lDRlXvQoAN/3////v5uv/qBl0/P////////+dAACc/+Z+2f7/GgAu/P//+OHh4fLCKAJU5v///////8wRKO////////8dAB7NrX1CBgYGVfnWCAFt/////////+fq6+vxwMfjuw8AAAYAAAAGAAA09f4qAGb//////////3gNDSwEBAsEAAACTI6jw9PFxe///4oMhv//////////sXtQGnh7e0MAABvq/////////////sn6//////////////7v/v//jQAAADnN//////////////////////////////////tUAAhXARHB///////////////////////////////+vAkBqPqnGBh+7v///////////////////////////7AFAHb7//+lAwBEt+T/////////////////////8u2pFwCB9v////yHBwACN6n7/////////////////+1IJgMANOv///////zQOQAAAkCvvPL8//////vwuXx8NQABK6Lj///////////tVB8AAAACHm6Z8P3/yykTBwcRLIvy////////////////8FsCAAAAAAERPc7/8uzb2+75////////////////////9GAeBRICBAQg3v////////////////////////////////Lp7bHY1+7/",
+      "fp_of": "char_patch",
+      "fp_size": [
+       32,
+       24
+      ],
+      "key": "p0115",
+      "manifest_fp": "b3717e6a4dc99decf0a8ee00",
+      "params_hash": "2628a47bab81c350",
+      "sha256": "e93b9edf03fc2ef2994332cd69aa4a85e342e85d9b9ccb42f7a3e7acd2017a9c",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       1479.32,
+       1278.62
+      ],
+      [
+       1291.29,
+       1278.62
+      ],
+      [
+       1292.27,
+       1378.61
+      ],
+      [
+       1480.35,
+       1378.61
+      ]
+     ],
+     "source": "live",
+     "source_rev": 2,
+     "space": "raw_page_px@top-right",
+     "u": 21937,
+     "v": 1
+    },
+    "book": "20",
+    "col": 7,
+    "key": "20:115:7:11",
+    "page": 115,
+    "slot": 11,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T09:59:52Z"
+  }
+ ],
+ "05:40:8:17": [
+  {
+   "actor": "user",
+   "batch": "H-cold-sj-1115q",
+   "id": "evt_H-cold-sj-1115q_000011",
+   "kind": "confirm",
+   "payload": {
+    "shape": "王",
+    "source": "cold_start_char_card",
+    "v": "confirm",
+    "via": "char_grid"
+   },
+   "reviewer": "Sheldon",
+   "seq": 11,
+   "source_format": null,
+   "target": {
+    "anchor": {
+     "bbox": [
+      1497.0,
+      1978.48,
+      1688.64,
+      2090.74
+     ],
+     "cells_sha": {
+      "row_segment": "d2ed064b6cd7fed8d740f0e9fb7d17a34dd5dd40b624261c15dfd6730eb24a49"
+     },
+     "ctx": [
+      "足下",
+      "斗一"
+     ],
+     "evidence": {
+      "key": "p0040",
+      "manifest_fp": "85c112c964c15fe4970f9a8c",
+      "params_hash": "05c0fdd2c4454835",
+      "sha256": "d2ed064b6cd7fed8d740f0e9fb7d17a34dd5dd40b624261c15dfd6730eb24a49",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       1688.46,
+       1978.48
+      ],
+      [
+       1497.0,
+       1978.48
+      ],
+      [
+       1497.36,
+       2090.74
+      ],
+      [
+       1688.64,
+       2090.74
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "v": 1
+    },
+    "book": "05",
+    "col": 8,
+    "key": "05:40:8:17",
+    "page": 40,
+    "slot": 17,
+    "step": "seed_admit",
+    "unit": "cell"
+   },
+   "ts": "2026-11-15T07:39:10Z"
+  },
+  {
+   "actor": "user",
+   "batch": "H-cold-sj-1115q~u",
+   "id": "evt_H-cold-sj-1115q_000011~u",
+   "kind": "confirm",
+   "payload": {
+    "shape": "王",
+    "source": "cold_start_char_card",
+    "v": "confirm",
+    "via": "char_grid"
+   },
+   "reviewer": "Sheldon",
+   "seq": 11,
+   "source_format": null,
+   "target": {
+    "anchor": {
+     "bbox": [
+      1497.0,
+      1978.48,
+      1688.64,
+      2090.74
+     ],
+     "cells_sha": {
+      "row_segment": "d2ed064b6cd7fed8d740f0e9fb7d17a34dd5dd40b624261c15dfd6730eb24a49"
+     },
+     "ctx": [
+      "足下",
+      "斗一"
+     ],
+     "evidence": {
+      "key": "p0040",
+      "manifest_fp": "85c112c964c15fe4970f9a8c",
+      "params_hash": "05c0fdd2c4454835",
+      "sha256": "d2ed064b6cd7fed8d740f0e9fb7d17a34dd5dd40b624261c15dfd6730eb24a49",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       1688.46,
+       1978.48
+      ],
+      [
+       1497.0,
+       1978.48
+      ],
+      [
+       1497.36,
+       2090.74
+      ],
+      [
+       1688.64,
+       2090.74
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 8399,
+     "v": 1
+    },
+    "book": "05",
+    "col": 8,
+    "key": "05:40:8:17",
+    "page": 40,
+    "slot": 17,
+    "step": "seed_admit",
+    "unit": "cell"
+   },
+   "ts": "2026-11-15T07:39:10Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-ref2b-1130-05",
+   "id": "evt_SJ-ref2b-1130-05_000001",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-ref2b-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "Sheldon 11-30 同意改写旧人裁：看图确认，两份参校本一致",
+    "overrides": "evt_H-cold-sj-1115q_000011~u",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-62ace7751d4c7eef",
+    "shape": "玉",
+    "source": "SJ 两参校本核错 5格 1130（005-r2）；意见来源 SJ-ref2b-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-ref2b-1130",
+   "seq": 1,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      1497.0,
+      1978.48,
+      1688.64,
+      2090.74
+     ],
+     "cells_sha": {
+      "row_segment": "127dafd4ef314f3fdd0979dc478a52a149d90130a64ca7f7885395b5309ddc01"
+     },
+     "content_sha": "057b96489296004bcf08092665436f85e46fec91",
+     "ctx": [
+      "足下",
+      "斗一"
+     ],
+     "evidence": {
+      "fp": "///////////////////////////8tsDH///////////////////////////////uyKawnVkCBAqo///////////////////////////YgyMGAAAAAAAAAC////////////////////+SPT09PRkOCgAADCiIVHtLmf///////////////////8AjAQAAFpKqEwxM8/76//n///////////////////////WVgoLL/vgZBF3/////////////////////////////////////+RkLdv/////////////////////////////////////6FwCR//////////////////////////////////////oXAIn/////////////////////////////////////+BYAdfXU6v///////////////////////////////uKoAgAxSA0c7/////////////////////////6Nrp5wIAEAAAAAAAjm/////////////////////////UAAAAABAQAANni2tv//////////////////////////4ZNqkMKIAACm////////fZ3w+v///////////////////fz//9kAALf///////8hBB+S////////////////////////tgcC4v///////+pEADn+//////////////////////+jCRHx//////////a6ov///////////////////////6MANP//////////////////////////////////////jhBW9vGthIJxcZGCQTKQ6/////////////////7ivG4HACE8EAYAAAAAAAAAAAAr0///////9u3dpYRmIg0CAk1thiRNarqAybFVTTIiAACdt3t7m4tOEgoBAC9HUH++///93//////////8+dJHK+rFQgAAAAVBWLe59fr+//////////////////////3p///5uXukzvL/////////////////////////////////",
+      "fp_of": "char_patch",
+      "fp_size": [
+       32,
+       24
+      ],
+      "key": "p0040",
+      "manifest_fp": "22c5a80a77c6a8c72f58c60c",
+      "params_hash": "c937fc8907e1d791",
+      "sha256": "127dafd4ef314f3fdd0979dc478a52a149d90130a64ca7f7885395b5309ddc01",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       1688.46,
+       1978.48
+      ],
+      [
+       1497.0,
+       1978.48
+      ],
+      [
+       1497.36,
+       2090.74
+      ],
+      [
+       1688.64,
+       2090.74
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 8399,
+     "v": 1
+    },
+    "book": "05",
+    "col": 8,
+    "key": "05:40:8:17",
+    "page": 40,
+    "slot": 17,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T09:56:58Z"
+  }
+ ],
+ "21:76:7:4a": [
+  {
+   "actor": "user",
+   "batch": "SJ-unrec-1130-21",
+   "id": "evt_SJ-unrec-1130-21_000001",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-unrec-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "Sheldon 11-30：缺字格难定字，暂标认不出的字",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3f5a88451c90a406",
+    "source": "SJ 缺字暂标认不出 1130（021-r2）；意见来源 SJ-unrec-1130",
+    "unk": "殆知阁缺字，待识",
+    "v": "figure",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-unrec-1130",
+   "seq": 1,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      1340.05,
+      470.79,
+      1452.48,
+      587.37
+     ],
+     "cells_sha": {
+      "row_segment": "8b156396ab774fa0644b5f6e1842e27bd15ce77be3f5e1083d0080e65e31d9ae"
+     },
+     "ctx": [
+      "本作",
+      "字□"
+     ],
+     "evidence": {
+      "key": "p0076",
+      "manifest_fp": "b91af2cc252d22105ff6a912",
+      "params_hash": "9014b9266fde6ffa",
+      "sha256": "8b156396ab774fa0644b5f6e1842e27bd15ce77be3f5e1083d0080e65e31d9ae",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       1452.48,
+       470.79
+      ],
+      [
+       1340.22,
+       470.79
+      ],
+      [
+       1340.05,
+       587.37
+      ],
+      [
+       1452.34,
+       587.37
+      ]
+     ],
+     "source": "live",
+     "source_rev": 2,
+     "space": "raw_page_px@top-right",
+     "u": 14993,
+     "v": 1
+    },
+    "book": "21",
+    "col": 7,
+    "key": "21:76:7:4a",
+    "page": 76,
+    "slot": 4,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T00:18:30Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-wiki-1130-21",
+   "id": "evt_SJ-wiki-1130-21_000001",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-wiki-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "殆知阁缺字：对照维基文库史記三家註同位字，并看图",
+    "overrides": "evt_SJ-unrec-1130-21_000001",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-88bc71f90d56b2f2",
+    "shape": "傊",
+    "source": "SJ 维基文库三家註对照 1130（021-r2）；意见来源 SJ-wiki-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-wiki-1130",
+   "seq": 1,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      1340.05,
+      470.79,
+      1452.48,
+      587.37
+     ],
+     "cells_sha": {
+      "row_segment": "8b156396ab774fa0644b5f6e1842e27bd15ce77be3f5e1083d0080e65e31d9ae"
+     },
+     "ctx": [
+      "本作",
+      "字□"
+     ],
+     "evidence": {
+      "key": "p0076",
+      "manifest_fp": "b91af2cc252d22105ff6a912",
+      "params_hash": "9014b9266fde6ffa",
+      "sha256": "8b156396ab774fa0644b5f6e1842e27bd15ce77be3f5e1083d0080e65e31d9ae",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       1452.48,
+       470.79
+      ],
+      [
+       1340.22,
+       470.79
+      ],
+      [
+       1340.05,
+       587.37
+      ],
+      [
+       1452.34,
+       587.37
+      ]
+     ],
+     "source": "live",
+     "source_rev": 2,
+     "space": "raw_page_px@top-right",
+     "u": 14993,
+     "v": 1
+    },
+    "book": "21",
+    "col": 7,
+    "key": "21:76:7:4a",
+    "page": 76,
+    "slot": 4,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T05:41:13Z"
+  }
+ ],
+ "21:76:7:6a": [
+  {
+   "actor": "user",
+   "batch": "SJ-unrec-1130-21",
+   "id": "evt_SJ-unrec-1130-21_000002",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-unrec-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "Sheldon 11-30：缺字格难定字，暂标认不出的字",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3f5a88451c90a406",
+    "source": "SJ 缺字暂标认不出 1130（021-r2）；意见来源 SJ-unrec-1130",
+    "unk": "殆知阁缺字，待识",
+    "v": "figure",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-unrec-1130",
+   "seq": 2,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      1339.71,
+      707.01,
+      1454.18,
+      823.71
+     ],
+     "cells_sha": {
+      "row_segment": "8b156396ab774fa0644b5f6e1842e27bd15ce77be3f5e1083d0080e65e31d9ae"
+     },
+     "ctx": [
+      "□字",
+      "當作"
+     ],
+     "evidence": {
+      "key": "p0076",
+      "manifest_fp": "b91af2cc252d22105ff6a912",
+      "params_hash": "9014b9266fde6ffa",
+      "sha256": "8b156396ab774fa0644b5f6e1842e27bd15ce77be3f5e1083d0080e65e31d9ae",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       1454.18,
+       707.01
+      ],
+      [
+       1339.88,
+       707.01
+      ],
+      [
+       1339.71,
+       823.71
+      ],
+      [
+       1454.04,
+       823.71
+      ]
+     ],
+     "source": "live",
+     "source_rev": 2,
+     "space": "raw_page_px@top-right",
+     "u": 14995,
+     "v": 1
+    },
+    "book": "21",
+    "col": 7,
+    "key": "21:76:7:6a",
+    "page": 76,
+    "slot": 6,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T00:18:30Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-wiki-1130-21",
+   "id": "evt_SJ-wiki-1130-21_000002",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-wiki-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "殆知阁缺字：对照维基文库史記三家註同位字，并看图",
+    "overrides": "evt_SJ-unrec-1130-21_000002",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-88bc71f90d56b2f2",
+    "shape": "傊",
+    "source": "SJ 维基文库三家註对照 1130（021-r2）；意见来源 SJ-wiki-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-wiki-1130",
+   "seq": 2,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      1339.71,
+      707.01,
+      1454.18,
+      823.71
+     ],
+     "cells_sha": {
+      "row_segment": "8b156396ab774fa0644b5f6e1842e27bd15ce77be3f5e1083d0080e65e31d9ae"
+     },
+     "ctx": [
+      "□字",
+      "當作"
+     ],
+     "evidence": {
+      "key": "p0076",
+      "manifest_fp": "b91af2cc252d22105ff6a912",
+      "params_hash": "9014b9266fde6ffa",
+      "sha256": "8b156396ab774fa0644b5f6e1842e27bd15ce77be3f5e1083d0080e65e31d9ae",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       1454.18,
+       707.01
+      ],
+      [
+       1339.88,
+       707.01
+      ],
+      [
+       1339.71,
+       823.71
+      ],
+      [
+       1454.04,
+       823.71
+      ]
+     ],
+     "source": "live",
+     "source_rev": 2,
+     "space": "raw_page_px@top-right",
+     "u": 14995,
+     "v": 1
+    },
+    "book": "21",
+    "col": 7,
+    "key": "21:76:7:6a",
+    "page": 76,
+    "slot": 6,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T05:41:13Z"
+  }
+ ],
+ "22:83:7:9a": [
+  {
+   "actor": "user",
+   "batch": "SJ-unrec-1130-22",
+   "id": "evt_SJ-unrec-1130-22_000002",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-unrec-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "Sheldon 11-30：缺字格难定字，暂标认不出的字",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-c0009b1d7a4ef9e2",
+    "source": "SJ 缺字暂标认不出 1130（022-r3）；意见来源 SJ-unrec-1130",
+    "unk": "殆知阁缺字，待识",
+    "v": "figure",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-unrec-1130",
+   "seq": 2,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      1301.94,
+      1033.64,
+      1398.55,
+      1150.36
+     ],
+     "cells_sha": {
+      "row_segment": "de9ae3b755f9ba19a5215a227348caa241c3bc911850c4eb4d432e10ee5538d3"
+     },
+     "content_sha": "25db3b3bd670f2f90b7fc57798bb7f02ab837ebd",
+     "ctx": [
+      "亦作",
+      "同音"
+     ],
+     "evidence": {
+      "fp": "///////////////9zf////////////////////////////////Pb79uTVkkb1///////////////////////////////swobFgAFCw3G///////8rMLe///////////////////0slKGncbn5/n//////8oFADf9///////////////////89uTQz3E7vf///////FsAbv7//////////////7asmSZFGQAHAAAy////////cwB+/Ous6v7////////7TQAACUxtbrpNABj///////92AGqaFgYbvv/////////VCgCC/v///V4Ajv/////850EAG6EWAAW8//////////gcAGjx8KCSBinl/////7AUAB3H/EEALfT//////////DsAAyQuAAUpx///////8ncBU/vBEg27///////////8HAB8vpGNpvP/////////ewTH/2EAUv3///////////9BAKn5xnDx29ra8v////8+CZ3yOgB9////////+VqFjwsABzkBABkLAQAYjvn/1AoKARgCAKz////////UAwAoLwAALygAJbx6GQAGWfCvFLZnOwAIwv////////81ANTxHhjZcwBd///lEQABVUpU+/+/CBXp/////////5oB3eccACgDCCPz//cXAAAADtH//+URKO//////////vQGPxYFNAQCa0f7/+BoAAACM/f//5hMi7P/////////RCXD+/9oKALX////4HAAAO/X////oFBDf//////////9ZHuv/3AsDuf///+ISAAC3//////hDAX3//////////3cA0f/fDijx/9vGfgAAFef//////64GNN71/P3/////wFng//ttkP//fwAAAARp/v//////+ZUUDx5kvur///////////z+///XHAAANfn//////////sU2CAAJEMH///////////////+vFSjJ//////////////xuHQQArv////////////////3e8P////////////////jwwbTn",
+      "fp_of": "char_patch",
+      "fp_size": [
+       32,
+       24
+      ],
+      "key": "p0083",
+      "manifest_fp": "c002e92b0ef851cbebb16069",
+      "params_hash": "03fb67b6847df8ca",
+      "sha256": "de9ae3b755f9ba19a5215a227348caa241c3bc911850c4eb4d432e10ee5538d3",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       1397.35,
+       1033.64
+      ],
+      [
+       1301.94,
+       1033.64
+      ],
+      [
+       1303.09,
+       1150.36
+      ],
+      [
+       1398.55,
+       1150.36
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 17072,
+     "v": 1
+    },
+    "book": "22",
+    "col": 7,
+    "key": "22:83:7:9a",
+    "page": 83,
+    "slot": 9,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T00:20:59Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-wiki-1130-22",
+   "id": "evt_SJ-wiki-1130-22_000001",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-wiki-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "殆知阁缺字：对照维基文库史記三家註同位字，并看图",
+    "overrides": "evt_SJ-unrec-1130-22_000002",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-c539a60a26261348",
+    "shape": "䰛",
+    "source": "SJ 维基文库三家註对照 1130（022-r3）；意见来源 SJ-wiki-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-wiki-1130",
+   "seq": 1,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      1301.94,
+      1033.64,
+      1398.55,
+      1150.36
+     ],
+     "cells_sha": {
+      "row_segment": "de9ae3b755f9ba19a5215a227348caa241c3bc911850c4eb4d432e10ee5538d3"
+     },
+     "content_sha": "25db3b3bd670f2f90b7fc57798bb7f02ab837ebd",
+     "ctx": [
+      "亦作",
+      "同音"
+     ],
+     "evidence": {
+      "fp": "///////////////9zf////////////////////////////////Pb79uTVkkb1///////////////////////////////swobFgAFCw3G///////8rMLe///////////////////0slKGncbn5/n//////8oFADf9///////////////////89uTQz3E7vf///////FsAbv7//////////////7asmSZFGQAHAAAy////////cwB+/Ous6v7////////7TQAACUxtbrpNABj///////92AGqaFgYbvv/////////VCgCC/v///V4Ajv/////850EAG6EWAAW8//////////gcAGjx8KCSBinl/////7AUAB3H/EEALfT//////////DsAAyQuAAUpx///////8ncBU/vBEg27///////////8HAB8vpGNpvP/////////ewTH/2EAUv3///////////9BAKn5xnDx29ra8v////8+CZ3yOgB9////////+VqFjwsABzkBABkLAQAYjvn/1AoKARgCAKz////////UAwAoLwAALygAJbx6GQAGWfCvFLZnOwAIwv////////81ANTxHhjZcwBd///lEQABVUpU+/+/CBXp/////////5oB3eccACgDCCPz//cXAAAADtH//+URKO//////////vQGPxYFNAQCa0f7/+BoAAACM/f//5hMi7P/////////RCXD+/9oKALX////4HAAAO/X////oFBDf//////////9ZHuv/3AsDuf///+ISAAC3//////hDAX3//////////3cA0f/fDijx/9vGfgAAFef//////64GNN71/P3/////wFng//ttkP//fwAAAARp/v//////+ZUUDx5kvur///////////z+///XHAAANfn//////////sU2CAAJEMH///////////////+vFSjJ//////////////xuHQQArv////////////////3e8P////////////////jwwbTn",
+      "fp_of": "char_patch",
+      "fp_size": [
+       32,
+       24
+      ],
+      "key": "p0083",
+      "manifest_fp": "c002e92b0ef851cbebb16069",
+      "params_hash": "03fb67b6847df8ca",
+      "sha256": "de9ae3b755f9ba19a5215a227348caa241c3bc911850c4eb4d432e10ee5538d3",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       1397.35,
+       1033.64
+      ],
+      [
+       1301.94,
+       1033.64
+      ],
+      [
+       1303.09,
+       1150.36
+      ],
+      [
+       1398.55,
+       1150.36
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 17072,
+     "v": 1
+    },
+    "book": "22",
+    "col": 7,
+    "key": "22:83:7:9a",
+    "page": 83,
+    "slot": 9,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T05:44:06Z"
+  }
+ ],
+ "24:13:1:12b": [
+  {
+   "actor": "user",
+   "batch": "SJ-unrec-1130-24",
+   "id": "evt_SJ-unrec-1130-24_000001",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-unrec-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "Sheldon 11-30：缺字格难定字，暂标认不出的字",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-a1b41555967293fc",
+    "source": "SJ 缺字暂标认不出 1130（024-r3）；意见来源 SJ-unrec-1130",
+    "unk": "殆知阁缺字，待识",
+    "v": "figure",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-unrec-1130",
+   "seq": 1,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      182.68,
+      1379.93,
+      273.94,
+      1500.24
+     ],
+     "cells_sha": {
+      "row_segment": "675ce61e4fc8a995cae615679e96d4dc59a3d578a203816795807688f85eb604"
+     },
+     "content_sha": "ed6973b5016cb0938d46cdbf4fb87e23187f561c",
+     "ctx": [
+      "國之",
+      "邑青"
+     ],
+     "evidence": {
+      "fp": "////+Klzc3rd//3Y8f/////////////////////////////bFgAAAFX8ZQMi2f3/5/7//////////////////////8QMAAAAU/+aAAACHTYOZfv////////////////////QIQAAAAAvUCEAABZAVm3m///////////99vb3/v//szUADwAooqatngAARmiS+/////////+vj1cEAQ1q6MYJXNzxOF25tVYZAAEFI276//uRcFIVGhE0NQEAABXZ78b4/94KPWRkiXMAAg444v//1xAAE4zY//97AAAe1v/////7owCKtJCfLAAADDXa////hAAu9v//2x4BPcz///////IkAIN1a7AsAAA7lMX////SDS32//I5AFP0////////xAkGreSuoREAAAAAAkj5/98QLPXvUABA+f////////92AAACBBY2cHqRcHBwnvz/4BIq9c4AADOy/v///////1cANfT9/v7//vCqqLn8///qKCn0/7Q2BQGO////////cQAdjtj/m3RhLgYBAKP//+QaPff///hAAD/w///OdOrws1oDAv92AGD9/2YAgv//4hQ39v///YMBAp7//8IFxf//+hcBulEAy///kQBa+v/jFSXz////3wgAXP7/whbd///9cWN5ooX6//+TAH7//+QWJfPmXz42AAAP7P/CH+///////////////40Ar///5RdG9/R1PwAAAEf6/8In///////////////jKhrr///mGCHy///1ezRiyP//wgzP//////////ColDQASP///+cYOvb////////////ETvb/////////zGIHAArA////6Bk79v////////////37/////////////osfVPX////ZFUv5/////////////////////////////////////9gWhf//////////////////////////////////////pAXK///////////////////////////////////////YLtf/////////////",
+      "fp_of": "char_patch",
+      "fp_size": [
+       32,
+       24
+      ],
+      "key": "p0013",
+      "manifest_fp": "2b39454dbfb7c72e8fff845e",
+      "params_hash": "ae2c46bf09a0de35",
+      "sha256": "675ce61e4fc8a995cae615679e96d4dc59a3d578a203816795807688f85eb604",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       273.35,
+       1379.93
+      ],
+      [
+       182.68,
+       1379.93
+      ],
+      [
+       183.13,
+       1500.24
+      ],
+      [
+       273.94,
+       1500.24
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 2046,
+     "v": 1
+    },
+    "book": "24",
+    "col": 1,
+    "key": "24:13:1:12b",
+    "page": 13,
+    "slot": 12,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T00:26:01Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-wiki-1130-24",
+   "id": "evt_SJ-wiki-1130-24_000001",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-wiki-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "殆知阁缺字：对照维基文库史記三家註同位字，并看图",
+    "overrides": "evt_SJ-unrec-1130-24_000001",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3ae38f611ae93ae7",
+    "shape": "酅",
+    "source": "SJ 维基文库三家註对照 1130（024-r3）；意见来源 SJ-wiki-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-wiki-1130",
+   "seq": 1,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      182.68,
+      1379.93,
+      273.94,
+      1500.24
+     ],
+     "cells_sha": {
+      "row_segment": "675ce61e4fc8a995cae615679e96d4dc59a3d578a203816795807688f85eb604"
+     },
+     "content_sha": "ed6973b5016cb0938d46cdbf4fb87e23187f561c",
+     "ctx": [
+      "國之",
+      "邑青"
+     ],
+     "evidence": {
+      "fp": "////+Klzc3rd//3Y8f/////////////////////////////bFgAAAFX8ZQMi2f3/5/7//////////////////////8QMAAAAU/+aAAACHTYOZfv////////////////////QIQAAAAAvUCEAABZAVm3m///////////99vb3/v//szUADwAooqatngAARmiS+/////////+vj1cEAQ1q6MYJXNzxOF25tVYZAAEFI276//uRcFIVGhE0NQEAABXZ78b4/94KPWRkiXMAAg444v//1xAAE4zY//97AAAe1v/////7owCKtJCfLAAADDXa////hAAu9v//2x4BPcz///////IkAIN1a7AsAAA7lMX////SDS32//I5AFP0////////xAkGreSuoREAAAAAAkj5/98QLPXvUABA+f////////92AAACBBY2cHqRcHBwnvz/4BIq9c4AADOy/v///////1cANfT9/v7//vCqqLn8///qKCn0/7Q2BQGO////////cQAdjtj/m3RhLgYBAKP//+QaPff///hAAD/w///OdOrws1oDAv92AGD9/2YAgv//4hQ39v///YMBAp7//8IFxf//+hcBulEAy///kQBa+v/jFSXz////3wgAXP7/whbd///9cWN5ooX6//+TAH7//+QWJfPmXz42AAAP7P/CH+///////////////40Ar///5RdG9/R1PwAAAEf6/8In///////////////jKhrr///mGCHy///1ezRiyP//wgzP//////////ColDQASP///+cYOvb////////////ETvb/////////zGIHAArA////6Bk79v////////////37/////////////osfVPX////ZFUv5/////////////////////////////////////9gWhf//////////////////////////////////////pAXK///////////////////////////////////////YLtf/////////////",
+      "fp_of": "char_patch",
+      "fp_size": [
+       32,
+       24
+      ],
+      "key": "p0013",
+      "manifest_fp": "2b39454dbfb7c72e8fff845e",
+      "params_hash": "ae2c46bf09a0de35",
+      "sha256": "675ce61e4fc8a995cae615679e96d4dc59a3d578a203816795807688f85eb604",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       273.35,
+       1379.93
+      ],
+      [
+       182.68,
+       1379.93
+      ],
+      [
+       183.13,
+       1500.24
+      ],
+      [
+       273.94,
+       1500.24
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 2046,
+     "v": 1
+    },
+    "book": "24",
+    "col": 1,
+    "key": "24:13:1:12b",
+    "page": 13,
+    "slot": 12,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T05:47:04Z"
+  }
+ ],
+ "25:61:3:4": [
+  {
+   "actor": "user",
+   "batch": "SJ-unrec-1130-25",
+   "id": "evt_SJ-unrec-1130-25_000001",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-unrec-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "Sheldon 11-30：缺字格难定字，暂标认不出的字",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-d60c95d7e15ee144",
+    "source": "SJ 缺字暂标认不出 1130（025-r2）；意见来源 SJ-unrec-1130",
+    "unk": "殆知阁缺字，待识",
+    "v": "figure",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-unrec-1130",
+   "seq": 1,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      471.74,
+      462.24,
+      655.55,
+      595.51
+     ],
+     "cells_sha": {
+      "row_segment": "3101690ac1ab3b4f5c9987ec6bebdd771e26998198d4b695c38147b8d43da3b9"
+     },
+     "ctx": [
+      "字作",
+      "今皆"
+     ],
+     "evidence": {
+      "key": "p0061",
+      "manifest_fp": "f75c0a3d2a02eb1eabae051f",
+      "params_hash": "d74f1524dd51e079",
+      "sha256": "3101690ac1ab3b4f5c9987ec6bebdd771e26998198d4b695c38147b8d43da3b9",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       654.0,
+       462.24
+      ],
+      [
+       471.74,
+       462.24
+      ],
+      [
+       472.99,
+       595.51
+      ],
+      [
+       655.55,
+       595.51
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 9924,
+     "v": 1
+    },
+    "book": "25",
+    "col": 3,
+    "key": "25:61:3:4",
+    "page": 61,
+    "slot": 4,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T00:28:36Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-wiki-1130-25",
+   "id": "evt_SJ-wiki-1130-25_000001",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-wiki-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "殆知阁缺字：对照维基文库史記三家註同位字，并看图",
+    "overrides": "evt_SJ-unrec-1130-25_000001",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-2ddcf32647ab5168",
+    "shape": "䣜",
+    "source": "SJ 维基文库三家註对照 1130（025-r2）；意见来源 SJ-wiki-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-wiki-1130",
+   "seq": 1,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      471.74,
+      462.24,
+      655.55,
+      595.51
+     ],
+     "cells_sha": {
+      "row_segment": "3101690ac1ab3b4f5c9987ec6bebdd771e26998198d4b695c38147b8d43da3b9"
+     },
+     "ctx": [
+      "字作",
+      "今皆"
+     ],
+     "evidence": {
+      "key": "p0061",
+      "manifest_fp": "f75c0a3d2a02eb1eabae051f",
+      "params_hash": "d74f1524dd51e079",
+      "sha256": "3101690ac1ab3b4f5c9987ec6bebdd771e26998198d4b695c38147b8d43da3b9",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       654.0,
+       462.24
+      ],
+      [
+       471.74,
+       462.24
+      ],
+      [
+       472.99,
+       595.51
+      ],
+      [
+       655.55,
+       595.51
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 9924,
+     "v": 1
+    },
+    "book": "25",
+    "col": 3,
+    "key": "25:61:3:4",
+    "page": 61,
+    "slot": 4,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T05:50:06Z"
+  }
+ ],
+ "28:93:3:14": [
+  {
+   "actor": "user",
+   "batch": "SJ-unrec-1130-28",
+   "id": "evt_SJ-unrec-1130-28_000002",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-unrec-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "Sheldon 11-30：缺字格难定字，暂标认不出的字",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-a19ae5a174ba9805",
+    "source": "SJ 缺字暂标认不出 1130（028-r2）；意见来源 SJ-unrec-1130",
+    "unk": "殆知阁缺字，待识",
+    "v": "figure",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-unrec-1130",
+   "seq": 2,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      479.4,
+      1639.81,
+      667.48,
+      1783.6
+     ],
+     "cells_sha": {
+      "row_segment": "870d7c8cfd155465f1f6e1eb0bd12aadfe403c35fa9f1467a39e3509abbcb0d0"
+     },
+     "ctx": [
+      "以塞",
+      "阨適"
+     ],
+     "evidence": {
+      "key": "p0093",
+      "manifest_fp": "bc4f452fd6e7704ea92dc826",
+      "params_hash": "c70b665f5f0c6eed",
+      "sha256": "870d7c8cfd155465f1f6e1eb0bd12aadfe403c35fa9f1467a39e3509abbcb0d0",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       667.34,
+       1639.81
+      ],
+      [
+       479.4,
+       1639.81
+      ],
+      [
+       479.61,
+       1783.6
+      ],
+      [
+       667.48,
+       1783.6
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 19003,
+     "v": 1
+    },
+    "book": "28",
+    "col": 3,
+    "key": "28:93:3:14",
+    "page": 93,
+    "slot": 14,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T00:36:01Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-wiki-1130-28",
+   "id": "evt_SJ-wiki-1130-28_000001",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-wiki-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "殆知阁缺字：对照维基文库史記三家註同位字，并看图",
+    "overrides": "evt_SJ-unrec-1130-28_000002",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-8865d9314be2327d",
+    "shape": "鄳",
+    "source": "SJ 维基文库三家註对照 1130（028-r2）；意见来源 SJ-wiki-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-wiki-1130",
+   "seq": 1,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      479.4,
+      1639.81,
+      667.48,
+      1783.6
+     ],
+     "cells_sha": {
+      "row_segment": "870d7c8cfd155465f1f6e1eb0bd12aadfe403c35fa9f1467a39e3509abbcb0d0"
+     },
+     "ctx": [
+      "以塞",
+      "阨適"
+     ],
+     "evidence": {
+      "key": "p0093",
+      "manifest_fp": "bc4f452fd6e7704ea92dc826",
+      "params_hash": "c70b665f5f0c6eed",
+      "sha256": "870d7c8cfd155465f1f6e1eb0bd12aadfe403c35fa9f1467a39e3509abbcb0d0",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       667.34,
+       1639.81
+      ],
+      [
+       479.4,
+       1639.81
+      ],
+      [
+       479.61,
+       1783.6
+      ],
+      [
+       667.48,
+       1783.6
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 19003,
+     "v": 1
+    },
+    "book": "28",
+    "col": 3,
+    "key": "28:93:3:14",
+    "page": 93,
+    "slot": 14,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T05:53:06Z"
+  }
+ ],
+ "40:97:5:2b": [
+  {
+   "actor": "user",
+   "batch": "H-v03-sj-1117",
+   "id": "evt_H-v03-sj-1117_000026",
+   "kind": "confirm",
+   "payload": {
+    "source": "v01_low3_card",
+    "unk": "无法识别",
+    "v": "figure",
+    "via": "char_card"
+   },
+   "reviewer": "Sheldon",
+   "seq": 26,
+   "source_format": null,
+   "target": {
+    "anchor": {
+     "bbox": [
+      940.25,
+      223.23,
+      1035.9,
+      337.64
+     ],
+     "cells_sha": {
+      "row_segment": "8f05e41b45212ec2eb09d17259d2579e974dfcad67e3105cb7c4b4639ce4a5b2"
+     },
+     "ctx": [
+      "曰奮",
+      "自樂"
+     ],
+     "quad": [
+      [
+       1035.9,
+       223.23
+      ],
+      [
+       941.16,
+       223.23
+      ],
+      [
+       940.25,
+       337.64
+      ],
+      [
+       1035.12,
+       337.64
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "v": 1
+    },
+    "book": "40",
+    "col": 5,
+    "key": "40:97:5:2b",
+    "page": 97,
+    "slot": 2,
+    "step": "seed_admit",
+    "unit": "cell"
+   },
+   "ts": "2026-11-17T08:09:29Z"
+  },
+  {
+   "actor": "user",
+   "batch": "H-v03-sj-1117~u",
+   "id": "evt_H-v03-sj-1117_000026~u",
+   "kind": "confirm",
+   "payload": {
+    "source": "v01_low3_card",
+    "unk": "无法识别",
+    "v": "figure",
+    "via": "char_card"
+   },
+   "reviewer": "Sheldon",
+   "seq": 26,
+   "source_format": null,
+   "target": {
+    "anchor": {
+     "bbox": [
+      940.25,
+      223.23,
+      1035.9,
+      337.64
+     ],
+     "cells_sha": {
+      "row_segment": "8f05e41b45212ec2eb09d17259d2579e974dfcad67e3105cb7c4b4639ce4a5b2"
+     },
+     "ctx": [
+      "曰奮",
+      "自樂"
+     ],
+     "quad": [
+      [
+       1035.9,
+       223.23
+      ],
+      [
+       941.16,
+       223.23
+      ],
+      [
+       940.25,
+       337.64
+      ],
+      [
+       1035.12,
+       337.64
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 18700,
+     "v": 1
+    },
+    "book": "40",
+    "col": 5,
+    "key": "40:97:5:2b",
+    "page": 97,
+    "slot": 2,
+    "step": "seed_admit",
+    "unit": "cell"
+   },
+   "ts": "2026-11-17T08:09:29Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-ref2-1130-40",
+   "id": "evt_SJ-ref2-1130-40_000001",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-ref2-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "两份参校本（殆知阁、维基文库）一致，看图确认，终稿原字有误",
+    "overrides": "evt_H-v03-sj-1117_000026~u",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-2e85c35c8bf4333f",
+    "shape": "迅",
+    "source": "SJ 两参校本核错 1130（040-r2）；意见来源 SJ-ref2-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-ref2-1130",
+   "seq": 1,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      940.25,
+      223.23,
+      1035.9,
+      337.64
+     ],
+     "cells_sha": {
+      "row_segment": "38699cde23e5cdfb1f0dfa6ff318f103ab84059c1072821aaae8c1711aca88a5"
+     },
+     "content_sha": "e1ff4b20371a8c6be68807854b19e089261e9d13",
+     "ctx": [
+      "曰奮",
+      "自樂"
+     ],
+     "evidence": {
+      "fp": "///////////////////jq7ve////////////////////////////////////gD0AATfn///////////////////////////ynbzR/7kHAAAAAH7//////////////////7xubm6i/9gKAAdK2pMqAAA94P/////////////////3OQAAAF3//loAAADg/0gAANX///////////////////9oBAAAbf//kQAAAOL/RgAJ3f////////////////////qdd3fa///bAAAA5P9EADr7/////////////////////////////9AAAADc/0IAPPz///////////////////////7v+v/8XAAAAI3/QAA9/P///////////////////fO/jxSh//gqAAAAUv9bAD/8///////////////////FDgMAAGj//3YAABuy/10AQP3//////////////////6QDAAAAav//dwAcvf//lgAu9v///9TZ/////////////fPznQBs//91AGL////LAQDN///7GAax///////////////hGBro/GAAef////55AAxxwooIACby//////////////YpALfzIgK+/////7coAAQRAQAABL7//////////////n4AufIgHPb//////vF3CAAAAAAr7P///////////+PXdBTF7G/H//////////7XyXosn+P///////////+sFg8IAQckFWTL3/D///////////j+/////////////7IabsZeNEIAAAgNKF9R4+Pj5///9f//9OPj4+Pj4/P/9ub7//v36LEtAAAAAAEMDAwVaGpRWlVQDAwMDAwMlP///////////uiupBsQDgAAAAAAAAAAAAAAAAAADBOu///////////////+7+7aaQsEAAAAAAAAAAAGC1Ha7v3////////////////////+65g6DwUAAAMDNsjr9P///////////////////////////vbP5ZWVv831////////",
+      "fp_of": "char_patch",
+      "fp_size": [
+       32,
+       24
+      ],
+      "key": "p0097",
+      "manifest_fp": "a1623a0c2281548a4ccbe5d9",
+      "params_hash": "8884212ba2aed334",
+      "sha256": "38699cde23e5cdfb1f0dfa6ff318f103ab84059c1072821aaae8c1711aca88a5",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       1035.9,
+       223.23
+      ],
+      [
+       941.16,
+       223.23
+      ],
+      [
+       940.25,
+       337.64
+      ],
+      [
+       1035.12,
+       337.64
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 18700,
+     "v": 1
+    },
+    "book": "40",
+    "col": 5,
+    "key": "40:97:5:2b",
+    "page": 97,
+    "slot": 2,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T09:17:03Z"
+  }
+ ],
+ "31:88:5:14b": [
+  {
+   "actor": "user",
+   "batch": "SJ-unrec-1130-31",
+   "id": "evt_SJ-unrec-1130-31_000001",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-unrec-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "Sheldon 11-30：缺字格难定字，暂标认不出的字",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-dbc078c71ba8ab83",
+    "source": "SJ 缺字暂标认不出 1130（031-r2）；意见来源 SJ-unrec-1130",
+    "unk": "殆知阁缺字，待识",
+    "v": "figure",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-unrec-1130",
+   "seq": 1,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      1007.24,
+      1610.48,
+      1101.46,
+      1723.46
+     ],
+     "cells_sha": {
+      "row_segment": "bb346a8379f6bf3ed8d65d2d4556350212d8aad5294f8354ea3926560e80df25"
+     },
+     "content_sha": "f1ba390f57bc229c0fa26bd514f12ca6fd5651bd",
+     "ctx": [
+      "古作",
+      "案倚"
+     ],
+     "evidence": {
+      "fp": "/////////ZyL9//////////////////////////////////////3Jw7M//////////////////////////////////////6KC5Hp6fT/////////9Ovp8P///////////////////6YFAw4Qif///p9AQEAoEg5a////////////////////tw5MVXvv///pNBgQAAM+cKf///////////////////98FN/Wndj///719NgZDcP/////////////////77j6+UINQx4AJOH//////WYAY//////////////////HD0eOQW/KhQQKyf/oR83/bgBB/////////////////+AVV9Ge2//fEjX1/+ETf/hNACienp7F////////////tQdzbAATq98Sgf//3BKA3RYAO0onQKn////////////REHTnd1Hf3xKD/9xCBsDYEwi5/+D//////////////9MRdf/r5//ZEIT/gwM18NoTAqv/////////////////pwN1/v7w2n4BM8XSvO3/4xYb5v/////////////////JEBs2JBwbJCIUBQiE//+HAASx/////////////+57RCMxV3Nzmae+5u87AHH//kEAAHz/////////////7S0AnfW4wv99AgBz/z4Akf+8DhsORv/////////////tLQCZ/ykb6uUVA5r/PQLV7S8x2i5H//////////////9JAGb/YQRVVw6p9vo3PvirAJv5KVH////////zwP3//0gAZ/+KCkp/nP3/jASY0yBK68oHkv///////6oNz/7/SABy//Lk8/////5sAqStOO3/+ShJ////////pwAr5v+nS9P////////Bdg8n7f77////KxG8/f////+hAAGn///2/v///////8QSC4n///////+oJxJVhVVTUx8AA6///////////////+Dh9f/////////6Vg8GAAAAAQ6A9v/////////////////////////////06siysrK15fv/",
+      "fp_of": "char_patch",
+      "fp_size": [
+       32,
+       24
+      ],
+      "key": "p0088",
+      "manifest_fp": "a11268b821247308bddd04c8",
+      "params_hash": "1b2fd26202bacfd9",
+      "sha256": "bb346a8379f6bf3ed8d65d2d4556350212d8aad5294f8354ea3926560e80df25",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       1101.46,
+       1610.48
+      ],
+      [
+       1007.46,
+       1610.48
+      ],
+      [
+       1007.24,
+       1723.46
+      ],
+      [
+       1101.24,
+       1723.46
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 17488,
+     "v": 1
+    },
+    "book": "31",
+    "col": 5,
+    "key": "31:88:5:14b",
+    "page": 88,
+    "slot": 14,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T00:38:30Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-wiki-1130-31",
+   "id": "evt_SJ-wiki-1130-31_000001",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-wiki-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "殆知阁缺字：对照维基文库史記三家註同位字，并看图",
+    "overrides": "evt_SJ-unrec-1130-31_000001",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-a7814d6f46492bfa",
+    "shape": "旤",
+    "source": "SJ 维基文库三家註对照 1130（031-r2）；意见来源 SJ-wiki-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-wiki-1130",
+   "seq": 1,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      1007.24,
+      1610.48,
+      1101.46,
+      1723.46
+     ],
+     "cells_sha": {
+      "row_segment": "bb346a8379f6bf3ed8d65d2d4556350212d8aad5294f8354ea3926560e80df25"
+     },
+     "content_sha": "f1ba390f57bc229c0fa26bd514f12ca6fd5651bd",
+     "ctx": [
+      "古作",
+      "案倚"
+     ],
+     "evidence": {
+      "fp": "/////////ZyL9//////////////////////////////////////3Jw7M//////////////////////////////////////6KC5Hp6fT/////////9Ovp8P///////////////////6YFAw4Qif///p9AQEAoEg5a////////////////////tw5MVXvv///pNBgQAAM+cKf///////////////////98FN/Wndj///719NgZDcP/////////////////77j6+UINQx4AJOH//////WYAY//////////////////HD0eOQW/KhQQKyf/oR83/bgBB/////////////////+AVV9Ge2//fEjX1/+ETf/hNACienp7F////////////tQdzbAATq98Sgf//3BKA3RYAO0onQKn////////////REHTnd1Hf3xKD/9xCBsDYEwi5/+D//////////////9MRdf/r5//ZEIT/gwM18NoTAqv/////////////////pwN1/v7w2n4BM8XSvO3/4xYb5v/////////////////JEBs2JBwbJCIUBQiE//+HAASx/////////////+57RCMxV3Nzmae+5u87AHH//kEAAHz/////////////7S0AnfW4wv99AgBz/z4Akf+8DhsORv/////////////tLQCZ/ykb6uUVA5r/PQLV7S8x2i5H//////////////9JAGb/YQRVVw6p9vo3PvirAJv5KVH////////zwP3//0gAZ/+KCkp/nP3/jASY0yBK68oHkv///////6oNz/7/SABy//Lk8/////5sAqStOO3/+ShJ////////pwAr5v+nS9P////////Bdg8n7f77////KxG8/f////+hAAGn///2/v///////8QSC4n///////+oJxJVhVVTUx8AA6///////////////+Dh9f/////////6Vg8GAAAAAQ6A9v/////////////////////////////06siysrK15fv/",
+      "fp_of": "char_patch",
+      "fp_size": [
+       32,
+       24
+      ],
+      "key": "p0088",
+      "manifest_fp": "a11268b821247308bddd04c8",
+      "params_hash": "1b2fd26202bacfd9",
+      "sha256": "bb346a8379f6bf3ed8d65d2d4556350212d8aad5294f8354ea3926560e80df25",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       1101.46,
+       1610.48
+      ],
+      [
+       1007.46,
+       1610.48
+      ],
+      [
+       1007.24,
+       1723.46
+      ],
+      [
+       1101.24,
+       1723.46
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 17488,
+     "v": 1
+    },
+    "book": "31",
+    "col": 5,
+    "key": "31:88:5:14b",
+    "page": 88,
+    "slot": 14,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T05:56:01Z"
+  }
+ ],
+ "38:49:1:19b": [
+  {
+   "actor": "user",
+   "batch": "SJ-unrec-1130-38",
+   "id": "evt_SJ-unrec-1130-38_000002",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-unrec-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "Sheldon 11-30：缺字格难定字，暂标认不出的字",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3478c3210ddc75a2",
+    "source": "SJ 缺字暂标认不出 1130（038-r3）；意见来源 SJ-unrec-1130",
+    "unk": "殆知阁缺字，待识",
+    "v": "figure",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-unrec-1130",
+   "seq": 2,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      147.79,
+      2203.48,
+      245.26,
+      2327.45
+     ],
+     "cells_sha": {
+      "row_segment": "1d75fc3a32a82c8b57b02552c29433ad8d367c8b0535887554420ff25fec8e53"
+     },
+     "ctx": [
+      "也泌",
+      "相楔"
+     ],
+     "evidence": {
+      "key": "p0049",
+      "manifest_fp": "276e9dfdc5ab90e2ef41cdce",
+      "params_hash": "1333736e7f628743",
+      "sha256": "1d75fc3a32a82c8b57b02552c29433ad8d367c8b0535887554420ff25fec8e53",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       245.25,
+       2203.48
+      ],
+      [
+       147.79,
+       2203.48
+      ],
+      [
+       148.02,
+       2327.45
+      ],
+      [
+       245.26,
+       2327.45
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 10547,
+     "v": 1
+    },
+    "book": "38",
+    "col": 1,
+    "key": "38:49:1:19b",
+    "page": 49,
+    "slot": 19,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T00:49:01Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-wiki-1130-38",
+   "id": "evt_SJ-wiki-1130-38_000001",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-wiki-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "殆知阁缺字：对照维基文库史記三家註同位字，并看图",
+    "overrides": "evt_SJ-unrec-1130-38_000002",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3c01a1828c83a5f0",
+    "shape": "瀄",
+    "source": "SJ 维基文库三家註对照 1130（038-r3）；意见来源 SJ-wiki-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-wiki-1130",
+   "seq": 1,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      147.79,
+      2203.48,
+      245.26,
+      2327.45
+     ],
+     "cells_sha": {
+      "row_segment": "1d75fc3a32a82c8b57b02552c29433ad8d367c8b0535887554420ff25fec8e53"
+     },
+     "ctx": [
+      "也泌",
+      "相楔"
+     ],
+     "evidence": {
+      "key": "p0049",
+      "manifest_fp": "276e9dfdc5ab90e2ef41cdce",
+      "params_hash": "1333736e7f628743",
+      "sha256": "1d75fc3a32a82c8b57b02552c29433ad8d367c8b0535887554420ff25fec8e53",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       245.25,
+       2203.48
+      ],
+      [
+       147.79,
+       2203.48
+      ],
+      [
+       148.02,
+       2327.45
+      ],
+      [
+       245.26,
+       2327.45
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 10547,
+     "v": 1
+    },
+    "book": "38",
+    "col": 1,
+    "key": "38:49:1:19b",
+    "page": 49,
+    "slot": 19,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T05:59:24Z"
+  }
+ ],
+ "38:49:1:8": [
+  {
+   "actor": "user",
+   "batch": "SJ-unrec-1130-38",
+   "id": "evt_SJ-unrec-1130-38_000003",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-unrec-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "Sheldon 11-30：缺字格难定字，暂标认不出的字",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3478c3210ddc75a2",
+    "source": "SJ 缺字暂标认不出 1130（038-r3）；意见来源 SJ-unrec-1130",
+    "unk": "殆知阁缺字，待识",
+    "v": "figure",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-unrec-1130",
+   "seq": 3,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      60.52,
+      924.55,
+      245.11,
+      1057.3
+     ],
+     "cells_sha": {
+      "row_segment": "1d75fc3a32a82c8b57b02552c29433ad8d367c8b0535887554420ff25fec8e53"
+     },
+     "ctx": [
+      "測泌",
+      "集解"
+     ],
+     "evidence": {
+      "key": "p0049",
+      "manifest_fp": "276e9dfdc5ab90e2ef41cdce",
+      "params_hash": "1333736e7f628743",
+      "sha256": "1d75fc3a32a82c8b57b02552c29433ad8d367c8b0535887554420ff25fec8e53",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       245.09,
+       924.55
+      ],
+      [
+       60.52,
+       924.55
+      ],
+      [
+       60.96,
+       1057.3
+      ],
+      [
+       245.11,
+       1057.3
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 10523,
+     "v": 1
+    },
+    "book": "38",
+    "col": 1,
+    "key": "38:49:1:8",
+    "page": 49,
+    "slot": 8,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T00:49:01Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-wiki-1130-38",
+   "id": "evt_SJ-wiki-1130-38_000002",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-wiki-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "殆知阁缺字：对照维基文库史記三家註同位字，并看图",
+    "overrides": "evt_SJ-unrec-1130-38_000003",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3c01a1828c83a5f0",
+    "shape": "瀄",
+    "source": "SJ 维基文库三家註对照 1130（038-r3）；意见来源 SJ-wiki-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-wiki-1130",
+   "seq": 2,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      60.52,
+      924.55,
+      245.11,
+      1057.3
+     ],
+     "cells_sha": {
+      "row_segment": "1d75fc3a32a82c8b57b02552c29433ad8d367c8b0535887554420ff25fec8e53"
+     },
+     "ctx": [
+      "測泌",
+      "集解"
+     ],
+     "evidence": {
+      "key": "p0049",
+      "manifest_fp": "276e9dfdc5ab90e2ef41cdce",
+      "params_hash": "1333736e7f628743",
+      "sha256": "1d75fc3a32a82c8b57b02552c29433ad8d367c8b0535887554420ff25fec8e53",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       245.09,
+       924.55
+      ],
+      [
+       60.52,
+       924.55
+      ],
+      [
+       60.96,
+       1057.3
+      ],
+      [
+       245.11,
+       1057.3
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 10523,
+     "v": 1
+    },
+    "book": "38",
+    "col": 1,
+    "key": "38:49:1:8",
+    "page": 49,
+    "slot": 8,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T05:59:24Z"
+  }
+ ],
+ "38:51:2:12b": [
+  {
+   "actor": "user",
+   "batch": "SJ-unrec-1130-38",
+   "id": "evt_SJ-unrec-1130-38_000004",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-unrec-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "Sheldon 11-30：缺字格难定字，暂标认不出的字",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3478c3210ddc75a2",
+    "source": "SJ 缺字暂标认不出 1130（038-r3）；意见来源 SJ-unrec-1130",
+    "unk": "殆知阁缺字，待识",
+    "v": "figure",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-unrec-1130",
+   "seq": 4,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      342.82,
+      1412.46,
+      440.93,
+      1522.45
+     ],
+     "cells_sha": {
+      "row_segment": "2fa46b6584f01ae045f4a22f4932aabb1bd4769f4fd57230fd1628184e5c6f91"
+     },
+     "ctx": [
+      "曰䱎",
+      "鮪也"
+     ],
+     "evidence": {
+      "key": "p0051",
+      "manifest_fp": "2716f26ad25854eed6395b63",
+      "params_hash": "1333736e7f628743",
+      "sha256": "2fa46b6584f01ae045f4a22f4932aabb1bd4769f4fd57230fd1628184e5c6f91",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       440.93,
+       1412.46
+      ],
+      [
+       342.93,
+       1412.46
+      ],
+      [
+       342.82,
+       1522.45
+      ],
+      [
+       440.82,
+       1522.45
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 11131,
+     "v": 1
+    },
+    "book": "38",
+    "col": 2,
+    "key": "38:51:2:12b",
+    "page": 51,
+    "slot": 12,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T00:49:01Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-wiki-1130-38",
+   "id": "evt_SJ-wiki-1130-38_000003",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-wiki-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "殆知阁缺字：对照维基文库史記三家註同位字，并看图",
+    "overrides": "evt_SJ-unrec-1130-38_000004",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3c01a1828c83a5f0",
+    "shape": "䲛",
+    "source": "SJ 维基文库三家註对照 1130（038-r3）；意见来源 SJ-wiki-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-wiki-1130",
+   "seq": 3,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      342.82,
+      1412.46,
+      440.93,
+      1522.45
+     ],
+     "cells_sha": {
+      "row_segment": "2fa46b6584f01ae045f4a22f4932aabb1bd4769f4fd57230fd1628184e5c6f91"
+     },
+     "ctx": [
+      "曰䱎",
+      "鮪也"
+     ],
+     "evidence": {
+      "key": "p0051",
+      "manifest_fp": "2716f26ad25854eed6395b63",
+      "params_hash": "1333736e7f628743",
+      "sha256": "2fa46b6584f01ae045f4a22f4932aabb1bd4769f4fd57230fd1628184e5c6f91",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       440.93,
+       1412.46
+      ],
+      [
+       342.93,
+       1412.46
+      ],
+      [
+       342.82,
+       1522.45
+      ],
+      [
+       440.82,
+       1522.45
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 11131,
+     "v": 1
+    },
+    "book": "38",
+    "col": 2,
+    "key": "38:51:2:12b",
+    "page": 51,
+    "slot": 12,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T05:59:24Z"
+  }
+ ],
+ "38:51:2:7": [
+  {
+   "actor": "user",
+   "batch": "SJ-unrec-1130-38",
+   "id": "evt_SJ-unrec-1130-38_000005",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-unrec-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "Sheldon 11-30：缺字格难定字，暂标认不出的字",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3478c3210ddc75a2",
+    "source": "SJ 缺字暂标认不出 1130（038-r3）；意见来源 SJ-unrec-1130",
+    "unk": "殆知阁缺字，待识",
+    "v": "figure",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-unrec-1130",
+   "seq": 5,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      248.4,
+      827.5,
+      441.51,
+      945.49
+     ],
+     "cells_sha": {
+      "row_segment": "2fa46b6584f01ae045f4a22f4932aabb1bd4769f4fd57230fd1628184e5c6f91"
+     },
+     "ctx": [
+      "龍䱎",
+      "螹離"
+     ],
+     "evidence": {
+      "key": "p0051",
+      "manifest_fp": "2716f26ad25854eed6395b63",
+      "params_hash": "1333736e7f628743",
+      "sha256": "2fa46b6584f01ae045f4a22f4932aabb1bd4769f4fd57230fd1628184e5c6f91",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       441.51,
+       827.5
+      ],
+      [
+       248.51,
+       827.5
+      ],
+      [
+       248.4,
+       945.49
+      ],
+      [
+       441.4,
+       945.49
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 11114,
+     "v": 1
+    },
+    "book": "38",
+    "col": 2,
+    "key": "38:51:2:7",
+    "page": 51,
+    "slot": 7,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T00:49:01Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-wiki-1130-38",
+   "id": "evt_SJ-wiki-1130-38_000004",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-wiki-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "殆知阁缺字：对照维基文库史記三家註同位字，并看图",
+    "overrides": "evt_SJ-unrec-1130-38_000005",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3c01a1828c83a5f0",
+    "shape": "䲛",
+    "source": "SJ 维基文库三家註对照 1130（038-r3）；意见来源 SJ-wiki-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-wiki-1130",
+   "seq": 4,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      248.4,
+      827.5,
+      441.51,
+      945.49
+     ],
+     "cells_sha": {
+      "row_segment": "2fa46b6584f01ae045f4a22f4932aabb1bd4769f4fd57230fd1628184e5c6f91"
+     },
+     "ctx": [
+      "龍䱎",
+      "螹離"
+     ],
+     "evidence": {
+      "key": "p0051",
+      "manifest_fp": "2716f26ad25854eed6395b63",
+      "params_hash": "1333736e7f628743",
+      "sha256": "2fa46b6584f01ae045f4a22f4932aabb1bd4769f4fd57230fd1628184e5c6f91",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       441.51,
+       827.5
+      ],
+      [
+       248.51,
+       827.5
+      ],
+      [
+       248.4,
+       945.49
+      ],
+      [
+       441.4,
+       945.49
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 11114,
+     "v": 1
+    },
+    "book": "38",
+    "col": 2,
+    "key": "38:51:2:7",
+    "page": 51,
+    "slot": 7,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T05:59:24Z"
+  }
+ ],
+ "38:51:3:21a": [
+  {
+   "actor": "user",
+   "batch": "SJ-unrec-1130-38",
+   "id": "evt_SJ-unrec-1130-38_000006",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-unrec-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "Sheldon 11-30：缺字格难定字，暂标认不出的字",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3478c3210ddc75a2",
+    "source": "SJ 缺字暂标认不出 1130（038-r3）；意见来源 SJ-unrec-1130",
+    "unk": "殆知阁缺字，待识",
+    "v": "figure",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-unrec-1130",
+   "seq": 6,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      449.74,
+      2477.35,
+      543.86,
+      2606.36
+     ],
+     "cells_sha": {
+      "row_segment": "2fa46b6584f01ae045f4a22f4932aabb1bd4769f4fd57230fd1628184e5c6f91"
+     },
+     "content_sha": "6eb77d682ab00f8d4e9a9a8737c8d3d1d7e3e5d3",
+     "ctx": [
+      "曰䱎",
+      "出鞏"
+     ],
+     "evidence": {
+      "fp": "////////rSlxp9b////////////2f2iv///////////////////cGQAACnj///////7F1vWZCSb///////////////////MtAAADnv//////9iUFwP5PCLTzsvT////////////9mAAAAANf3t/2///7fABNmR4AAhsAS/f/////////6noFAAoLAAAAAXX/rSIcAA6XCwZtp1XJ///////+65AeA0KW4NcEAAALrf/qpKI0NfdOB3xxHD5sp/f//+IYAiai+//+jwEbZZz///im1FIH0k0BIjIAAAWI////+862+f//514SAn/V+///uAAIGgjTfQJtLwEmq/j///////36+5khAAEGAwRP2f/lABBJBHYZABl1a+z///////GSRjXTKgATjtiuAAOZ/+kOAgkEiiEc4Pb2//729v3/834HD/TaHwyKzLQADtP8+bOGnw3TTAlqIVL/wxgbz////l8R/PxEAAEqMQA1/3yI9l5Bd+ejnoyq+/+rAADF////pxL8/VsAUudTA57vIJL7yPr/9eTGxtH9/9eLs+7///9sCdbtIwBnQQk685o09PWPovdUEAEACJP//////////2oArexAe97u1PT/2o7/rQJB9tHGv0MABsb///////XC42Lp/er5/7BR7v/////fGMHFDE3xrgMBs///////lA/u///eDnfxWAKh//////Eex/rDmvjuDAGz//////6bFe+9gNMEEc+wA2H/////8R7H/75F6u4MAbP/////7yFe/FMl5dPj/fuu2//////JEcf/6Hzy7gwBn/////+yAn7/6uv//////////////ooGx//////tDAGx/////+SY8v/////////////////9RgnM////970FAbT///////////////////////////QwJvH//7ApHQADu///////////////////////////+jRY/v///q8FABn+////////////////////////////8vr//////a+VuP//////",
+      "fp_of": "char_patch",
+      "fp_size": [
+       32,
+       24
+      ],
+      "key": "p0051",
+      "manifest_fp": "2716f26ad25854eed6395b63",
+      "params_hash": "1333736e7f628743",
+      "sha256": "2fa46b6584f01ae045f4a22f4932aabb1bd4769f4fd57230fd1628184e5c6f91",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       543.86,
+       2477.35
+      ],
+      [
+       449.86,
+       2477.35
+      ],
+      [
+       449.74,
+       2606.36
+      ],
+      [
+       543.74,
+       2606.36
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 11161,
+     "v": 1
+    },
+    "book": "38",
+    "col": 3,
+    "key": "38:51:3:21a",
+    "page": 51,
+    "slot": 21,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T00:49:01Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-wiki-1130-38",
+   "id": "evt_SJ-wiki-1130-38_000005",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-wiki-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "殆知阁缺字：对照维基文库史記三家註同位字，并看图",
+    "overrides": "evt_SJ-unrec-1130-38_000006",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3c01a1828c83a5f0",
+    "shape": "䲛",
+    "source": "SJ 维基文库三家註对照 1130（038-r3）；意见来源 SJ-wiki-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-wiki-1130",
+   "seq": 5,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      449.74,
+      2477.35,
+      543.86,
+      2606.36
+     ],
+     "cells_sha": {
+      "row_segment": "2fa46b6584f01ae045f4a22f4932aabb1bd4769f4fd57230fd1628184e5c6f91"
+     },
+     "content_sha": "6eb77d682ab00f8d4e9a9a8737c8d3d1d7e3e5d3",
+     "ctx": [
+      "曰䱎",
+      "出鞏"
+     ],
+     "evidence": {
+      "fp": "////////rSlxp9b////////////2f2iv///////////////////cGQAACnj///////7F1vWZCSb///////////////////MtAAADnv//////9iUFwP5PCLTzsvT////////////9mAAAAANf3t/2///7fABNmR4AAhsAS/f/////////6noFAAoLAAAAAXX/rSIcAA6XCwZtp1XJ///////+65AeA0KW4NcEAAALrf/qpKI0NfdOB3xxHD5sp/f//+IYAiai+//+jwEbZZz///im1FIH0k0BIjIAAAWI////+862+f//514SAn/V+///uAAIGgjTfQJtLwEmq/j///////36+5khAAEGAwRP2f/lABBJBHYZABl1a+z///////GSRjXTKgATjtiuAAOZ/+kOAgkEiiEc4Pb2//729v3/834HD/TaHwyKzLQADtP8+bOGnw3TTAlqIVL/wxgbz////l8R/PxEAAEqMQA1/3yI9l5Bd+ejnoyq+/+rAADF////pxL8/VsAUudTA57vIJL7yPr/9eTGxtH9/9eLs+7///9sCdbtIwBnQQk685o09PWPovdUEAEACJP//////////2oArexAe97u1PT/2o7/rQJB9tHGv0MABsb///////XC42Lp/er5/7BR7v/////fGMHFDE3xrgMBs///////lA/u///eDnfxWAKh//////Eex/rDmvjuDAGz//////6bFe+9gNMEEc+wA2H/////8R7H/75F6u4MAbP/////7yFe/FMl5dPj/fuu2//////JEcf/6Hzy7gwBn/////+yAn7/6uv//////////////ooGx//////tDAGx/////+SY8v/////////////////9RgnM////970FAbT///////////////////////////QwJvH//7ApHQADu///////////////////////////+jRY/v///q8FABn+////////////////////////////8vr//////a+VuP//////",
+      "fp_of": "char_patch",
+      "fp_size": [
+       32,
+       24
+      ],
+      "key": "p0051",
+      "manifest_fp": "2716f26ad25854eed6395b63",
+      "params_hash": "1333736e7f628743",
+      "sha256": "2fa46b6584f01ae045f4a22f4932aabb1bd4769f4fd57230fd1628184e5c6f91",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       543.86,
+       2477.35
+      ],
+      [
+       449.86,
+       2477.35
+      ],
+      [
+       449.74,
+       2606.36
+      ],
+      [
+       543.74,
+       2606.36
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 11161,
+     "v": 1
+    },
+    "book": "38",
+    "col": 3,
+    "key": "38:51:3:21a",
+    "page": 51,
+    "slot": 21,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T05:59:24Z"
+  }
+ ],
+ "38:51:3:7a": [
+  {
+   "actor": "user",
+   "batch": "SJ-unrec-1130-38",
+   "id": "evt_SJ-unrec-1130-38_000007",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-unrec-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "Sheldon 11-30：缺字格难定字，暂标认不出的字",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3478c3210ddc75a2",
+    "source": "SJ 缺字暂标认不出 1130（038-r3）；意见来源 SJ-unrec-1130",
+    "unk": "殆知阁缺字，待识",
+    "v": "figure",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-unrec-1130",
+   "seq": 7,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      451.4,
+      830.27,
+      555.51,
+      944.27
+     ],
+     "cells_sha": {
+      "row_segment": "2fa46b6584f01ae045f4a22f4932aabb1bd4769f4fd57230fd1628184e5c6f91"
+     },
+     "ctx": [
+      "鄧反",
+      "末鄧"
+     ],
+     "evidence": {
+      "key": "p0051",
+      "manifest_fp": "2716f26ad25854eed6395b63",
+      "params_hash": "1333736e7f628743",
+      "sha256": "2fa46b6584f01ae045f4a22f4932aabb1bd4769f4fd57230fd1628184e5c6f91",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       555.51,
+       830.27
+      ],
+      [
+       451.51,
+       830.27
+      ],
+      [
+       451.4,
+       944.27
+      ],
+      [
+       555.4,
+       944.27
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 11147,
+     "v": 1
+    },
+    "book": "38",
+    "col": 3,
+    "key": "38:51:3:7a",
+    "page": 51,
+    "slot": 7,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T00:49:01Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-wiki-1130-38",
+   "id": "evt_SJ-wiki-1130-38_000006",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-wiki-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "殆知阁缺字：对照维基文库史記三家註同位字，并看图",
+    "overrides": "evt_SJ-unrec-1130-38_000007",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3c01a1828c83a5f0",
+    "shape": "䲛",
+    "source": "SJ 维基文库三家註对照 1130（038-r3）；意见来源 SJ-wiki-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-wiki-1130",
+   "seq": 6,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      451.4,
+      830.27,
+      555.51,
+      944.27
+     ],
+     "cells_sha": {
+      "row_segment": "2fa46b6584f01ae045f4a22f4932aabb1bd4769f4fd57230fd1628184e5c6f91"
+     },
+     "ctx": [
+      "鄧反",
+      "末鄧"
+     ],
+     "evidence": {
+      "key": "p0051",
+      "manifest_fp": "2716f26ad25854eed6395b63",
+      "params_hash": "1333736e7f628743",
+      "sha256": "2fa46b6584f01ae045f4a22f4932aabb1bd4769f4fd57230fd1628184e5c6f91",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       555.51,
+       830.27
+      ],
+      [
+       451.51,
+       830.27
+      ],
+      [
+       451.4,
+       944.27
+      ],
+      [
+       555.4,
+       944.27
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 11147,
+     "v": 1
+    },
+    "book": "38",
+    "col": 3,
+    "key": "38:51:3:7a",
+    "page": 51,
+    "slot": 7,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T05:59:24Z"
+  }
+ ],
+ "38:52:8:18a": [
+  {
+   "actor": "user",
+   "batch": "SJ-unrec-1130-38",
+   "id": "evt_SJ-unrec-1130-38_000009",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-unrec-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "Sheldon 11-30：缺字格难定字，暂标认不出的字",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3478c3210ddc75a2",
+    "source": "SJ 缺字暂标认不出 1130（038-r3）；意见来源 SJ-unrec-1130",
+    "unk": "殆知阁缺字，待识",
+    "v": "figure",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-unrec-1130",
+   "seq": 9,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      1497.22,
+      2074.9,
+      1582.65,
+      2192.76
+     ],
+     "cells_sha": {
+      "row_segment": "f4c54aaa4f165a4ed8688ca430ea80c4f993d10ff6c65fbebc792f896f4f60bd"
+     },
+     "ctx": [
+      "廣曰",
+      "音斟"
+     ],
+     "evidence": {
+      "key": "p0052",
+      "manifest_fp": "c2341023700d43aabff625bc",
+      "params_hash": "1333736e7f628743",
+      "sha256": "f4c54aaa4f165a4ed8688ca430ea80c4f993d10ff6c65fbebc792f896f4f60bd",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       1582.27,
+       2074.9
+      ],
+      [
+       1497.22,
+       2074.9
+      ],
+      [
+       1497.94,
+       2192.76
+      ],
+      [
+       1582.65,
+       2192.76
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 11636,
+     "v": 1
+    },
+    "book": "38",
+    "col": 8,
+    "key": "38:52:8:18a",
+    "page": 52,
+    "slot": 18,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T00:49:01Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-wiki-1130-38",
+   "id": "evt_SJ-wiki-1130-38_000007",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-wiki-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "殆知阁缺字：对照维基文库史記三家註同位字，并看图",
+    "overrides": "evt_SJ-unrec-1130-38_000009",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3c01a1828c83a5f0",
+    "shape": "𪇅",
+    "source": "SJ 维基文库三家註对照 1130（038-r3）；意见来源 SJ-wiki-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-wiki-1130",
+   "seq": 7,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      1497.22,
+      2074.9,
+      1582.65,
+      2192.76
+     ],
+     "cells_sha": {
+      "row_segment": "f4c54aaa4f165a4ed8688ca430ea80c4f993d10ff6c65fbebc792f896f4f60bd"
+     },
+     "ctx": [
+      "廣曰",
+      "音斟"
+     ],
+     "evidence": {
+      "key": "p0052",
+      "manifest_fp": "c2341023700d43aabff625bc",
+      "params_hash": "1333736e7f628743",
+      "sha256": "f4c54aaa4f165a4ed8688ca430ea80c4f993d10ff6c65fbebc792f896f4f60bd",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       1582.27,
+       2074.9
+      ],
+      [
+       1497.22,
+       2074.9
+      ],
+      [
+       1497.94,
+       2192.76
+      ],
+      [
+       1582.65,
+       2192.76
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 11636,
+     "v": 1
+    },
+    "book": "38",
+    "col": 8,
+    "key": "38:52:8:18a",
+    "page": 52,
+    "slot": 18,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T05:59:24Z"
+  }
+ ],
+ "38:52:8:9": [
+  {
+   "actor": "user",
+   "batch": "SJ-unrec-1130-38",
+   "id": "evt_SJ-unrec-1130-38_000011",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-unrec-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "Sheldon 11-30：缺字格难定字，暂标认不出的字",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3478c3210ddc75a2",
+    "source": "SJ 缺字暂标认不出 1130（038-r3）；意见来源 SJ-unrec-1130",
+    "unk": "殆知阁缺字，待识",
+    "v": "figure",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-unrec-1130",
+   "seq": 11,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      1490.78,
+      1024.18,
+      1687.31,
+      1153.66
+     ],
+     "cells_sha": {
+      "row_segment": "f4c54aaa4f165a4ed8688ca430ea80c4f993d10ff6c65fbebc792f896f4f60bd"
+     },
+     "ctx": [
+      "渠也",
+      "䳄鵁"
+     ],
+     "evidence": {
+      "key": "p0052",
+      "manifest_fp": "c2341023700d43aabff625bc",
+      "params_hash": "1333736e7f628743",
+      "sha256": "f4c54aaa4f165a4ed8688ca430ea80c4f993d10ff6c65fbebc792f896f4f60bd",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       1687.31,
+       1024.18
+      ],
+      [
+       1490.78,
+       1024.18
+      ],
+      [
+       1491.57,
+       1153.66
+      ],
+      [
+       1687.27,
+       1153.66
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 11627,
+     "v": 1
+    },
+    "book": "38",
+    "col": 8,
+    "key": "38:52:8:9",
+    "page": 52,
+    "slot": 9,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T00:49:01Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-wiki-1130-38",
+   "id": "evt_SJ-wiki-1130-38_000008",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-wiki-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "殆知阁缺字：对照维基文库史記三家註同位字，并看图",
+    "overrides": "evt_SJ-unrec-1130-38_000011",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3c01a1828c83a5f0",
+    "shape": "𪇅",
+    "source": "SJ 维基文库三家註对照 1130（038-r3）；意见来源 SJ-wiki-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-wiki-1130",
+   "seq": 8,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      1490.78,
+      1024.18,
+      1687.31,
+      1153.66
+     ],
+     "cells_sha": {
+      "row_segment": "f4c54aaa4f165a4ed8688ca430ea80c4f993d10ff6c65fbebc792f896f4f60bd"
+     },
+     "ctx": [
+      "渠也",
+      "䳄鵁"
+     ],
+     "evidence": {
+      "key": "p0052",
+      "manifest_fp": "c2341023700d43aabff625bc",
+      "params_hash": "1333736e7f628743",
+      "sha256": "f4c54aaa4f165a4ed8688ca430ea80c4f993d10ff6c65fbebc792f896f4f60bd",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       1687.31,
+       1024.18
+      ],
+      [
+       1490.78,
+       1024.18
+      ],
+      [
+       1491.57,
+       1153.66
+      ],
+      [
+       1687.27,
+       1153.66
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 11627,
+     "v": 1
+    },
+    "book": "38",
+    "col": 8,
+    "key": "38:52:8:9",
+    "page": 52,
+    "slot": 9,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T05:59:24Z"
+  }
+ ],
+ "38:53:1:12b": [
+  {
+   "actor": "user",
+   "batch": "SJ-unrec-1130-38",
+   "id": "evt_SJ-unrec-1130-38_000012",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-unrec-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "Sheldon 11-30：缺字格难定字，暂标认不出的字",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3478c3210ddc75a2",
+    "source": "SJ 缺字暂标认不出 1130（038-r3）；意见来源 SJ-unrec-1130",
+    "unk": "殆知阁缺字，待识",
+    "v": "figure",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-unrec-1130",
+   "seq": 12,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      152.64,
+      1387.49,
+      260.35,
+      1502.86
+     ],
+     "cells_sha": {
+      "row_segment": "a257e3a8d7614ce03b1833d8ba9871852a03c326c1697e9141e38678672fc955"
+     },
+     "ctx": [
+      "揖曰",
+      "䳄似"
+     ],
+     "evidence": {
+      "key": "p0053",
+      "manifest_fp": "d8505f046f0b1b74406e41dd",
+      "params_hash": "1333736e7f628743",
+      "sha256": "a257e3a8d7614ce03b1833d8ba9871852a03c326c1697e9141e38678672fc955",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       259.57,
+       1387.49
+      ],
+      [
+       152.64,
+       1387.49
+      ],
+      [
+       153.24,
+       1502.86
+      ],
+      [
+       260.35,
+       1502.86
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 11681,
+     "v": 1
+    },
+    "book": "38",
+    "col": 1,
+    "key": "38:53:1:12b",
+    "page": 53,
+    "slot": 12,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T00:49:01Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-wiki-1130-38",
+   "id": "evt_SJ-wiki-1130-38_000009",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-wiki-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "殆知阁缺字：对照维基文库史記三家註同位字，并看图",
+    "overrides": "evt_SJ-unrec-1130-38_000012",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3c01a1828c83a5f0",
+    "shape": "𪇅",
+    "source": "SJ 维基文库三家註对照 1130（038-r3）；意见来源 SJ-wiki-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-wiki-1130",
+   "seq": 9,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      152.64,
+      1387.49,
+      260.35,
+      1502.86
+     ],
+     "cells_sha": {
+      "row_segment": "a257e3a8d7614ce03b1833d8ba9871852a03c326c1697e9141e38678672fc955"
+     },
+     "ctx": [
+      "揖曰",
+      "䳄似"
+     ],
+     "evidence": {
+      "key": "p0053",
+      "manifest_fp": "d8505f046f0b1b74406e41dd",
+      "params_hash": "1333736e7f628743",
+      "sha256": "a257e3a8d7614ce03b1833d8ba9871852a03c326c1697e9141e38678672fc955",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       259.57,
+       1387.49
+      ],
+      [
+       152.64,
+       1387.49
+      ],
+      [
+       153.24,
+       1502.86
+      ],
+      [
+       260.35,
+       1502.86
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 11681,
+     "v": 1
+    },
+    "book": "38",
+    "col": 1,
+    "key": "38:53:1:12b",
+    "page": 53,
+    "slot": 12,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T05:59:24Z"
+  }
+ ],
+ "38:53:1:9a": [
+  {
+   "actor": "user",
+   "batch": "SJ-unrec-1130-38",
+   "id": "evt_SJ-unrec-1130-38_000013",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-unrec-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "Sheldon 11-30：缺字格难定字，暂标认不出的字",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3478c3210ddc75a2",
+    "source": "SJ 缺字暂标认不出 1130（038-r3）；意见来源 SJ-unrec-1130",
+    "unk": "殆知阁缺字，待识",
+    "v": "figure",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-unrec-1130",
+   "seq": 13,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      73.74,
+      1035.79,
+      152.42,
+      1153.94
+     ],
+     "cells_sha": {
+      "row_segment": "a257e3a8d7614ce03b1833d8ba9871852a03c326c1697e9141e38678672fc955"
+     },
+     "content_sha": "0d9f6556980c600aa75602f1ab63bfff1faf9fdb",
+     "ctx": [
+      "義曰",
+      "䳄蒼"
+     ],
+     "evidence": {
+      "fp": "////xqX4/P3///////////////////////////////////+FBBUWNtv/////5tHz////69f8//////////////////coAAACn/////+PARrB/f9FBGf6////////////////1wsGJ478//////ErAgel/8QGAF71////////////+vLanJqBV1OT8v////CdAGn//z8AHNv0+v///////+daExMJEQ4AAADF///5//UATv7/YAAAKSRYzP//////0QwVe57Pvw4AVfD/gTBDVwAA+eoQb5udZHPr8v/////8mxXW//9LAQCT///sd0NGaRH4j2T4/////1cWkv3///+KALX2vTAAAJH///////7h8/96F4bgo8D4sTVR+P///5IAe/jLWQAAj///////xFO1v4kAAAcBH+f++vj/////qwAPa4JDBwCN//////+dAAAUOlYFCYjS/v/////////BBi6QkOhnEND///////4DSOTt7EMb5OC5+////////68Aiv//8DwIgNjr/////wUQQAIQBACUowJB6///////pwAbl2FtThIEAAOo+///Bwhsam+tEC7kHhbf//////9MACNilN348qsAAAXR//UIbfGppN3HFYUbVP///////tBDb9tyG2335AAAWeL/lQBT8UQAS+glAACr///////fL3kaIs08KebmAACk/9AxA4L/rAyv/8QAHfX///////pMdsWu9vjh/+cAB969Ap5qHOBLQfL/rAAf/////////+zw///4jniWVwAa/92z971V8vDw///lehC8/////////////+c+FgAAHa3////////////////yMx/k///////////////ONwGg//////////////////+rA2Cno9D////////////42vr///////////////////IlAAMDLPL///////////////////////////////////RXAAAW4v////////////////////////////////////zErfr/",
+      "fp_of": "char_patch",
+      "fp_size": [
+       32,
+       24
+      ],
+      "key": "p0053",
+      "manifest_fp": "d8505f046f0b1b74406e41dd",
+      "params_hash": "1333736e7f628743",
+      "sha256": "a257e3a8d7614ce03b1833d8ba9871852a03c326c1697e9141e38678672fc955",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       151.81,
+       1035.79
+      ],
+      [
+       73.74,
+       1035.79
+      ],
+      [
+       74.21,
+       1153.94
+      ],
+      [
+       152.42,
+       1153.94
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 11657,
+     "v": 1
+    },
+    "book": "38",
+    "col": 1,
+    "key": "38:53:1:9a",
+    "page": 53,
+    "slot": 9,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T00:49:01Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-wiki-1130-38",
+   "id": "evt_SJ-wiki-1130-38_000010",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-wiki-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "殆知阁缺字：对照维基文库史記三家註同位字，并看图",
+    "overrides": "evt_SJ-unrec-1130-38_000013",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3c01a1828c83a5f0",
+    "shape": "𪇅",
+    "source": "SJ 维基文库三家註对照 1130（038-r3）；意见来源 SJ-wiki-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-wiki-1130",
+   "seq": 10,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      73.74,
+      1035.79,
+      152.42,
+      1153.94
+     ],
+     "cells_sha": {
+      "row_segment": "a257e3a8d7614ce03b1833d8ba9871852a03c326c1697e9141e38678672fc955"
+     },
+     "content_sha": "0d9f6556980c600aa75602f1ab63bfff1faf9fdb",
+     "ctx": [
+      "義曰",
+      "䳄蒼"
+     ],
+     "evidence": {
+      "fp": "////xqX4/P3///////////////////////////////////+FBBUWNtv/////5tHz////69f8//////////////////coAAACn/////+PARrB/f9FBGf6////////////////1wsGJ478//////ErAgel/8QGAF71////////////+vLanJqBV1OT8v////CdAGn//z8AHNv0+v///////+daExMJEQ4AAADF///5//UATv7/YAAAKSRYzP//////0QwVe57Pvw4AVfD/gTBDVwAA+eoQb5udZHPr8v/////8mxXW//9LAQCT///sd0NGaRH4j2T4/////1cWkv3///+KALX2vTAAAJH///////7h8/96F4bgo8D4sTVR+P///5IAe/jLWQAAj///////xFO1v4kAAAcBH+f++vj/////qwAPa4JDBwCN//////+dAAAUOlYFCYjS/v/////////BBi6QkOhnEND///////4DSOTt7EMb5OC5+////////68Aiv//8DwIgNjr/////wUQQAIQBACUowJB6///////pwAbl2FtThIEAAOo+///Bwhsam+tEC7kHhbf//////9MACNilN348qsAAAXR//UIbfGppN3HFYUbVP///////tBDb9tyG2335AAAWeL/lQBT8UQAS+glAACr///////fL3kaIs08KebmAACk/9AxA4L/rAyv/8QAHfX///////pMdsWu9vjh/+cAB969Ap5qHOBLQfL/rAAf/////////+zw///4jniWVwAa/92z971V8vDw///lehC8/////////////+c+FgAAHa3////////////////yMx/k///////////////ONwGg//////////////////+rA2Cno9D////////////42vr///////////////////IlAAMDLPL///////////////////////////////////RXAAAW4v////////////////////////////////////zErfr/",
+      "fp_of": "char_patch",
+      "fp_size": [
+       32,
+       24
+      ],
+      "key": "p0053",
+      "manifest_fp": "d8505f046f0b1b74406e41dd",
+      "params_hash": "1333736e7f628743",
+      "sha256": "a257e3a8d7614ce03b1833d8ba9871852a03c326c1697e9141e38678672fc955",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       151.81,
+       1035.79
+      ],
+      [
+       73.74,
+       1035.79
+      ],
+      [
+       74.21,
+       1153.94
+      ],
+      [
+       152.42,
+       1153.94
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 11657,
+     "v": 1
+    },
+    "book": "38",
+    "col": 1,
+    "key": "38:53:1:9a",
+    "page": 53,
+    "slot": 9,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T05:59:24Z"
+  }
+ ],
+ "38:74:1:15": [
+  {
+   "actor": "user",
+   "batch": "SJ-unrec-1130-38",
+   "id": "evt_SJ-unrec-1130-38_000014",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-unrec-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "Sheldon 11-30：缺字格难定字，暂标认不出的字",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3478c3210ddc75a2",
+    "source": "SJ 缺字暂标认不出 1130（038-r3）；意见来源 SJ-unrec-1130",
+    "unk": "殆知阁缺字，待识",
+    "v": "figure",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-unrec-1130",
+   "seq": 14,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      80.02,
+      1725.64,
+      276.77,
+      1846.15
+     ],
+     "cells_sha": {
+      "row_segment": "3f517b350000ff86f379aaef8e88c72fad813cf95bc1ec04b763cbaad2f0a712"
+     },
+     "ctx": [
+      "所蹈",
+      "與其"
+     ],
+     "evidence": {
+      "key": "p0074",
+      "manifest_fp": "bb3e67fa2b9b52f56656551d",
+      "params_hash": "1333736e7f628743",
+      "sha256": "3f517b350000ff86f379aaef8e88c72fad813cf95bc1ec04b763cbaad2f0a712",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       276.77,
+       1725.64
+      ],
+      [
+       80.96,
+       1725.64
+      ],
+      [
+       80.02,
+       1846.15
+      ],
+      [
+       276.06,
+       1846.15
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 17567,
+     "v": 1
+    },
+    "book": "38",
+    "col": 1,
+    "key": "38:74:1:15",
+    "page": 74,
+    "slot": 15,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T00:49:01Z"
+  },
+  {
+   "actor": "user",
+   "batch": "SJ-wiki-1130-38",
+   "id": "evt_SJ-wiki-1130-38_000011",
+   "kind": "confirm",
+   "payload": {
+    "by": "anon:SJ-wiki-1130",
+    "channel": "web_vote",
+    "level": "human",
+    "note": "殆知阁缺字：对照维基文库史記三家註同位字，并看图",
+    "overrides": "evt_SJ-unrec-1130-38_000014",
+    "pending_reason": "unknown",
+    "request_id": "cellvotes-3c01a1828c83a5f0",
+    "shape": "𨈁",
+    "source": "SJ 维基文库三家註对照 1130（038-r3）；意见来源 SJ-wiki-1130",
+    "v": "confirm",
+    "voters": {
+     "anon": 1,
+     "member": 0
+    }
+   },
+   "reviewer": "SJ-wiki-1130",
+   "seq": 11,
+   "source_format": "server",
+   "target": {
+    "anchor": {
+     "bbox": [
+      80.02,
+      1725.64,
+      276.77,
+      1846.15
+     ],
+     "cells_sha": {
+      "row_segment": "3f517b350000ff86f379aaef8e88c72fad813cf95bc1ec04b763cbaad2f0a712"
+     },
+     "ctx": [
+      "所蹈",
+      "與其"
+     ],
+     "evidence": {
+      "key": "p0074",
+      "manifest_fp": "bb3e67fa2b9b52f56656551d",
+      "params_hash": "1333736e7f628743",
+      "sha256": "3f517b350000ff86f379aaef8e88c72fad813cf95bc1ec04b763cbaad2f0a712",
+      "step": "row_segment",
+      "v": 1
+     },
+     "quad": [
+      [
+       276.77,
+       1725.64
+      ],
+      [
+       80.96,
+       1725.64
+      ],
+      [
+       80.02,
+       1846.15
+      ],
+      [
+       276.06,
+       1846.15
+      ]
+     ],
+     "source": "live",
+     "source_rev": 1,
+     "space": "raw_page_px@top-right",
+     "u": 17567,
+     "v": 1
+    },
+    "book": "38",
+    "col": 1,
+    "key": "38:74:1:15",
+    "page": 74,
+    "slot": 15,
+    "step": "char_decide",
+    "unit": "cell"
+   },
+   "ts": "2026-11-30T05:59:24Z"
+  }
+ ]
+}

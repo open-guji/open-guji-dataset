@@ -1,6 +1,6 @@
 {
   "name": "decide-bench/human-rulings/988g3f0wsu",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "schema_version": 1,
   "description": "史記（文淵閣本，988g3f0wsu）全部真人逐格裁定的定字金标：每格一条人裁字，按字格永久编号 u 和原图坐标锚定，不挂格号",
   "created": "2026-11-29",
@@ -12,8 +12,9 @@
   },
   "counts": {
     "items": 11805,
-    "active": 11783,
-    "stale": 22
+    "active": 11778,
+    "stale": 22,
+    "superseded": 5
   },
   "source": "ai-team domain/史記/史記人裁真值表-2026-11-29.tsv（12,221 条人裁事件，同格多事件已合并成 11,805 格）＋ 中心库事件 anchor＋book-text dev b6cc0a5cfc 的 char.json／cord.json",
   "label_origin_values": [
@@ -26,5 +27,13 @@
     "history"
   ],
   "metrics_use": "decide-bench 动态层的人裁真值（human_changed：人裁格最终字≠人裁字，要 0），以及 seed_admit 错放字评测的大样本金标",
-  "known_limitation": "①人裁并非全对：已知人裁疑错见 /mnt/project-files/shiji/rounds/v02/人裁疑错清单-1112 及 ai-team domain/史記/史記-近期事故清单-供decide-gate回归例-2026-11-29.md（盖人裁／错位例）；②stratum=整册快审人裁 多来自 11 月初整册快审，旧切分上按格号做，已按 u 重绑，仍有极少数错位；③22 条 status=stale 是事件无 u 或 u 已不在现行 book-text（19 条无 u），只能按 key_at_freeze 参考；④book-text 现字与人裁字不同的 136 格是 11-29 之后仍待处理或人裁后又被别的裁定改过，不代表金标错。"
+  "known_limitation": "①人裁并非全对：已知人裁疑错见 /mnt/project-files/shiji/rounds/v02/人裁疑错清单-1112 及 ai-team domain/史記/史記-近期事故清单-供decide-gate回归例-2026-11-29.md（盖人裁／错位例）；②stratum=整册快审人裁 多来自 11 月初整册快审，旧切分上按格号做，已按 u 重绑，仍有极少数错位；③22 条 status=stale 是事件无 u 或 u 已不在现行 book-text（19 条无 u），只能按 key_at_freeze 参考；④book-text 现字与人裁字不同的 136 格是 11-29 之后仍待处理或人裁后又被别的裁定改过，不代表金标错。",
+  "changelog": [
+    {
+      "version": "0.1.1",
+      "date": "2026-12-02",
+      "by": "GM2",
+      "note": "5 格用户 12-02 重判，status 改 superseded，新字见 human-review/sj-pick26-1202/v1"
+    }
+  ]
 }
