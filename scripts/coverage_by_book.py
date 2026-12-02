@@ -161,6 +161,19 @@ def main():
         w(f'- **{name}**：' + ('、'.join(f'`{s}`' for s in shards) or '无') + (f'（另有 {unk} 条认不出书）' if unk else '') + '\n')
 
 
+# 已知缺口（bench 层面；人工维护，CV0 标注调度）
+GAPS = [
+    ('2026-12-02', '脈經', 'decide／decide-gate／decide-groups 测试集未收脉经（v0.10.15 护栏三项无金标不计分）。'
+     '人标定字金标已有约 7.7k 条在 decide-bench/book-human/99k3i35yww/，应先从中冻结测试集，不需要用户新标。'),
+]
+
+
+def gaps_footer(w):
+    w('\n## 已知缺口（bench 测试集层面）\n\n')
+    for d, b, t in GAPS:
+        w(f'- {d}｜{b}：{t}\n')
+
+
 def stale_footer(w):
     w('\n## 待重键（stale，不计入上表）\n\n人标过、但锚点随切分或图源变动失效的条目；能重键的请原线补回。\n\n')
     for rel, n in sorted(STALE.items()):
@@ -168,4 +181,5 @@ def stale_footer(w):
 
 if __name__ == '__main__':
     main()
+    gaps_footer(sys.stdout.write)
     stale_footer(sys.stdout.write)
