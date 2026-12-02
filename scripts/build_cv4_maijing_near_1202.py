@@ -4,7 +4,8 @@
 
 输入（都在 near-1202/）：page-items.jsonl（上页格：冻结格号、机器字、组）、raw-review.tsv（标注页 `review` 集合收回，CV0 原件）、
 ubind.json（格号→u：按 manager crop.load_boxes 取的原图框（含备选列换列）对身份账 feedback/uid/1.jsonl 现存 u 框 IoU，最低 0.776、无重 u）。
-输出：items.jsonl（点「对」的格，expected.char＝机器字＝人确认的字）、wrong.jsonl（点「不对」的格，只知机器字错，待组内选字页补正字）。
+输出：items.jsonl（点「对」的格 expected.char＝机器字；点「不对」后选字页定了字的格 expected.char＝选的字，严格码位）、
+seg.jsonl（选字页标切分错的格，status=seg_defect，不计分）。raw-pick.tsv 是选字页收回原件。
 split：页在 testsets/maijing/pages.yaml 第 1 册 split=test → test，否则 tune。**不并进上层 items.jsonl（已冻结的 1.0.0 测试集）**。
 """
 from __future__ import annotations
@@ -38,7 +39,10 @@ def main() -> None:
     with (D / "raw-review.tsv").open(encoding="utf-8") as f:
         rev = {r["cell"]: r for r in csv.DictReader(f, delimiter="\t")}
     assert set(rev) == set(sel), "收回格与上页格不一致"
-    ok, wrong = [], []
+    with (D / "raw-pick.tsv").open(encoding="utf-8") as f:       # 不对 9 格的组内选字页（12-02 第二页）收回
+        pick = {r["cell"]: r for r in csv.DictReader(f, delimiter="\t")}
+    PICK_PAGE = "https://claude.ai/artifact/XbvdVTjUpRqVa19CYbonqr"
+    ok, seg, wrong = [], [], []
     for key, s in sel.items():
         r, b = rev[key], ub[key]
         page = int(key.split(":")[1])
@@ -56,13 +60,26 @@ def main() -> None:
         if r["verdict"] == "ok":
             row["expected"] = {"char": s["pre"]}
             ok.append(row)
+        elif key in pick and pick[key]["result"].startswith("pick:"):
+            ch = pick[key]["result"][5:]
+            row["expected"] = {"char": ch, "machine_char_rejected": s["pre"]}
+            row["source"]["pick"] = {"page": PICK_PAGE, "collection": "review", "t_ms": int(pick[key]["t_ms"])}
+            row["history"] = [{"ts": "2026-12-02", "change": f"簇页点不对（机器字 {s['pre']}）→ 选字页定 {ch}"}]
+            ok.append(row)
+        elif key in pick and pick[key]["result"] == "seg":
+            row["expected"] = {"verdict": "seg_defect", "machine_char_rejected": s["pre"]}
+            row["status"] = "seg_defect"          # 切分错：不计分（CV0 转 CV2）
+            row["source"]["pick"] = {"page": PICK_PAGE, "collection": "review", "t_ms": int(pick[key]["t_ms"])}
+            seg.append(row)
         else:
             row["expected"] = {"verdict": "wrong", "machine_char_rejected": s["pre"]}
             row["status"] = "pending_char"
             wrong.append(row)
-    for name, rows in (("items.jsonl", ok), ("wrong.jsonl", wrong)):
+    assert not wrong, f"还有没选字的格：{[x['id'] for x in wrong]}"
+    (D / "wrong.jsonl").unlink(missing_ok=True)
+    for name, rows in (("items.jsonl", ok), ("seg.jsonl", seg)):
         (D / name).write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in sorted(rows, key=lambda x: x["id"])), encoding="utf-8")
-    print(len(ok), len(wrong), sum(x["split"] == "test" for x in ok), sum("prior_label" in x for x in ok + wrong))
+    print(len(ok), len(seg), sum(x["split"] == "test" for x in ok), sum("prior_label" in x for x in ok + seg))
 
 
 if __name__ == "__main__":
