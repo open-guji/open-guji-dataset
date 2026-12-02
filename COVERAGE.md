@@ -10,7 +10,7 @@
 | 1b 闸·页型 | 460 | 35 | 24 | 35 | 36 | — | — |
 | 1c 印章 | 22 | 80 | 15 | 76 | 16 | 10 | — |
 | 2a 拉直 | 145 | — | — | — | — | — | 31 |
-| 2b 字带左右边 | 276 | 30 | 30 | 30 | — | 30 | — |
+| 2b 字带左右边 | 335 | 86 | 69 | 39 | 16 | 41 | — |
 | 2c 列端字 | 1,172 | 137 | 248 | 121 | 136 | 163 | — |
 | 2d 字间切分（cut-bench 列） | 333 | 315 | 230 | 523 | 792 | 152 | — |
 | 整页字金标（cut-bench 字，human＋agree） | — | 6,341 | — | 10,347 | 10,394 | — | — |
@@ -19,7 +19,7 @@
 | 2e 字框压缩 | 1,168 | 188 | 188 | 191 | — | 192 | 130 |
 | 3a 字形库匹配 | 2,113 | 1,180 | — | 1,705 | — | — | — |
 | 3b 形近字组 | 2,300 | 840 | — | 3,095 | 274 | — | — |
-| 3c 按图候选 | 4,227 | 1,505 | — | 4,014 | — | 321 | — |
+| 3c 按图候选 | 4,227 | 1,505 | — | 4,121 | — | 321 | — |
 | 3d 其他特征 | 140 | 176 | — | 8 | — | — | — |
 | 4b 上下文 | 916 | 1,639 | — | — | — | — | — |
 | 4c 格况 | 1,244 | 3,007 | — | 5,404 | — | — | — |
@@ -33,7 +33,7 @@
 - **1b 闸·页型**：`page-type`
 - **1c 印章**：`seal-box`
 - **2a 拉直**：`page-geometry`、`char-segmentation/column-warp`
-- **2b 字带左右边**：`char-segmentation/band-ink`、`char-segmentation/side-rule`
+- **2b 字带左右边**：`char-segmentation/band-ink`、`char-segmentation/side-rule`、`char-segmentation/cut-lr-frame`
 - **2c 列端字**：`char-segmentation/cut-frame`、`char-segmentation/frame-end-crop`、`char-segmentation/frame-recall/v1`、`char-segmentation/column-end-class`、`char-segmentation/frame-strip`、`char-segmentation/stain-ruler/v1`、`char-segmentation/cut-frame-train`
 - **2d 字间切分（cut-bench 列）**：`char-segmentation/cut-bench`
 - **整页字金标（cut-bench 字，human＋agree）**：`char-segmentation/cut-bench/*/chars.jsonl`
@@ -42,7 +42,7 @@
 - **2e 字框压缩**：`char-segmentation/shrink-ink`、`char-segmentation/denoise`、`char-segmentation/instances`
 - **3a 字形库匹配**：`glyph-match/advset-qtw`、`glyph-match/advset-shiji`、`glyph-match/advset-siku-v2`、`glyph-match/damaged-shiji`、`glyph-match/damaged-siku-v2`、`glyph-match/openset-regress`、`glyph-match/pairs`、`glyph-match/triplets`（另有 193 条认不出书）
 - **3b 形近字组**：`char-groups/jys`、`char-groups/rr`、`char-groups/ry`、`char-groups/gold/ci`、`char-groups/gold/diaojun`、`char-groups/gold/dt`、`char-groups/gold/guan`、`char-groups/gold/hou`、`char-groups/gold/jionghui`、`char-groups/gold/jisi`、`char-groups/gold/mn`、`char-groups/gold/rimu`、`char-groups/gold/riyue`、`char-groups/gold/rr`、`char-groups/gold/sui`、`char-groups/gold/tx`、`char-groups/gold/wu`、`char-groups/labels/q4-variant-pairs-2026-12-01`、`char-groups/labels/qtw-lib-hui-2026-12-01`、`char-groups/labels/unified-rebind-check-2026-11-29`、`char-groups/labels/zhiyi-shape-2026-11-29`、`char-normalization/codepoint-qtw-995ejelvk0/lishi-1105-v1`、`char-normalization/codepoint-qtw-995ejelvk0/sanpair-1115-v1`、`char-normalization/codepoint-qtw-995ejelvk0/shi-1127-v1`、`char-normalization/codepoint-qtw-995ejelvk0/yaoyao-1127-v1`、`human-review/qtw-995ejelvk0-pairs/v1`、`human-review/pairkind-1121/v1`、`near-form-guard/v1`、`decide-bench/maijing/near-1202`（另有 25 条认不出书）
-- **3c 按图候选**：`char-candidates`、`human-review/qtw-995ejelvk0/v1`、`rare-char`、`rare-char/mbj-98y6h42f41`、`rare-char/qtw-995ejelvk0`
+- **3c 按图候选**：`char-candidates`、`human-review/qtw-995ejelvk0/v1`、`human-review/qtw-995ejelvk0/v2`、`rare-char`、`rare-char/mbj-98y6h42f41`、`rare-char/qtw-995ejelvk0`
 - **3d 其他特征**：`cell-traits/gold/border`、`cell-traits/gold/cut`、`cell-traits/gold/merged`、`cell-traits/gold/residue`、`cell-traits/gold/stain`
 - **4b 上下文**：`context-correction`、`human-review/zm-wenyi-gold-1120/v1`、`decide-bench/context-rank/988g3f0wsu`（另有 1 条认不出书）
 - **4c 格况**：`decide-bench/cell-state/988g3f0wsu`、`decide-bench/cell-state/995ejelvk0`、`decide-bench/cell-state/siku-zongmu`
