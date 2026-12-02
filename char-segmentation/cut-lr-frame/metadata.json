@@ -1,14 +1,27 @@
 {
   "name": "cut-lr-frame",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "schema_version": 1,
   "description": "2b 之后的字框是否带左右边框（界行／版框竖线）：只判这一件事。190 格人判：frame＝框里带了竖向边框线，clean＝没带。",
   "created": "2026-12-02",
   "owner": "CV2",
-  "books": {"shiji": "史記 42", "hanshu": "汉书 02、26", "qtw": "全唐文 053", "mbj": "朱楓林集 1", "maijing": "脉经 1", "dianben": "殿本 01"},
+  "books": {
+    "shiji": "史記 42",
+    "hanshu": "汉书 02、26",
+    "qtw": "全唐文 053",
+    "mbj": "朱楓林集 1",
+    "maijing": "脉经 1",
+    "dianben": "殿本 01"
+  },
   "coord": "raw_page_px@top-right，bbox_page＝当时 cv dev 产物的字框",
   "source": "cut-2e-frame 冻结页上 6 书共 3.3 万字框，探测器（页级墨块：细、长、贴框左右边、延伸出框外）标出 142 格疑似带边框＋48 格同页未标出的对照；Sheldon 2026-12-02 看图人判。",
-  "counts": {"frame": 28, "clean": 162},
-  "note": "挑样偏向探测器标出的格，不是随机抽样：不能据此估整体带框率，只能量探测器查准／已知带框格是否修好。对照 48 格全 clean。边界不统一：框边上有 2–3px 线的格，判 frame 与 clean 都有。",
-  "changelog": ["0.1.0（2026-12-02 CV2）：首版 190 格"]
+  "counts": {
+    "frame": 55,
+    "clean": 135
+  },
+  "note": "挑样偏向探测器标出的格，不是随机抽样：不能据此估整体带框率。口径（Sheldon 12-02）：框内带左右界行／版框竖线，1px 也算 frame。0.1.0 的看图页蓝框压在框边，2–3px 的贴边线看不清；0.2.0 复核了其中 46 格（原图不画框，框外扩 3px 画虚线）。",
+  "changelog": [
+    "0.1.0（2026-12-02 CV2）：首版 190 格",
+    "0.2.0（2026-12-02 CV2）：Sheldon 复核 46 格（探测器与首轮人判不一致的 30 格＋对照 16 格）：28 格 clean→frame（殿本 27、汉书 1，见 label_r1），1 格 frame→clean（殿本 87:9:13:a，两轮不一致，以复核为准），史記 42:2:1:5、42:2:7:6 维持 clean（网点底子，不是线）。新增字段 label_r1（首轮标签）、rechecked_at、recheck_view、note。"
+  ]
 }
