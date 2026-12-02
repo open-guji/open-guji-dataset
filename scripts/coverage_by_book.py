@@ -36,7 +36,8 @@ STEPS = [
     ('2e 字框压缩', ['char-segmentation/shrink-ink', 'char-segmentation/denoise', 'char-segmentation/instances']),
     ('3a 字形库匹配', ['glyph-match/*']),
     ('3b 形近字组', ['char-groups/*', 'char-groups/gold/*', 'char-groups/labels/*', 'char-normalization/codepoint-qtw-995ejelvk0/*',
-                 'human-review/qtw-995ejelvk0-pairs/*', 'human-review/pairkind-1121/*', 'near-form-guard/*']),
+                 'human-review/qtw-995ejelvk0-pairs/*', 'human-review/pairkind-1121/*', 'near-form-guard/*',
+                 'decide-bench/maijing/near-1202']),
     ('3c 按图候选', ['char-candidates', 'human-review/qtw-995ejelvk0/*', 'rare-char', 'rare-char/*']),
     ('3d 其他特征', ['cell-traits/gold/*']),
     ('4b 上下文', ['context-correction', 'context-correction/*/*', 'human-review/zm-wenyi-gold-1120/*', 'confusable-context',
@@ -165,7 +166,8 @@ def main():
 # 已知缺口（bench 层面；人工维护，CV0 标注调度）
 GAPS = [
     ('2026-12-02', '脈經', '定字测试集已冻结（decide-bench/maijing v1.0.0，#319，册 1 59 页 1,520 格，全取自人裁）。仍缺：'
-     '①形近组样本少（56 组都不到 30 格，如 jys 3、ry 3、rr 5、dt 12、hou 4），要补需出形近簇页给用户；'
+     '①形近组：12-02 形近簇页补 266 格（decide-bench/maijing/near-1202，maijing 1.1.0），15 组里 8 组到 30 格；'
+     '仍缺 hou 20、yz 18、liang 13、ci 7、wj 3、mz 1、xjz 1（其中 9 格机器字错、待组内选字页补正字），第 1 册未标格已用完，要第 2 册出页；文意组 jys、ry、wm 走大模型不上页；'
      '②册 2 约 320 格带 u 人标待冻结包选定后绑定；③册 03–06 1,529 条老人裁待出包与身份账。②③不需新标。'),
 ]
 

@@ -18,7 +18,7 @@
 | 2d 切错正例 | 129 | 502 | 71 | 392 | 189 | 29 | — |
 | 2e 字框压缩 | 1,168 | 188 | 188 | 191 | — | 192 | 130 |
 | 3a 字形库匹配 | 2,113 | 1,180 | — | 1,705 | — | — | — |
-| 3b 形近字组 | 2,300 | 840 | — | 3,095 | — | — | — |
+| 3b 形近字组 | 2,300 | 840 | — | 3,095 | 266 | — | — |
 | 3c 按图候选 | 4,227 | 1,505 | — | 4,014 | — | 321 | — |
 | 3d 其他特征 | 140 | 176 | — | 8 | — | — | — |
 | 4b 上下文 | 916 | 1,639 | — | — | — | — | — |
@@ -41,7 +41,7 @@
 - **2d 切错正例**：`char-segmentation/cut-errors`
 - **2e 字框压缩**：`char-segmentation/shrink-ink`、`char-segmentation/denoise`、`char-segmentation/instances`
 - **3a 字形库匹配**：`glyph-match/advset-qtw`、`glyph-match/advset-shiji`、`glyph-match/advset-siku-v2`、`glyph-match/damaged-shiji`、`glyph-match/damaged-siku-v2`、`glyph-match/openset-regress`、`glyph-match/pairs`、`glyph-match/triplets`（另有 193 条认不出书）
-- **3b 形近字组**：`char-groups/jys`、`char-groups/rr`、`char-groups/ry`、`char-groups/gold/ci`、`char-groups/gold/diaojun`、`char-groups/gold/dt`、`char-groups/gold/guan`、`char-groups/gold/hou`、`char-groups/gold/jionghui`、`char-groups/gold/jisi`、`char-groups/gold/mn`、`char-groups/gold/rimu`、`char-groups/gold/riyue`、`char-groups/gold/rr`、`char-groups/gold/sui`、`char-groups/gold/tx`、`char-groups/gold/wu`、`char-groups/labels/q4-variant-pairs-2026-12-01`、`char-groups/labels/qtw-lib-hui-2026-12-01`、`char-groups/labels/unified-rebind-check-2026-11-29`、`char-groups/labels/zhiyi-shape-2026-11-29`、`char-normalization/codepoint-qtw-995ejelvk0/lishi-1105-v1`、`char-normalization/codepoint-qtw-995ejelvk0/sanpair-1115-v1`、`char-normalization/codepoint-qtw-995ejelvk0/shi-1127-v1`、`char-normalization/codepoint-qtw-995ejelvk0/yaoyao-1127-v1`、`human-review/qtw-995ejelvk0-pairs/v1`、`human-review/pairkind-1121/v1`、`near-form-guard/v1`（另有 25 条认不出书）
+- **3b 形近字组**：`char-groups/jys`、`char-groups/rr`、`char-groups/ry`、`char-groups/gold/ci`、`char-groups/gold/diaojun`、`char-groups/gold/dt`、`char-groups/gold/guan`、`char-groups/gold/hou`、`char-groups/gold/jionghui`、`char-groups/gold/jisi`、`char-groups/gold/mn`、`char-groups/gold/rimu`、`char-groups/gold/riyue`、`char-groups/gold/rr`、`char-groups/gold/sui`、`char-groups/gold/tx`、`char-groups/gold/wu`、`char-groups/labels/q4-variant-pairs-2026-12-01`、`char-groups/labels/qtw-lib-hui-2026-12-01`、`char-groups/labels/unified-rebind-check-2026-11-29`、`char-groups/labels/zhiyi-shape-2026-11-29`、`char-normalization/codepoint-qtw-995ejelvk0/lishi-1105-v1`、`char-normalization/codepoint-qtw-995ejelvk0/sanpair-1115-v1`、`char-normalization/codepoint-qtw-995ejelvk0/shi-1127-v1`、`char-normalization/codepoint-qtw-995ejelvk0/yaoyao-1127-v1`、`human-review/qtw-995ejelvk0-pairs/v1`、`human-review/pairkind-1121/v1`、`near-form-guard/v1`、`decide-bench/maijing/near-1202`（另有 25 条认不出书）
 - **3c 按图候选**：`char-candidates`、`human-review/qtw-995ejelvk0/v1`、`rare-char`、`rare-char/mbj-98y6h42f41`、`rare-char/qtw-995ejelvk0`
 - **3d 其他特征**：`cell-traits/gold/border`、`cell-traits/gold/cut`、`cell-traits/gold/merged`、`cell-traits/gold/residue`、`cell-traits/gold/stain`
 - **4b 上下文**：`context-correction`、`human-review/zm-wenyi-gold-1120/v1`、`decide-bench/context-rank/988g3f0wsu`（另有 1 条认不出书）
@@ -51,7 +51,7 @@
 
 ## 已知缺口（bench 测试集层面）
 
-- 2026-12-02｜脈經：定字测试集已冻结（decide-bench/maijing v1.0.0，#319，册 1 59 页 1,520 格，全取自人裁）。仍缺：①形近组样本少（56 组都不到 30 格，如 jys 3、ry 3、rr 5、dt 12、hou 4），要补需出形近簇页给用户；②册 2 约 320 格带 u 人标待冻结包选定后绑定；③册 03–06 1,529 条老人裁待出包与身份账。②③不需新标。
+- 2026-12-02｜脈經：定字测试集已冻结（decide-bench/maijing v1.0.0，#319，册 1 59 页 1,520 格，全取自人裁）。仍缺：①形近组：12-02 形近簇页补 266 格（decide-bench/maijing/near-1202，maijing 1.1.0），15 组里 8 组到 30 格；仍缺 hou 20、yz 18、liang 13、ci 7、wj 3、mz 1、xjz 1（其中 9 格机器字错、待组内选字页补正字），第 1 册未标格已用完，要第 2 册出页；文意组 jys、ry、wm 走大模型不上页；②册 2 约 320 格带 u 人标待冻结包选定后绑定；③册 03–06 1,529 条老人裁待出包与身份账。②③不需新标。
 
 ## 待重键（stale，不计入上表）
 
