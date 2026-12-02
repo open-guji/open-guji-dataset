@@ -34,6 +34,7 @@ STEPS = [
     ('2d 字间切分（其他）', ['cut-lattice', 'char-segmentation/book-columns/*', 'char-segmentation/column-counts',
                        'char-segmentation/touching-cuts-rev5', 'char-segmentation/column-level', 'char-segmentation/cut-foreign']),
     ('2d 切错正例', ['char-segmentation/cut-errors']),
+    ('2 出口闸·格级（人点格＋人钉列挖出的格，与 cut-foreign 有 66 格重叠）', ['char-segmentation/cut-gate-cells/*']),
     ('2e 字框压缩', ['char-segmentation/shrink-ink', 'char-segmentation/denoise', 'char-segmentation/instances']),
     ('3a 字形库匹配', ['glyph-match/*']),
     ('3b 形近字组', ['char-groups/*', 'char-groups/gold/*', 'char-groups/labels/*', 'char-normalization/codepoint-qtw-995ejelvk0/*',
@@ -90,6 +91,8 @@ def count_items(rel):
     f = os.path.join(ROOT, rel, 'items.jsonl')
     if not os.path.exists(f):  # 部分分片用 cells.jsonl（如 glyph-match/openset-regress）
         f = os.path.join(ROOT, rel, 'cells.jsonl')
+    if not os.path.exists(f):  # cut-gate-cells：一书一个 labels.jsonl
+        f = os.path.join(ROOT, rel, 'labels.jsonl')
     c = collections.Counter()
     if not os.path.exists(f):
         return c

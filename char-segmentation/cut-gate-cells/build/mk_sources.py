@@ -1,0 +1,54 @@
+"""把各来源的人判结果拼成 freeze.py 要的 sources.json（0.1.0 用到的本机路径写在下面，换机器要改）：
+python mk_sources.py <cut-foreign/items.jsonl> <pinmine 根> <out sources.json>
+
+- human：cut-foreign 评测份（tune／blind）里 major 有定论、没标 stale 的格。标签＝Sheldon 在人审页上点的（只算大错）。
+- pin：人钉列去钉重切、对人钉框逐格比墨量得到的错格／干净格（pinmine `mined2`）。真值来自人钉的框，不是人逐格点的；
+  人钉留出册（训练字框质量模型时没用过）记 split=eval，其余册记 train（模型训练见过这些册，规则旗不受影响）。
+"""
+import json, sys
+from collections import defaultdict
+
+SRC = '/home/user/work/gatebench/src'
+HUMAN = {('shiji', '42'): ('988g3f0wsu', f'{SRC}/shiji/42', f'{SRC}/shiji/42/img',
+                           'cv dev 4fec33d 不带人钉的自动切分（cut-2e-frame 20261130-094806，第一步取包 cv0.7.112-c11-g30-m2-k27-g30-a5）'),
+         ('qtw', '053'): ('995ejelvk0', f'{SRC}/qtw/053', f'{SRC}/qtw/053/img',
+                          'cv dev 4fec33d 不带人钉的自动切分（cut-2e-frame 20261130-100234，第一步取包 cv0.9.4-c80-g-350dd9-k13-qtw053-ms7-a3）'),
+         ('maijing', '2'): ('99k3i35yww', '/home/user/mj2/prod/2', '/home/user/mj2/img', '脉经册 2 产物包（2026-11-30 的 main 指针包，rev 3）')}
+PIN = {'sj': ('shiji', '988g3f0wsu', {'32', '21', '29', '28', '06', '34'}), 'qtw': ('qtw', '995ejelvk0', {'055', '056'})}
+BOOKS = '/home/user/gdata/bench-cache/books'
+
+
+def main(items, pinroot, out):
+    groups = defaultdict(list)
+    meta = {}
+    for l in open(items, encoding='utf-8'):
+        it = json.loads(l)
+        k = (it['book'], it['vol'])
+        if k not in HUMAN or it.get('split') not in ('tune', 'blind') or it.get('major') is None or it.get('status') == 'stale':
+            continue
+        W = it['img_wh'][0]
+        b = it['bbox_page']
+        groups[k].append({'page': it['page'], 'col': it['col'], 'slot': it['slot'], 'sub': it.get('sub'),
+                          'box': [int(round(W - b[2])), int(round(b[1])), int(round(W - b[0])), int(round(b[3]))],
+                          'label': 'bad' if it['major'] else 'ok', 'tier': 'human', 'split': 'eval',
+                          'source': f"cut-foreign r{it.get('round')}", 'stratum': it.get('stratum'), 'ref': it['key']})
+        meta[k] = HUMAN[k]
+    for name, (short, bid, hold) in PIN.items():
+        for l in open(f'{pinroot}/mined2/{name}.jsonl', encoding='utf-8'):
+            r = json.loads(l)
+            if r['pk'] not in ('bad', 'clean'):
+                continue
+            kinds = [n for n, on in (('merge', r['mg']), ('split', r['sp']), ('foreign', r['pf'] >= 0.3), ('trunc', r['pt'] >= 0.4)) if on]
+            k = (short, r['vol'], 'pin')
+            groups[k].append({'page': r['page'], 'col': r['col'], 'slot': r['slot'], 'sub': r.get('sub'), 'box': r['box'],
+                              'label': 'bad' if r['pk'] == 'bad' else 'ok', 'tier': 'pin', 'split': 'eval' if r['vol'] in hold else 'train',
+                              'source': 'pinmine', 'kinds': kinds, 'foreign_frac': r['pf'], 'trunc_frac': r['pt']})
+            meta[k] = (bid, f"{pinroot}/B/{bid}/{r['vol']}", f"{BOOKS}/{bid}/data_full/{r['vol']}", '去掉人定切分后 cv dev 自动重切（2026-12-01，pinmine B 臂），真值＝现行主包里人钉的框')
+    srcs = [{'short': k[0], 'book_id': meta[k][0], 'vol': k[1], 'prod': meta[k][1], 'img': meta[k][2], 'src': meta[k][3], 'labels': v}
+            for k, v in sorted(groups.items(), key=lambda x: (x[0][0], x[0][1], len(x[0])))]
+    json.dump(srcs, open(out, 'w', encoding='utf-8'), ensure_ascii=False)
+    print(len(srcs), '组', sum(len(s['labels']) for s in srcs), '格')
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:4])
