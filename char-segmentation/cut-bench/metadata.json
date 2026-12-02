@@ -1,6 +1,6 @@
 {
   "name": "cut-bench",
-  "version": "1.6.20",
+  "version": "1.7.0",
   "schema_version": 1,
   "description": "第二步切字整步固定样本集：六书 360 页的字数（L1）与格四边形（L2）金标；按页一个 jsonl，测试集分 random／hard。页单以 testsets/<书>/pages.yaml 为准，bench.json 的 vols.pages 与 splits 是生成物。",
   "created": "2026-11-23",
@@ -18,6 +18,7 @@
   "coord": "raw_page_px@top-right",
   "scorer": "cv open_guji_cv/eval/cut_bench.py（score：2d；gate：出口闸 cut_gate）",
   "changelog": [
+    "1.7.0（2026-12-02 CV2）：脉经册 1 的 10 列、13 条格线按人审改（金标变化）：脉经借用史記判官挪线后，Sheldon 12-02 人审，cut-2d 里这些 checked 列「翻转变坏」的线都是新线对（旧金标线偏粗；52:3 slot14 一条取 Sheldon 拖的折线）。来源 dataset cut-judge-review 0.1.0（#343）；明细 maijing/reviews/judge-flip-1202.json。线按折线在格角点处取值写成直线边，tight 不动。旧版不动。",
     "1.0.0（2026-11-28 CV2）：从 ai-team domain/CV/A22/cut-bench/gold/ 搬来，内容不改",
     "1.0.1（2026-11-29 CV2）：脉经册号 01→1（统一册号位数），金标文件 01-*.jsonl 改名 1-*.jsonl、bench.json 册键与 source.vol 改 1；格与列内容不变",
     "1.1.0（2026-11-29 CV2）：加汉书 hanshu/（册 26、02 各 15 页，random 10＋hard 5；草稿＝cv dev 3a8afab 切字，Sheldon 11-28 整列抽查 239 列：230 列 checked（checked_level count）、9 列 needs_fix 不计分；26:10、02:2 是卷首页）",
