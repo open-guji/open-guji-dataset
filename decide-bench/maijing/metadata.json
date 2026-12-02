@@ -1,6 +1,6 @@
 {
  "name": "decide-bench/maijing",
- "version": "1.1.0",
+ "version": "1.1.1",
  "schema_version": 1,
  "description": "第四步定字·脉经第 1 册测试集：从 decide-bench/book-human/99k3i35yww（Sheldon 人裁）冻结，按 u 的身份账框绑到冻结包格号，不新标",
  "created": "2026-12-02",
@@ -24,8 +24,8 @@
   "test_pages": 59,
   "tune_items": 10,
   "dropped": 50,
-  "near_1202_ok": 266,
-  "near_1202_wrong_pending": 9
+  "near_1202_items": 274,
+  "near_1202_seg": 1
  },
  "build_stats": {
   "events-no-u:01旧格号在身份账查不到": 8,
@@ -77,6 +77,6 @@
   "covered": 0
  },
  "subsets": {
-  "near-1202": "形近簇快审 2026-12-02（Sheldon，275 格：对 266、不对 9），不并进 items.jsonl；见 near-1202/README.md"
+  "near-1202": "形近簇快审＋组内选字 2026-12-02（Sheldon）：274 格定字（含不对后选字 8 格，严格码位）、1 格切分错不计分；不并进 items.jsonl；见 near-1202/README.md"
  }
 }
