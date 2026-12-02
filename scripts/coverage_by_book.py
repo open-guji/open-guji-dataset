@@ -25,7 +25,7 @@ STEPS = [
     ('1b 闸·页型', ['page-type']),
     ('1c 印章', ['seal-box']),
     ('2a 拉直', ['page-geometry', 'char-segmentation/column-warp']),
-    ('2b 字带左右边', ['char-segmentation/band-ink', 'char-segmentation/side-rule']),
+    ('2b 字带左右边', ['char-segmentation/band-ink', 'char-segmentation/side-rule', 'char-segmentation/cut-lr-frame']),
     ('2c 列端字', ['char-segmentation/cut-frame', 'char-segmentation/frame-end-crop', 'char-segmentation/frame-recall/*',
                 'char-segmentation/column-end-class', 'char-segmentation/frame-strip', 'char-segmentation/stain-ruler/*',
                 'char-segmentation/cut-frame-train']),
