@@ -20,6 +20,12 @@ def _walk(o,acc):
 def mach(cid):
     acc={}; _walk(json.load(open('/home/user/mai-jing/products/2/char_decide/p%04d.json'%int(cid.split(':')[1]))),acc); return acc.get(cid)
 docs={os.path.basename(f)[:-5]:json.load(open(f)) for f in sorted(glob.glob('/home/user/run/rev6/review/*.json'))}
+# 2:26:12:18（u6278）用户判「鼠」错、未给替代字，等用户定（CV0 12-02 问是否「䑕」）后另开 PR；本版不收
+DROP={"2:26:12:18"}
+docs={k:v for k,v in docs.items() if v.get('id') not in DROP}
+for v in docs.values():
+    if 'ids' in v: v['ids']=[i for i in v['ids'] if i not in DROP]
+    if 'page_items' in v: v['page_items']=[i for i in v['page_items'] if i.get('id') not in DROP]
 out=[]
 for k,d in docs.items():
     if not k.startswith('i_'): continue

@@ -15,7 +15,7 @@
 | `artifact-only/` | 217 | 仅旧格号 | 标注页里有、但中心库人裁事件按格号找不到的标注：多是「不对」（`wrong` 77）、「切分错」（`seg` 51），以及 11-20 字形快审表 77 格整页确认（[QJtDPdiT…](https://claude.ai/artifact/QJtDPdiTn3i1S5Fh8Z8uhR)）没落事件 |
 | `v2-quick-1130/` | 142 | `(book=2, u)` | 第 2 册 cv 0.10.2 重跑后按簇快审页（[artifact](https://claude.ai/artifact/SmFGcdVaembogFpgc5hpzr)，`cards` 集合）：定字 133、看不清 9。用户审到一半停（切分问题多），其中 61 格所在列被 seg check 标出，`status=uncertain`；`raw-cards.jsonl` 是原件 |
 | `v2-clean-1130/` | 138 | `(book=2, u)` | 第 2 册 cv 0.10.5 新 main 上只取 seg check 未标列的待审格（[artifact](https://claude.ai/artifact/JuW3VCChPK9uiwiLLwAdR9)，`cards` 集合）：两可＋认字 38 格（定字 35，其中改字 11；「错」3＝机器字错没给正字，`verdict=wrong`）；大模型先判的 100 格人看过：照大模型 82、看不清 8、切错 10 |
-| `v2-look6-1202/` | 6 | `(book=2, u)` | 第 2 册 6 格异体抽检页（[artifact](https://claude.ai/artifact/8uDAudXuBuAmBhHpbkxPVf)，`review` 集合，char_grid 1.4.1）：MJ 看图写的 level=ai 裁定交用户复核。确认 5（爲×2、蓋、虵、陷）；u 6278（2:26:12:18）用户判 AI 给的「鼠」不对、未给替代字，`verdict=wrong`、`status=open`；`raw-review.jsonl` 是原件 |
+| `v2-look6-1202/` | 5 | `(book=2, u)` | 第 2 册 6 格异体抽检页（[artifact](https://claude.ai/artifact/8uDAudXuBuAmBhHpbkxPVf)，`review` 集合，char_grid 1.4.1）：MJ 看图写的 level=ai 裁定交用户复核，确认 5（爲×2、蓋、虵、陷）。第 6 格 u 6278（2:26:12:18）用户判「鼠」不对、待用户定字，不在本版；`raw-review.jsonl` 是原件（已去掉该格） |
 | `ai-ctx-1130/` | 211 | `(book=2, u)` | 大模型（claude-opus-5-5）按上下文判的文意类待审，`label_origin=ai`、`status=ai_unverified`，**不是人裁，不当金标计分**；sure 165、不确定 16、判为异体选形 30；`run_llm.py` 是调用脚本 |
 | `artifacts-raw/` | 16 份 | — | 16 张标注页数据库原样导出（`index.json` 是每页文档数与回流对照）；`project-files/` 是项目文件夹里的码位页人审 143 格、聚类不对 69 格 |
 
@@ -37,7 +37,7 @@
 
 ## 版本
 
-- 0.2.3（2026-12-02）：追加 `v2-look6-1202`（人标 6 格）。
+- 0.2.3（2026-12-02）：追加 `v2-look6-1202`（人标确认 5 格）。
 
 - 0.2.2（2026-11-30）：`v2-clean-1130` 补入大模型先判、人看过的 100 格（共 138）。
 
