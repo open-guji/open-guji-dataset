@@ -23,7 +23,8 @@
 | 3d 其他特征 | 140 | 176 | — | 8 | — | — | — |
 | 4b 上下文 | 916 | 1,639 | — | — | — | — | — |
 | 4c 格况 | 1,244 | 3,007 | — | 5,404 | — | — | — |
-| 定字收尾 | 3,748 | 21,882 | 128 | 8,536 | 8,827 | 359 | — |
+| 定字 bench 冻结集（与上行有重叠） | 3,444 | 7,644 | — | 8,207 | 3,002 | — | — |
+| 定字收尾 | 3,748 | 21,882 | 128 | 8,536 | 8,828 | 359 | — |
 
 ## 各小步计入的分片
 
@@ -45,11 +46,12 @@
 - **3d 其他特征**：`cell-traits/gold/border`、`cell-traits/gold/cut`、`cell-traits/gold/merged`、`cell-traits/gold/residue`、`cell-traits/gold/stain`
 - **4b 上下文**：`context-correction`、`human-review/zm-wenyi-gold-1120/v1`、`decide-bench/context-rank/988g3f0wsu`（另有 1 条认不出书）
 - **4c 格况**：`decide-bench/cell-state/988g3f0wsu`、`decide-bench/cell-state/995ejelvk0`、`decide-bench/cell-state/siku-zongmu`
+- **定字 bench 冻结集（与上行有重叠）**：`decide-bench/small`、`decide-bench/large`、`decide-bench/maijing`
 - **定字收尾**：`decide-bench/small`、`decide-bench/large`、`decide-bench/human-rulings/988g3f0wsu`、`decide-bench/human-gold-1130/v1`、`decide-bench/human-gold-1130/v2`、`decide-bench/human-gold-1130/v3`、`decide-bench/human-gold-1130/v4`、`decide-bench/book-human/98y6h42f41`、`decide-bench/book-human/99k3i35yww/events-no-u`、`decide-bench/book-human/99k3i35yww/glyph-human`、`decide-bench/book-human/99k3i35yww/v2-clean-1130`、`decide-bench/book-human/99k3i35yww/v2-look6-1202`、`decide-bench/book-human/99k3i35yww/v2-quick-1129`、`decide-bench/book-human/99k3i35yww/v2-quick-1130`、`decide-bench/book-human/99k3i35yww/vol1-u`、`decide-bench/shiji-multi/v1`、`decide-bench/qtw-new`、`rough-bench`、`decide-bench/new-books-1201/v1`、`decide-bench/new-books-1201/v1.1`
 
 ## 已知缺口（bench 测试集层面）
 
-- 2026-12-02｜脈經：decide／decide-gate／decide-groups 测试集未收脉经（v0.10.15 护栏三项无金标不计分）。人标定字金标已有约 7.7k 条在 decide-bench/book-human/99k3i35yww/，应先从中冻结测试集，不需要用户新标。
+- 2026-12-02｜脈經：定字测试集已冻结（decide-bench/maijing v1.0.0，#319，册 1 59 页 1,520 格，全取自人裁）。仍缺：①形近组样本少（56 组都不到 30 格，如 jys 3、ry 3、rr 5、dt 12、hou 4），要补需出形近簇页给用户；②册 2 约 320 格带 u 人标待冻结包选定后绑定；③册 03–06 1,529 条老人裁待出包与身份账。②③不需新标。
 
 ## 待重键（stale，不计入上表）
 
