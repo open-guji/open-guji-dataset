@@ -42,6 +42,7 @@ STEPS = [
     ('4b 上下文', ['context-correction', 'context-correction/*/*', 'human-review/zm-wenyi-gold-1120/*', 'confusable-context',
                 'decide-bench/context-rank/*']),
     ('4c 格况', ['decide-bench/cell-state/*']),
+    ('定字 bench 冻结集（与上行有重叠）', ['decide-bench/small', 'decide-bench/large', 'decide-bench/maijing']),
     ('定字收尾', ['decide-bench/small', 'decide-bench/large', 'decide-bench/human-rulings/*', 'decide-bench/human-gold-1130/*',
               'decide-bench/book-human/*', 'decide-bench/book-human/*/*', 'decide-bench/shiji-multi/*', 'decide-bench/qtw-new',
               'rough-bench', 'decide-bench/new-books-1201/*']),
@@ -163,8 +164,9 @@ def main():
 
 # 已知缺口（bench 层面；人工维护，CV0 标注调度）
 GAPS = [
-    ('2026-12-02', '脈經', 'decide／decide-gate／decide-groups 测试集未收脉经（v0.10.15 护栏三项无金标不计分）。'
-     '人标定字金标已有约 7.7k 条在 decide-bench/book-human/99k3i35yww/，应先从中冻结测试集，不需要用户新标。'),
+    ('2026-12-02', '脈經', '定字测试集已冻结（decide-bench/maijing v1.0.0，#319，册 1 59 页 1,520 格，全取自人裁）。仍缺：'
+     '①形近组样本少（56 组都不到 30 格，如 jys 3、ry 3、rr 5、dt 12、hou 4），要补需出形近簇页给用户；'
+     '②册 2 约 320 格带 u 人标待冻结包选定后绑定；③册 03–06 1,529 条老人裁待出包与身份账。②③不需新标。'),
 ]
 
 
