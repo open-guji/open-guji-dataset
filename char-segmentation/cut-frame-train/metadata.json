@@ -1,0 +1,14 @@
+{
+  "name": "cut-frame-train",
+  "version": "0.1.0",
+  "schema_version": 1,
+  "description": "字与框切分训练标注（只许训练、不进评测）：朱楓林集册 2、脉经册 2 列首尾字框难例各 100 格，人审「框对不对」。ok 格＝算法框经人看没标错（tight 按 0.5.0 口径收边）；excluded＝人判坏（tags human_bad_1202，tight 为 null，无正确框）。字段与 cut-frame 相同，split 一律 train。",
+  "created": "2026-12-02",
+  "owner": "CV2",
+  "books": {"mbj": "朱楓林集册 2（98y6h42f41）", "maijing": "脉经册 2（99k3i35yww）"},
+  "coord": "raw_page_px@top-right，tight=[x0,y0,x1,y1]，与 cell_shrink bbox_page 同空间",
+  "source": "Sheldon 2026-12-01 夜在 col_check 页（单格卡，bad／page_ok）人审；挑样 q7 mine_ends：列端外沿 20% 内最长横墨线/框宽＋旗标加分，难例 75＋对照 25（stratum tb／ctl）；只取 testsets/<书>/pages.yaml 之外的页。",
+  "counts": {"mbj": {"ok": 96, "excluded": 4}, "maijing": {"ok": 91, "excluded": 9}},
+  "note": "在 cut-frame 之外另开目录：避免动 bench cut-2e-frame 的基线。脉经册 2 另有页在测试册，训练前仍须对 testsets 页表再排除一次。",
+  "changelog": ["0.1.0（2026-12-02 CV2）：首版 200 格"]
+}
