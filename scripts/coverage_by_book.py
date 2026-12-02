@@ -3,7 +3,7 @@
 
 用法：python3 scripts/coverage_by_book.py > COVERAGE.md
 口径：只数「人标或人核过」的有效条目——label_origin 不是 silver/ai*/align/vision/synth/model_visual，
-status 不是 draft/needs_fix/fixed_pending/stale/uncertain。cut-bench 按列数，其余按条（格／页／列，见分片 README）。
+status 不是 draft/needs_fix/fixed_pending/stale/uncertain/retired/void（void＝作废条，如认不出、非缺陷的切分点选）。cut-bench 按列数，其余按条（格／页／列，见分片 README）。
 小步与分片的对应以 STEP_MAP.md 为准；新增分片时在下面 STEPS 里补一行。
 """
 import collections, glob, json, os, re, sys
@@ -14,7 +14,7 @@ IDS = [('988g89tszv', '汉书'), ('98y6h42f41', '朱楓林集'), ('988g7gsqhd', 
        ('995ejelvk0', '全唐文'), ('988g3f0wsu', '史記'), ('96mid1ogzk', '殿本')]
 CUTBENCH_DIR = {'dianben': '殿本', 'shiji': '史記', 'hanshu': '汉书', 'qtw': '全唐文', 'maijing': '脈經', 'mbj': '朱楓林集'}
 NOT_GOLD_ORIGIN = re.compile(r'^(silver|ai|ai_vision|ai_audit|align|vision|synth|model_visual)$')
-NOT_ACTIVE = {'draft', 'needs_fix', 'fixed_pending', 'stale', 'uncertain', 'retired'}
+NOT_ACTIVE = {'draft', 'needs_fix', 'fixed_pending', 'stale', 'uncertain', 'retired', 'void'}
 
 # 自动生成的大表（形近对全量等），不算人标金标
 EXCLUDE = {'glyph-match/nearform-qtw', 'char-ocr'}
@@ -47,7 +47,8 @@ STEPS = [
     ('定字 bench 冻结集（与上行有重叠）', ['decide-bench/small', 'decide-bench/large', 'decide-bench/maijing']),
     ('定字收尾', ['decide-bench/small', 'decide-bench/large', 'decide-bench/human-rulings/*', 'decide-bench/human-gold-1130/*',
               'decide-bench/book-human/*', 'decide-bench/book-human/*/*', 'decide-bench/shiji-multi/*', 'decide-bench/qtw-new',
-              'rough-bench', 'decide-bench/new-books-1201/*']),
+              'rough-bench', 'decide-bench/new-books-1201/*', 'human-review/dz-pages-1202/*',
+              'human-review/sj-pick26-1202/*']),
 ]
 
 
