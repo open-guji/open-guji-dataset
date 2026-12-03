@@ -71,6 +71,7 @@ def main(src_json, out):
         d = out / short
         (d / "pages").mkdir(parents=True, exist_ok=True)
         labels, bench, drop = [], {"book": group[0]["book_id"], "short": short, "vols": {}}, Counter()
+        vol_pages, vol_src = defaultdict(list), defaultdict(list)     # 同一册可以有几个来源（各管各的页；同页不能冻两次）
         for s in group:
             vol, prod, img = str(s["vol"]), Path(s["prod"]), Path(s["img"])
             by_page = defaultdict(list)
@@ -105,10 +106,18 @@ def main(src_json, out):
                        "src": s["src"], "columns": cols}
                 pages.append(rec)
             if pages:
-                with (d / "pages" / f"{vol}.jsonl").open("w", encoding="utf-8") as fo:
-                    for rec in pages:
-                        fo.write(json.dumps(rec, ensure_ascii=False, separators=(",", ":")) + "\n")
-                bench["vols"][vol] = {"pages": [r["page"] for r in pages], "src": s["src"]}
+                dup = {r["page"] for r in pages} & {r["page"] for r in vol_pages[vol]}
+                if dup:
+                    raise SystemExit(f"{short} 册 {vol} 的页 {sorted(dup)} 出现在两个来源里：同一页只能冻一次切分")
+                vol_pages[vol] += pages
+                if s["src"] not in vol_src[vol]:
+                    vol_src[vol].append(s["src"])
+        for vol, pages in vol_pages.items():
+            pages.sort(key=lambda r: r["page"])
+            with (d / "pages" / f"{vol}.jsonl").open("w", encoding="utf-8") as fo:
+                for rec in pages:
+                    fo.write(json.dumps(rec, ensure_ascii=False, separators=(",", ":")) + "\n")
+            bench["vols"][vol] = {"pages": [r["page"] for r in pages], "src": "；".join(vol_src[vol])}
         labels.sort(key=lambda x: (x["vol"], x["page"], x["col"], x["slot"], x["sub"] or ""))
         (d / "labels.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in labels), encoding="utf-8")
         (d / "bench.json").write_text(json.dumps(bench, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
