@@ -141,3 +141,5 @@
 - 6 格 book-text 现字与人裁不同（80、82、86、93、94、98 册各 1）：放错的 3 格通道是 rare_ref、witness3、group_flow（文意规则），
   另 3 格是 group_flow_disagree 降级后未放行；都发生在没接宫官模型的 cv0.7.116 产物上。
 - 生成：`python3 scripts/build_cv3_guan_quickpage_1201.py`。
+## 全唐文 kou 寇𡨥（形近字线，Sheldon 11-27 人裁，2026-12-03 入，v1）
+- `kou/items.jsonl` 460 格（𡨥 401、寇 59），`src=human`，带 `u`、`fold`（册号%5）、`split`（折 0、1＝test：寇 37／𡨥 149；折 2–4＝dev）。冠、他类不是人确认，不入。逐折格数与局限见 `kou/README.md`（寇在折 2、3、4 只有 7、6、9，逐折 test 做不到 ≥10）。
