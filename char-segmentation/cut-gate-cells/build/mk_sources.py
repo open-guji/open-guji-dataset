@@ -59,6 +59,16 @@ def main(items, pinroot, out):
         groups[k].append({'page': r['page'], 'col': r['col'], 'slot': r['slot'], 'sub': r.get('sub'), 'box': r['box'], 'label': 'bad', 'tier': 'pin',
                           'split': 'eval' if r['vol'] in hold else 'train', 'source': 'qtw-four-1202', 'kinds': [r['tag']], 'cls': r['cls']})
         meta[k] = (bid, f"{pinroot}/B/{bid}/{r['vol']}", f"{BOOKS}/{bid}/data_full/{r['vol']}", '去掉人定切分后 cv dev 自动重切（2026-12-01，pinmine B 臂），真值＝现行主包里人钉的框')
+    # 12-03 脉经出口闸核对（mj_audit_cells.jsonl）：字框质量模型在「金标说对」的列上报的格，CV2 原图 1 倍连邻格逐格看。
+    # 这些格是被模型挑出来的（坏格必然被它报、好格全是它的误报），所以记 split=train，不进主指标；用处是以后训练的难例。
+    for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mj_audit_cells.jsonl'), encoding='utf-8'):
+        r = json.loads(l)
+        k = ('maijing', r['vol'], 'audit')
+        groups[k].append({'page': r['page'], 'col': r['col'], 'slot': r['slot'], 'sub': r.get('sub'), 'box': r['box'], 'label': r['label'],
+                          'tier': 'audit', 'split': 'train', 'source': 'gate-audit-1203', 'kinds': r['kinds'],
+                          **({'note': r['note']} if r.get('note') else {})})
+        meta[k] = ('99k3i35yww', f'{SRC}/maijing/1', f'{SRC}/maijing/1/img',
+                   'cv v0.10.27 不带人钉的自动切分（cut-gate 20261203-022448，脉经册 1）')
     srcs = [{'short': k[0], 'book_id': meta[k][0], 'vol': k[1], 'prod': meta[k][1], 'img': meta[k][2], 'src': meta[k][3], 'labels': v}
             for k, v in sorted(groups.items(), key=lambda x: (x[0][0], x[0][1], len(x[0])))]
     json.dump(srcs, open(out, 'w', encoding='utf-8'), ensure_ascii=False)
