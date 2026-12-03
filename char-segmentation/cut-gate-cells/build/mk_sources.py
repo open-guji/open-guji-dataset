@@ -44,6 +44,21 @@ def main(items, pinroot, out):
                               'label': 'bad' if r['pk'] == 'bad' else 'ok', 'tier': 'pin', 'split': 'eval' if r['vol'] in hold else 'train',
                               'source': 'pinmine', 'kinds': kinds, 'foreign_frac': r['pf'], 'trunc_frac': r['pt']})
             meta[k] = (bid, f"{pinroot}/B/{bid}/{r['vol']}", f"{BOOKS}/{bid}/data_full/{r['vol']}", '去掉人定切分后 cv dev 自动重切（2026-12-01，pinmine B 臂），真值＝现行主包里人钉的框')
+    # QTW 12-02 交的四类漏检例（label_four.py 对到格）：已有标签的格只补类型，没有的（多是「金标那里根本没有格」的空白／印墨／噪点格）新增为坏格
+    import os
+    four = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'qtw_four_cells.jsonl')
+    short, bid, hold = PIN['qtw']
+    for l in open(four, encoding='utf-8'):
+        r = json.loads(l)
+        k = (short, r['vol'], 'pin')
+        old = next((x for x in groups.get(k, []) if (x['page'], x['col'], x['slot'], x.get('sub')) == (r['page'], r['col'], r['slot'], r.get('sub'))), None)
+        if old is not None:
+            if old['label'] == 'bad' and r['tag'] not in old['kinds']:
+                old['kinds'].append(r['tag']); old['cls'] = r['cls']
+            continue
+        groups[k].append({'page': r['page'], 'col': r['col'], 'slot': r['slot'], 'sub': r.get('sub'), 'box': r['box'], 'label': 'bad', 'tier': 'pin',
+                          'split': 'eval' if r['vol'] in hold else 'train', 'source': 'qtw-four-1202', 'kinds': [r['tag']], 'cls': r['cls']})
+        meta[k] = (bid, f"{pinroot}/B/{bid}/{r['vol']}", f"{BOOKS}/{bid}/data_full/{r['vol']}", '去掉人定切分后 cv dev 自动重切（2026-12-01，pinmine B 臂），真值＝现行主包里人钉的框')
     srcs = [{'short': k[0], 'book_id': meta[k][0], 'vol': k[1], 'prod': meta[k][1], 'img': meta[k][2], 'src': meta[k][3], 'labels': v}
             for k, v in sorted(groups.items(), key=lambda x: (x[0][0], x[0][1], len(x[0])))]
     json.dump(srcs, open(out, 'w', encoding='utf-8'), ensure_ascii=False)

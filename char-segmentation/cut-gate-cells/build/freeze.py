@@ -8,7 +8,8 @@ sources.json：[{"short": "shiji", "book_id": "…", "vol": "42", "prod": "<产�
                "labels": [{"page", "col", "slot", "sub", "box"(左上原点), "label": "bad|ok", "tier", "split", "source", …}]}]
 标签里的 box 与产物里同格的框差 > 6px 的不收（产物不是标注时那一份）。
 """
-import hashlib, json, sys
+import hashlib
+import os, json, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from PIL import Image
@@ -61,7 +62,12 @@ def main(src_json, out):
     for s in srcs:
         by_short[s["short"]].append(s)
     counts = {}
+    only = set(filter(None, os.environ.get("ONLY", "").split(",")))   # 只重建这几本（别的书原样留着，counts.json 只换这几项）
+    if only and (out / "counts.json").exists():
+        counts = json.loads((out / "counts.json").read_text(encoding="utf-8"))
     for short, group in by_short.items():
+        if only and short not in only:
+            continue
         d = out / short
         (d / "pages").mkdir(parents=True, exist_ok=True)
         labels, bench, drop = [], {"book": group[0]["book_id"], "short": short, "vols": {}}, Counter()
