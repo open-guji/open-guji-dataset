@@ -12,7 +12,7 @@ verify_pair_cov 排序）。与 `char-clustering`（聚类 purity）互补：
 | [pairs-qtw](pairs-qtw/) | 图块对 | 26,587 | 全唐文人裁金标（006）派生 |
 | [advset-siku-v2](advset-siku-v2/)、[advset-shiji](advset-shiji/)、[advset-qtw](advset-qtw/) | 题（留出字刻例＋候选） | 1,550／919／1,704 题 | 3a 子基准 A2「库外拒识」：库里没有的字 vs 形近对家与生产粗排候选，量匹配层误认（cv `scripts/eval_advset.py`；2026-11-23 冻结，见下节） |
 | [damaged-siku-v2](damaged-siku-v2/)、[damaged-shiji](damaged-shiji/) | 查询格＋固定候选池 | 554／261 格 | 3a 子基准 A5 退化：真实残损（残笔／细笔／对照），字是人裁（cv `scripts/eval_match_pool.py`；2026-11-23 冻结） |
-| [openset-regress](openset-regress/) | 格（人裁金标＋期望降档／不降） | 5 格（攒够 30 再登 bench） | 3a 库外反证 open_set 真错回归集（CV3 Q2，2026-12-01 起） |
+| [openset-regress](openset-regress/) | 格（人裁金标＋期望降档／不降） | 12 格（含 align 7；攒够 30 再登 bench） | 3a 库外反证 open_set 真错回归集（CV3 Q2，2026-12-01 起） |
 | [bench](bench/) | 分档标注＋基线 | 3 书 | 新图×字形库 比对基准（查询用 char-clustering 三书人裁分片，2026-11-06） |
 
 

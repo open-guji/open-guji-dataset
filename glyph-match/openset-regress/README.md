@@ -13,3 +13,10 @@ CV3 Q2，2026-12-01 起。收「整册影子里库外反证超阈（会被降档
 - 出数与分析：ai-team `domain/CV/CV3/Q2-库外拒识-2026-12-01/README.md`。
 
 - `pending.jsonl`：还没有人裁的候选（`label_origin=pending_human`，`gold_guess` 是 CV3 看图的判断，**不算金标**，不进评测）；人裁定后挪进 `cells.jsonl`。现 1 格：全唐文 061:170:1:2（3a 判 𤆌，图像「发」，lead 0.0278 未过阈 0.03，应拦的漏拦例）。
+
+## 2026-12-04 增补：史記 20 避讳缺笔 7 格（keep）
+- `cells.jsonl` 加 7 格（𤣥×5、𢎞×2；身份＝988g3f0wsu＋vol 20＋u），`expect=keep`：3a 判对，open_set 超阈降档＝误降。成因：史記库按避讳缺笔形收 𤣥、𢎞，正字 玄、弘 不在库，`variants.json` 无这两条直接边（见 cv doc/开关登记表 open_set 条）。
+- **`label_origin=align`（非人裁）**：这 7 格史記 20 没有人裁事件（查过 events/rulings），金标来自整理本×参校本多证人一致＋看图确认缺笔形；`align` 在 COVERAGE 里不算人标。SJ 确认口径后可升 `human_rule`。
+- `pending.jsonl` 加 2 格（馬 u5053、貞 u5080，也是影子期超阈的误降，lead 0.0383／0.0393）：旧包字块图带了邻字残笔，等用 dev 几何重出图、人裁后再进。
+- 字块图取自册 20 产物包 cv0.7.112（g30-a2），与影子期 dev 产物几何可能差几像素；回放时以 u 找格、以 patch 作参考图。
+- 现 cells.jsonl 12 格（人裁／human_rule 5＋align 7），离 30 格登 bench 仍差。
