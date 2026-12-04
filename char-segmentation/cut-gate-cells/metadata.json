@@ -1,15 +1,15 @@
 {
   "name": "cut-gate-cells",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "schema_version": 1,
   "description": "出口闸格级检测（字框外来墨规则、字框质量模型）的评测集：人判过对错的字框，连同标注时那一页的切分结果一起冻结；bench 不重跑切分，直接在冻结的框上调检测函数，量坏格检出率、好格误报率、查准。",
   "created": "2026-12-02",
-  "status": "可用（史記、全唐文、脉经；human 66 格＋pin 6643 格＋audit 30 格）",
+  "status": "可用（史記、全唐文、脉经；human 66 格＋pin 8580 格＋audit 99 格）",
   "owner": "CV2",
   "sample_unit": "格（cell_shrink 字紧框）",
   "books": {
-    "988g3f0wsu": "史記：human 42；pin 36 册（eval＝06、21、28、29、32、34）",
-    "995ejelvk0": "全唐文：human 053；pin 22 册（eval＝055、056）",
+    "988g3f0wsu": "史記：human 42；pin 36 册（eval＝06、21、28、29、32、34）；audit 34 格（side-scan-1204，现行主包，只进 train 份）",
+    "995ejelvk0": "全唐文：human 053；pin 22 册（eval＝055、056）；audit 33 格（side-scan-1204，现行主包，只进 train 份）",
     "99k3i35yww": "脉经：human 册 2；audit 册 1（32 格，只进 train 份）；pin 册 1（eval，761 格）、册 2（train，1176 格）"
   },
   "coord": "pages 里 bbox_page＝raw_page_px@top-right（同 cell_shrink）；labels 里 box＝左上原点；page_sha256＝原图页 png 的 sha256",
@@ -25,6 +25,7 @@
     "0.3.0（2026-12-03 CV2）：加脉经册 1 的 30 格（tier audit、split train、source gate-audit-1203；坏 14、好 16）：cellq_v2 在金标判对的列上报的格，CV2 原图 1 倍逐格看定。不进主指标（样本是模型自己挑的），留作训练难例与回归样本。脉经 9→39 格，全集 6709→6739，评测份不变（1586）。",
     "0.4.0（2026-12-03 CV2）：新增 maijing/pinned_labels.jsonl（64 格，脉经册 2 pins5 包，不进主指标、counts.json 不计）：Sheldon 试读页点「切分有问题」的 6 格（人钉格 4、自动格 2，全坏；source mj2-trial-1203，同批字的人标在 decide-bench/book-human 0.2.6）＋人钉格按钉框过 cellq_v2 ≥0.95 的 58 格 CV2 逐格核对（坏 13、列端钉框带版框线 15、好 30；source pin-audit-1203）。出口闸对人钉格不打分，这批是这个盲区的第一批标签；量法见 cv scripts/cut_recheck.py。原有 6739 格不变。",
     "0.5.0（2026-12-03 CV2）：脉经加人钉列挖出的 1937 格（tier pin、source pinmine-mj-1203）＋2 格 audit：去掉人定切分后 cv dev（0.10.31）自动重切册 1、2 的人钉页，与现行主包的人钉框逐格比墨量；判坏的 77 格 CV2 原图 1 倍逐格看（真错 74、不收 3），另抽看模型高分的干净格 31 格（不收 3、改 audit 坏 2）。册 1 记 eval（坏 50、好 711），册 2 记 train（坏 24、好 1152；cellq 训练取过册 2 干净格）。脉经评测格 9 → 770（坏 54），CV0 12-03 要求扩格（首标 recall 0.25、n=39 太小）。freeze.py 支持同一册几个切分来源。本机量（按册真实配置，只有规则旗）：检出 13/54、误报 9/716；开 cellq_v2：检出 42/54、误报 18/716，拦截档 29/54、误报 2。史記、全唐文不变。",
-    "0.5.1（2026-12-03 CV2，CV0 定）：脉经评测份坏格加一类 kinds `char_like`＝「并或劈之后，只看框内像一个写得正常的字」（一止→像「正」、脣口、人月、實上半、只切到一横等）。54 格坏格 CV2 原图 1 倍逐格看（不看模型分），11 格；判据：框边不压笔画、框内部件之间没有比字内笔画间距明显更大的白缝、框高不超过正常字约 1.6 倍（两个小注字上下并成细高格的不算）。这类图上看不出错，要靠字层兜底，bench 另报不含这类的检出率 recall_visible；label 没动，主指标不变。明细 build/mj_char_like.jsonl；maijing/bench.json 记 char_like 已看过。史記、全唐文还没看（没这一类不等于 0）。"
+    "0.5.1（2026-12-03 CV2，CV0 定）：脉经评测份坏格加一类 kinds `char_like`＝「并或劈之后，只看框内像一个写得正常的字」（一止→像「正」、脣口、人月、實上半、只切到一横等）。54 格坏格 CV2 原图 1 倍逐格看（不看模型分），11 格；判据：框边不压笔画、框内部件之间没有比字内笔画间距明显更大的白缝、框高不超过正常字约 1.6 倍（两个小注字上下并成细高格的不算）。这类图上看不出错，要靠字层兜底，bench 另报不含这类的检出率 recall_visible；label 没动，主指标不变。明细 build/mj_char_like.jsonl；maijing/bench.json 记 char_like 已看过。史記、全唐文还没看（没这一类不等于 0）。",
+    "0.6.0（2026-12-04 CV2）：加左右截半扫描命中的 67 格（tier audit、split train、source side-scan-1204）：Book 用 cv #2588 foreign_scan --side-min 0.3 扫 v0.1 册现行主包（史記 42 册、全唐文 60 册、脉经册 1）命中 81 格，CV2 原图 1 倍逐格看：左右截半 30、上下边框进框 15、带进下格字顶 2、其余 34 格是鱼尾、界行、邻列笔画等误报（判定全表 build/side_scan_1204.jsonl）。全唐文 33 格（坏 25、好 8）、史記 34 格（坏 19、好 15）进 labels.jsonl，连现行主包那一页的切分一起冻（新冻全唐文 19 页、史記 27 页）；史記 2 格所在的页已按别的切分冻过，另存 shiji/side_scan_labels.jsonl；脉经 10 格全是误报、不收。样本是规则自己挑的，不进主指标，留作 cell_side_clip 的回归样本。全唐文 1316→1349 格、史記 5384→5418 格，评测份不变。增量脚本 build/add_side_scan.py。"
   ]
 }
