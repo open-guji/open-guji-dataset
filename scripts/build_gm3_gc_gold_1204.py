@@ -10,7 +10,7 @@ TRUTH={'15:24:4:19':('大','active',''),'35:24:5:9a':('不','active',''),'35:24:
 '41:82:2:15b':('巴','active',''),'006:146:8:19':('宫','active',''),'019:133:6:15':('搉','active',''),'020:17:5:3':('嗚','active',''),
 'vol01:56:8:-1':('天','active','AI 字天，人标同 AI'),'vol01:141:6:14':('宋','active',''),'vol02:152:3:21':('二','active',''),
 }
-EXCL={'35:24:4:6b':'人标看不清，不留作样本','030:153:1:9':'人标看不清；CV0 确认切分错（百顶横切进上一格），已交 QTW 钉位','07:54:3:10':'人标页未标','08:11:3:17':'戍/戌 属文渊阁混用字组，只能靠文意，不作 3a 的 G/C 金标（用户 12-03）；人标得戌，留作混用组资料'}
+EXCL={'35:24:4:6b':'人标看不清，不留作样本','030:153:1:9':'出图用了 b14 重切前的旧切分，u23252 已并入 u23251（退役），现 :8 百、:9 十；人标无效，不留样本（CV0 12-04 更正）','07:54:3:10':'人标页未标','08:11:3:17':'戍/戌 属文渊阁混用字组，只能靠文意，不作 3a 的 G/C 金标（用户 12-03）；人标得戌，留作混用组资料'}
 rows=[];excl=[]
 for x in meta:
     c=x['cell']
@@ -23,7 +23,7 @@ for x in meta:
     shutil.copy(crops/x['file'],out/'crops'/x['file'])
 with open(out/'items.jsonl','w',encoding='utf-8') as f:
     for r in rows: f.write(json.dumps(r,ensure_ascii=False)+'\n')
-json.dump({'name':'decide-bench/gm3-gc-gold-1204','version':'1.0.1','schema_version':1,'created':'2026-12-04','total_samples':len(rows),'sample_unit':'字格',
+json.dump({'name':'decide-bench/gm3-gc-gold-1204','version':'1.0.2','schema_version':1,'created':'2026-12-04','total_samples':len(rows),'sample_unit':'字格',
  'status_counts':{s:sum(r['status']==s for r in rows) for s in ('active',)},'label_origin_counts':{'human':len(rows)},'labeled_at':'2026-12-04','excluded':excl},
  open(out/'metadata.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
 print(len(rows),len(excl))
