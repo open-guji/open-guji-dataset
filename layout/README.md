@@ -112,3 +112,5 @@ python -m open_guji_cv.eval.layout_bench --products <产物根> --book vol05 \
 
 ## 殿本 03:98 抬头列（12-01，CV1）
 殿本 vol03:98 第 7 列抬头（世祖章皇…）折线金标，`keben-body|headraise`，页表 rev5，原图 sha256 `9b9cd0c1…7151`。0.7.116 估值预填，Sheldon 12-01 在标注页核定。用途：回归护栏，dev 版 vline_track 曾把该页 head_raise 判没（0.7.116 有），殿本升钉前必须过。
+
+**12-04 对账（CV1）**：ZM 的人裁事件 `vol03:98:7 raised=yes n_raised=1`（已推中心库）与本条金标一致（同页同列，抬头一格）。不另开分片、不重复入库；护栏就是本条。dev（cv v0.10.27+）现测：`border_detect` 03 册 p98 `head_raise=[{col:7, inner_y≈51, outer_y≈13}]`，金标折线内框 y≈52–58，过。
