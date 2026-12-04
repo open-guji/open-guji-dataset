@@ -49,7 +49,7 @@
 - **4b 上下文**：`context-correction`、`human-review/zm-wenyi-gold-1120/v1`、`decide-bench/context-rank/988g3f0wsu`（另有 1 条认不出书）
 - **4c 格况**：`decide-bench/cell-state/988g3f0wsu`、`decide-bench/cell-state/995ejelvk0`、`decide-bench/cell-state/siku-zongmu`
 - **定字 bench 冻结集（与上行有重叠）**：`decide-bench/small`、`decide-bench/large`、`decide-bench/maijing`
-- **定字收尾**：`decide-bench/small`、`decide-bench/large`、`decide-bench/human-rulings/988g3f0wsu`、`decide-bench/human-gold-1130/v1`、`decide-bench/human-gold-1130/v2`、`decide-bench/human-gold-1130/v3`、`decide-bench/human-gold-1130/v4`、`decide-bench/book-human/98y6h42f41`、`decide-bench/book-human/99k3i35yww/events-no-u`、`decide-bench/book-human/99k3i35yww/glyph-human`、`decide-bench/book-human/99k3i35yww/v2-clean-1130`、`decide-bench/book-human/99k3i35yww/v2-look6-1202`、`decide-bench/book-human/99k3i35yww/v2-quick-1129`、`decide-bench/book-human/99k3i35yww/v2-quick-1130`、`decide-bench/book-human/99k3i35yww/v2-rev350p1-1202`、`decide-bench/book-human/99k3i35yww/v2-trial2-1203`、`decide-bench/book-human/99k3i35yww/vol1-u`、`decide-bench/shiji-multi/v1`、`decide-bench/qtw-new`、`rough-bench`、`decide-bench/new-books-1201/v1`、`decide-bench/new-books-1201/v1.1`、`human-review/dz-pages-1202/v3`、`human-review/sj-pick26-1202/v1`
+- **定字收尾**：`decide-bench/small`、`decide-bench/large`、`decide-bench/human-rulings/988g3f0wsu`、`decide-bench/human-gold-1130/v1`、`decide-bench/human-gold-1130/v2`、`decide-bench/human-gold-1130/v3`、`decide-bench/human-gold-1130/v4`、`decide-bench/book-human/98y6h42f41`、`decide-bench/book-human/99k3i35yww/events-no-u`、`decide-bench/book-human/99k3i35yww/glyph-human`、`decide-bench/book-human/99k3i35yww/v2-clean-1130`、`decide-bench/book-human/99k3i35yww/v2-look6-1202`、`decide-bench/book-human/99k3i35yww/v2-quick-1129`、`decide-bench/book-human/99k3i35yww/v2-quick-1130`、`decide-bench/book-human/99k3i35yww/v2-rev350p1-1202`、`decide-bench/book-human/99k3i35yww/v2-trial2-1203`、`decide-bench/book-human/99k3i35yww/vol1-u`、`decide-bench/shiji-multi/v1`、`decide-bench/qtw-new`、`rough-bench`、`decide-bench/new-books-1201/v1`、`decide-bench/new-books-1201/v1.1`、`human-review/dz-pages-1202/v4`、`human-review/sj-pick26-1202/v1`
 
 ## 已知缺口（bench 测试集层面）
 
@@ -65,7 +65,7 @@
 - `decide-bench/book-human/99k3i35yww/artifact-only`：217 条
 - `decide-bench/book-human/99k3i35yww/events-no-u`：47 条
 - `decide-bench/human-rulings/988g3f0wsu`：22 条
-- `human-review/dz-pages-1202/v3`：3 条
+- `human-review/dz-pages-1202/v4`：3 条
 - `human-review/qtw-995ejelvk0/v1`：61 条
 - `human-review/zm-wenyi-gold-1120/v1`：1 条
 - `near-form-guard/v1`：58 条
