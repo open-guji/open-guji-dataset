@@ -16,7 +16,8 @@
 | `v2-quick-1130/` | 142 | `(book=2, u)` | 第 2 册 cv 0.10.2 重跑后按簇快审页（[artifact](https://claude.ai/artifact/SmFGcdVaembogFpgc5hpzr)，`cards` 集合）：定字 133、看不清 9。用户审到一半停（切分问题多），其中 61 格所在列被 seg check 标出，`status=uncertain`；`raw-cards.jsonl` 是原件 |
 | `v2-clean-1130/` | 138 | `(book=2, u)` | 第 2 册 cv 0.10.5 新 main 上只取 seg check 未标列的待审格（[artifact](https://claude.ai/artifact/JuW3VCChPK9uiwiLLwAdR9)，`cards` 集合）：两可＋认字 38 格（定字 35，其中改字 11；「错」3＝机器字错没给正字，`verdict=wrong`）；大模型先判的 100 格人看过：照大模型 82、看不清 8、切错 10 |
 | `v2-look6-1202/` | 6 | `(book=2, u)` | 第 2 册 6 格异体抽检页（[artifact](https://claude.ai/artifact/8uDAudXuBuAmBhHpbkxPVf)，`review` 集合，char_grid 1.4.1）：MJ 看图写的 level=ai 裁定交用户复核，确认 5（爲×2、蓋、虵、陷）。第 6 格 u 6278（2:26:12:18）用户判「鼠」不对，12-02 05:29Z 确认是「䑕」（0.2.4 补入，与 0.2.3 同批）；`raw-review.jsonl` 是原件 |
-| `v2-trial2-1203/` | 26 | `(book=2, u)` | 第 2 册试读页 26 格（[artifact](https://claude.ai/artifact/KNjFG8A23JqXLJTgEZLn7n)，`review` 集合，char_card 1.6.7，pins5 包）：用户全点 26/26——选字 19（其中与页面候选不同 8）、切分有问题 6、看不清 1。**不是随机样本**：避开 seg check 可疑列后挑的难字。`bbox_xywh` 取标注时（pins5 包）的格；其中 6 格点后经 CV2 复核确有切分错并重钉（22:2、30:5、7:8、6:2、18:10）。**2:18:10:1b 注意**：用户选「肺」，但点选时该格框被切坏，重钉后该格实为「肘」，用此条当字金标前须用户重核 |
+| `v2-trial2-1203/` | 26 | `(book=2, u)` | 第 2 册试读页 26 格（[artifact](https://claude.ai/artifact/KNjFG8A23JqXLJTgEZLn7n)，`review` 集合，char_card 1.6.7，pins5 包）：用户全点 26/26——选字 19（其中与页面候选不同 8）、切分有问题 6、看不清 1。**不是随机样本**：避开 seg check 可疑列后挑的难字。`bbox_xywh` 取标注时（pins5 包）的格；其中 6 格点后经 CV2 复核确有切分错并重钉（22:2、30:5、7:8、6:2、18:10）。**2:18:10:1b 注意**：用户选「肺」，但点选时该格框被切坏，重钉后该格实为「肘」，用此条当字金标前须用户重核（已由 `v2-scatter-1203` 在新框上重判为「肺」） |
+| `v2-scatter-1203/` | 2 | `(book=2, u)` | 脉经第 2 册 18:10 并排小注 1a/1b（零散重判页，CV0 调度）：用户选「肺」「肺」。1b 为 pins6 重钉后新框上的重判，取代 `v2-trial2-1203` 里 2:18:10:1b（点选时框被切坏）的那条。**不是随机样本** |
 | `ai-ctx-1130/` | 211 | `(book=2, u)` | 大模型（claude-opus-5-5）按上下文判的文意类待审，`label_origin=ai`、`status=ai_unverified`，**不是人裁，不当金标计分**；sure 165、不确定 16、判为异体选形 30；`run_llm.py` 是调用脚本 |
 | `artifacts-raw/` | 16 份 | — | 16 张标注页数据库原样导出（`index.json` 是每页文档数与回流对照）；`project-files/` 是项目文件夹里的码位页人审 143 格、聚类不对 69 格 |
 
@@ -38,6 +39,7 @@
 
 ## 版本
 
+- 0.2.7（2026-12-04）：追加 `v2-scatter-1203`（脉经 2:18:10:1a/1b 用户重判，2 格）。
 - 0.2.6（2026-12-03）：追加 `v2-trial2-1203`（脉经第2册试读页 26 格，用户全点）。
 
 - 0.2.5（2026-12-02）：追加 `v2-rev350p1-1202`（脉经第2册待审标注页第1页，用户已点 28 格：切分有问题 19、改字 9、看不清 1；没点的格不收）。『切分有问题』格的 expected.verdict=seg。
