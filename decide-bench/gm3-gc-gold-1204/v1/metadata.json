@@ -1,16 +1,15 @@
 {
  "name": "decide-bench/gm3-gc-gold-1204",
- "version": "1.0.0",
+ "version": "1.0.1",
  "schema_version": 1,
  "created": "2026-12-04",
- "total_samples": 12,
+ "total_samples": 10,
  "sample_unit": "字格",
  "status_counts": {
-  "active": 10,
-  "uncertain": 2
+  "active": 10
  },
  "label_origin_counts": {
-  "human": 12
+  "human": 10
  },
  "labeled_at": "2026-12-04",
  "excluded": [
@@ -25,6 +24,18 @@
    "book": "史記",
    "u": 1883,
    "reason": "戍/戌 属文渊阁混用字组，只能靠文意，不作 3a 的 G/C 金标（用户 12-03）；人标得戌，留作混用组资料"
+  },
+  {
+   "cell": "35:24:4:6b",
+   "book": "史記",
+   "u": 3569,
+   "reason": "人标看不清，不留作样本"
+  },
+  {
+   "cell": "030:153:1:9",
+   "book": "全唐文",
+   "u": 23252,
+   "reason": "人标看不清；CV0 确认切分错（百顶横切进上一格），已交 QTW 钉位"
   }
  ]
 }
