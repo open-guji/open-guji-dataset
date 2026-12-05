@@ -32,7 +32,7 @@
 - 主键＝`page_image_sha256`＋`bbox_xywh`（page_image_px@top-left，金标 quad 的外接框），有 `u` 带上；`col`／`slot`／`sub` 只备查。
 - `char` 取 book-text 现行字格表里这个 u 的字；`src`：`human` 人裁放行、`agree` 放行字＝参校字＝现行文本、`text` 其余有字的格、`unknown` 没有文本。识字主指标只在 human＋agree 上算。
 - 生成：`python scripts/build_cut_bench_chars.py --book <短名> --pack <产物包根> --book-text <检出> --raw <原图根> --write`。本集改了格（升版本）后要重跑；CV2 改金标格数时在版本节列出受影响的列，CV3 跟着重出。
-- 现有：史記 42（6,412 格：agree 6,324、human 27、text 43、unknown 18）、全唐文 12 册（10,654 格：agree 10,308、human 39、text 277、unknown 30）、脉经册 1（59 页 11,337 格：agree 8,910、human 1,484、text 926、unknown 17；册 2 等 book-text 有文本再出，文件头 `skipped_vols`）。
+- 现有：史記 42（6,412 格：agree 6,324、human 27、text 43、unknown 18）、全唐文 12 册（10,654 格：agree 10,308、human 39、text 277、unknown 30）、脉经册 1（59 页 11,337 格：agree 8,910、human 1,484、text 926、unknown 17；册 2 等 book-text 有文本再出，文件头 `skipped_vols`）。汉书（cut-bench 1.8.1，01／02／26 册计分格 7,625，**全部 `src=unknown`**：汉书还没有 book-text，没有字；`read-3a-page` 能 plan 但没有可计分格，等文本到了重出）。
 
 ## 版本
 - 1.8.1（2026-12-05，CV2）：汉书 01 册 61:3（5→7 格）、61:6（7→4 格）按 WYG 新包 #22192（标签 cv0.10.32-c7-g-e3b0c4-b37-wy8-pins1205）取框，1 倍看图全对，needs_fix→checked(cut)，01 册计分 59 列（level=ai）。
