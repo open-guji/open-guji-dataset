@@ -93,6 +93,7 @@
 | 3b 形近字组 | `glyph_near` | [char-groups](char-groups) **主集** | jys 695、ry 1,830、rr 2,442 格 | 殿本 | 己已巳、日曰、入人八，每组一个子目录；4d 也用 |
 | | | [glyph-near/bench3b](glyph-near/bench3b) | 6 册 162,710 格（触发冻图 9,614） | 全唐文、史記、殿本 | 3b 整体：各组触发量、覆盖率、方法间一致率、准确率／弃权、ECE、耗时；每书 test＋fit 两册，fit 册给临时校准按册留出 |
 | | | [human-review/pairkind-1121](human-review/pairkind-1121) v1 | 136 对（人裁 25、自动 111） | 不分书 | 字对是同义异体（V）还是纯形近（C）；Sheldon 11-21 审阅页，按字对挂锚；4d 也可用 |
+| | | [human-review/ai-human-diff-gm3-1204](human-review/ai-human-diff-gm3-1204) v1 | 72 格（active 68、uncertain 3、stale 1） | 殿本、史記、全唐文 | AI 判字与人裁不同的格，GM2 看图定真值（ai，非人金标；exact 28／variant_form 33／context 7）；按 u＋页图 bbox＋页图 sha 挂锚；定字 4b／4d 参考 |
 | | | [char-normalization/codepoint-qtw-995ejelvk0](char-normalization/codepoint-qtw-995ejelvk0) | 4 小步 883 格（2026-11-29 起） | 全唐文 | 码位异体人裁（𨽾隷隸、剌刺疎踈攢攅、遙遥、巿→市），金标挂 u |
 | 3c 按图候选 | `glyph_candidate` | [char-candidates](char-candidates) **主集** | 7,873 | 殿本 4,206、全唐文 2,162、史記 1,505 | 甲层前 1、前 50 命中；4b 也用 |
 | | | [human-review/qtw-995ejelvk0](human-review/qtw-995ejelvk0) v1 | 1,844（active 1,783） | 全唐文 | Sheldon 人审页定字金标，按 u＋页图坐标＋页图 sha 挂锚；快审页与逐格卡分层报；3c/4b 可读 |

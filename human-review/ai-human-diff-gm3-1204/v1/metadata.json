@@ -1,0 +1,38 @@
+{
+ "name": "human-review/ai-human-diff-gm3-1204",
+ "version": "1.0.0",
+ "schema_version": 1,
+ "created": "2026-12-05",
+ "description": "中心库 events 里 AI 判字与人裁不同的 72 格（GM3 12-04 候选），GM2 补 u＋页图 bbox＋页图 sha 并看图定真值；归一批次 22 格已剔除",
+ "total_samples": 72,
+ "sample_unit": "字格",
+ "status_counts": {
+  "active": 68,
+  "uncertain": 3,
+  "stale": 1
+ },
+ "kind_counts": {
+  "exact": 28,
+  "variant_form": 33,
+  "context": 7,
+  "uncertain": 3
+ },
+ "books": {
+  "988g3f0wsu": 12,
+  "995ejelvk0": 44,
+  "96mid1ogzk": 16
+ },
+ "label_origin": "ai",
+ "labeler": "GM2 会话看图（候选 GM3）",
+ "date": "2026-12-05",
+ "book_text_commit": "4f1595d08710c87b84cf71d008dcd01567ae3969",
+ "gold_differs_from_book_text": [
+  "shiji-wyg:vol35:u3569",
+  "shiji-wyg:vol35:u3597",
+  "siku:vol02:u24711",
+  "siku:vol48:u14039",
+  "siku:vol60:u17764",
+  "siku:vol82:u10641"
+ ],
+ "build_command": "python scripts/build_gm2_ai_human_diff_gm3_1204.py --book-text <book-text 检出> --out human-review/ai-human-diff-gm3-1204/v1"
+}
