@@ -1,8 +1,50 @@
 {
  "book": "hanshu",
- "pages_ref": "testsets/hanshu/pages.yaml@1.1.0",
- "pages_sha": "c7e7dcc7cd29c0cd",
+ "pages_ref": "testsets/hanshu/pages.yaml@1.2.0",
+ "pages_sha": "bfe8bacc706915a3",
  "vols": {
+  "01": {
+   "pages": [
+    5,
+    8,
+    10,
+    12,
+    24,
+    33,
+    53,
+    61,
+    65,
+    68,
+    79,
+    112,
+    157,
+    174,
+    179
+   ],
+   "pack": "packs/hanshu",
+   "source": {
+    "book_id": "988g89tszv",
+    "vol": "01",
+    "rev": 3
+   },
+   "page_image_sha256": {
+    "5": "fcd33c74affaa6e8ef93faa7f42551a05890a225508a41c10f74e97ddb913d24",
+    "8": "bf2f71f9e2c806bfcfb97768e747c3b21a5170a81cf57ced4a037cc997b06fb4",
+    "10": "23ee0a6ad427d580a6c6420fdcdd5d7d2e86f3cb90098185178b9e32aa4d737e",
+    "12": "733ca4fc49fb66b330b40d9e27f95d8183579f2028d23c858caf99265ac7bf2b",
+    "24": "f3f58b0a486760c3365aec1b888d2d16197bc67188bae0d9ccbb37323f8bc21e",
+    "33": "b40e89897d005fd8d31c69515e3c801b78f94b9350869dd235740826741c5600",
+    "53": "ed920ed3fac312bccf40a3a7345bd975f86d554373a013c254c250a50ecada8f",
+    "61": "c5ac5807a776cd262b74f0aa9ab2c84642cc2e008bb163a930c9b604cbe7219e",
+    "65": "d32237a424fdbbb0111470c87a8c2d10c46c86bf091653a3a347d39635535fcd",
+    "68": "626c3c58d7941781339c559a1f70f5398050321ec2c9dc494455ca99edd877ae",
+    "79": "a61ecc72af105b798b93b196c585e9bff30e51ee5e9eef5e4a60ceef3e3f21f4",
+    "112": "4b8174b506c66eef3324d8de06ceac2d2eb6d2244bd337bfdaf47d4c9ebfc93f",
+    "157": "6f6ae5e0a79986c02a2f478f4694d6507f1959504e15439aafcb5639f17504df",
+    "174": "67750b100730fafd4fdba9fca4e1012d56c5c2b83d1fe057568874db23e81394",
+    "179": "3845adb2d2e4a490365b3971f0b1492451b27f0da3431a91b375e8a85ca3a1f9"
+   }
+  },
   "02": {
    "pages": [
     2,
@@ -124,6 +166,13 @@
  },
  "splits": {
   "random": {
+   "01": [
+    5,
+    8,
+    112,
+    157,
+    174
+   ],
    "02": [
     2,
     4,
@@ -150,6 +199,18 @@
    ]
   },
   "hard": {
+   "01": [
+    10,
+    12,
+    24,
+    33,
+    53,
+    61,
+    65,
+    68,
+    79,
+    179
+   ],
    "02": [
     14,
     47,
