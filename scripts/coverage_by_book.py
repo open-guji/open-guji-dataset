@@ -48,7 +48,7 @@ STEPS = [
     ('定字 bench 冻结集（与上行有重叠）', ['decide-bench/small', 'decide-bench/large', 'decide-bench/maijing']),
     ('定字收尾', ['decide-bench/small', 'decide-bench/large', 'decide-bench/human-rulings/*', 'decide-bench/human-gold-1130/*',
               'decide-bench/book-human/*', 'decide-bench/book-human/*/*', 'decide-bench/shiji-multi/*', 'decide-bench/qtw-new',
-              'rough-bench', 'decide-bench/new-books-1201/*', 'human-review/dz-pages-1202/v3',
+              'rough-bench', 'decide-bench/new-books-1201/*', 'human-review/dz-pages-1202/v4',
               'human-review/sj-pick26-1202/*']),
 ]
 
