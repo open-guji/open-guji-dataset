@@ -1,7 +1,7 @@
 # 汉书（文淵閣写本） 的共用测试页表（唯一权威；跨板块接口对齐第六节、第十三节）。改页单只改这里，升 version，再跑 python testsets/gen.py bench && python testsets/gen.py testset。
 book: 汉书（文淵閣写本）
 book_id: 988g89tszv
-version: 1.1.0
+version: 1.2.0
 # volumes：整册留出。test＝不进训练／校准／调参；tune＝调参用（旧名 dev）；blind＝定稿前才跑；holdout＝另外按页留出的清单
 volumes:
   test:
@@ -14,10 +14,22 @@ volumes:
 #        cut_split: none＝cut-bench 里只冻结、不计 2d 分。pages_sha 只按 vol、page、tier、split 四个字段算。
 pages:
   - {"vol": "01", "page": 52, "tier": "hard", "split": "test", "added_by": "CV2", "why": "非正文列（版心列、假竖线劈出的半列）金标页，Q12 要；只有 col-kind 金标，不计 2d 分", "page_image_sha256": "0f3cbddbfbde4f81b66030682131ea60470dffca3ade52c0d7b074bf6e7bd9af", "gold": ["col-kind"]}
-  - {"vol": "01", "page": 53, "tier": "hard", "split": "test", "added_by": "CV2", "why": "非正文列（版心列、假竖线劈出的半列）金标页，Q12 要；只有 col-kind 金标，不计 2d 分", "page_image_sha256": "ed920ed3fac312bccf40a3a7345bd975f86d554373a013c254c250a50ecada8f", "gold": ["col-kind"]}
+  - {"vol": "01", "page": 53, "tier": "hard", "split": "test", "added_by": "CV2", "why": "非正文列（版心列、假竖线劈出的半列）金标页，Q12 要；12-05 起另有 cut-bench 2d 金标（WYG 看过的列，level=ai）", "page_image_sha256": "ed920ed3fac312bccf40a3a7345bd975f86d554373a013c254c250a50ecada8f", "gold": ["col-kind", "cut-bench"]}
   - {"vol": "01", "page": 54, "tier": "hard", "split": "test", "added_by": "CV2", "why": "非正文列（版心列、假竖线劈出的半列）金标页，Q12 要；只有 col-kind 金标，不计 2d 分", "page_image_sha256": "2a62193203306326872fa1aa07541410717757d296e152e6eda71123435bb648", "gold": ["col-kind"]}
-  - {"vol": "01", "page": 61, "tier": "hard", "split": "test", "added_by": "CV2", "why": "非正文列（版心列、假竖线劈出的半列）金标页，Q12 要；只有 col-kind 金标，不计 2d 分", "page_image_sha256": "c5ac5807a776cd262b74f0aa9ab2c84642cc2e008bb163a930c9b604cbe7219e", "gold": ["col-kind"]}
-  - {"vol": "01", "page": 179, "tier": "hard", "split": "test", "added_by": "CV2", "why": "非正文列（版心列、假竖线劈出的半列）金标页，Q12 要；只有 col-kind 金标，不计 2d 分", "page_image_sha256": "3845adb2d2e4a490365b3971f0b1492451b27f0da3431a91b375e8a85ca3a1f9", "gold": ["col-kind"]}
+  - {"vol": "01", "page": 61, "tier": "hard", "split": "test", "added_by": "CV2", "why": "非正文列（版心列、假竖线劈出的半列）金标页，Q12 要；12-05 起另有 cut-bench 2d 金标（WYG 看过的列，level=ai）", "page_image_sha256": "c5ac5807a776cd262b74f0aa9ab2c84642cc2e008bb163a930c9b604cbe7219e", "gold": ["col-kind", "cut-bench"]}
+  - {"vol": "01", "page": 179, "tier": "hard", "split": "test", "added_by": "CV2", "why": "非正文列（版心列、假竖线劈出的半列）金标页，Q12 要；12-05 起另有 cut-bench 2d 金标（WYG 看过的列，level=ai）", "page_image_sha256": "3845adb2d2e4a490365b3971f0b1492451b27f0da3431a91b375e8a85ca3a1f9", "gold": ["col-kind", "cut-bench"]}
+  - {"vol": "01", "page": 5, "tier": "random", "split": "test", "added_by": "CV2", "why": "汉书 01 册随机对照页（seed 1130/1131，12-05；整页 1 倍逐列看图，agent）", "page_image_sha256": "fcd33c74affaa6e8ef93faa7f42551a05890a225508a41c10f74e97ddb913d24", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 8, "tier": "random", "split": "test", "added_by": "CV2", "why": "汉书 01 册随机对照页（seed 1130/1131，12-05；整页 1 倍逐列看图，agent）", "page_image_sha256": "bf2f71f9e2c806bfcfb97768e747c3b21a5170a81cf57ced4a037cc997b06fb4", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 10, "tier": "hard", "split": "test", "added_by": "CV2", "why": "01 册难例页：WYG 12-05 看过的未清列与正文钉列所在页（level=ai）", "page_image_sha256": "23ee0a6ad427d580a6c6420fdcdd5d7d2e86f3cb90098185178b9e32aa4d737e", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 12, "tier": "hard", "split": "test", "added_by": "CV2", "why": "01 册难例页：WYG 12-05 看过的未清列与正文钉列所在页（level=ai）", "page_image_sha256": "733ca4fc49fb66b330b40d9e27f95d8183579f2028d23c858caf99265ac7bf2b", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 24, "tier": "hard", "split": "test", "added_by": "CV2", "why": "01 册难例页：WYG 12-05 看过的未清列与正文钉列所在页（level=ai）", "page_image_sha256": "f3f58b0a486760c3365aec1b888d2d16197bc67188bae0d9ccbb37323f8bc21e", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 33, "tier": "hard", "split": "test", "added_by": "CV2", "why": "01 册难例页：WYG 12-05 看过的未清列与正文钉列所在页（level=ai）", "page_image_sha256": "b40e89897d005fd8d31c69515e3c801b78f94b9350869dd235740826741c5600", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 65, "tier": "hard", "split": "test", "added_by": "CV2", "why": "01 册难例页：WYG 12-05 看过的未清列与正文钉列所在页（level=ai）", "page_image_sha256": "d32237a424fdbbb0111470c87a8c2d10c46c86bf091653a3a347d39635535fcd", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 68, "tier": "hard", "split": "test", "added_by": "CV2", "why": "01 册难例页：WYG 12-05 看过的未清列与正文钉列所在页（level=ai）", "page_image_sha256": "626c3c58d7941781339c559a1f70f5398050321ec2c9dc494455ca99edd877ae", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 79, "tier": "hard", "split": "test", "added_by": "CV2", "why": "01 册难例页：WYG 12-05 看过的未清列与正文钉列所在页（level=ai）", "page_image_sha256": "a61ecc72af105b798b93b196c585e9bff30e51ee5e9eef5e4a60ceef3e3f21f4", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 112, "tier": "random", "split": "test", "added_by": "CV2", "why": "汉书 01 册随机对照页（seed 1130/1131，12-05；整页 1 倍逐列看图，agent）", "page_image_sha256": "4b8174b506c66eef3324d8de06ceac2d2eb6d2244bd337bfdaf47d4c9ebfc93f", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 157, "tier": "random", "split": "test", "added_by": "CV2", "why": "汉书 01 册随机对照页（seed 1130/1131，12-05；整页 1 倍逐列看图，agent）", "page_image_sha256": "6f6ae5e0a79986c02a2f478f4694d6507f1959504e15439aafcb5639f17504df", "gold": ["cut-bench"]}
+  - {"vol": "01", "page": 174, "tier": "random", "split": "test", "added_by": "CV2", "why": "汉书 01 册随机对照页（seed 1130/1131，12-05；整页 1 倍逐列看图，agent）", "page_image_sha256": "67750b100730fafd4fdba9fca4e1012d56c5c2b83d1fe057568874db23e81394", "gold": ["cut-bench"]}
   - {"vol": "02", "page": 2, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "dba70289822fbe924ee1dff61ac44901ec28f17ce2e9094b945a423f557fea60", "gold": ["cut-bench", "cut-frame"]}
   - {"vol": "02", "page": 4, "tier": "random", "split": "test", "added_by": "CV2", "why": "cut-bench 原有页（随机整页）", "page_image_sha256": "008cfe906c0294ef1316bfb8a33df5d6aec5bfe2d4f80a599e224123c0ed9376", "gold": ["cut-bench", "cut-frame", "shrink-ink"]}
   - {"vol": "02", "page": 5, "tier": "hard", "split": "test", "added_by": "CV2", "why": "cut-frame 冻结用的页，cut-bench 里只有 silver 草稿、不计 2d 分", "page_image_sha256": "9030cb5ac6d9bd651070636e039b7e86d7c193bae31a6ac455931b035f73c01d", "gold": ["cut-bench", "cut-frame"], "cut_split": "none"}
