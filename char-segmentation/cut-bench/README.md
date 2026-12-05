@@ -10,7 +10,7 @@
 | 全唐文（995ejelvk0） | 053 | 40 | 18／22 | 321 |
 | 殿本 四库总目（96mid1ogzk） | 01（11-29 前 vol01） | 40 | 27／13 | 333 |
 | 脉经（99k3i35yww） | 01 | 35 | 12／23 | 420 |
-| 汉书（988g89tszv，文渊阁写本） | 26、02、01 | 45 | 25／20 | 287（另 11 列 needs_fix；01 册 57 列为 level=ai） |
+| 汉书（988g89tszv，文渊阁写本） | 26、02、01 | 45 | 25／20 | 289（另 9 列 needs_fix；01 册 59 列为 level=ai） |
 | 朱楓林集（98y6h42f41，明萬曆刻本） | 1 | 16 | 6／10 | 133（另 113:1 needs_fix） |
 
 朱楓林集、汉书只核到字数与大致位置（checked_level count），9 列待修（26:10:2、6、7、8 与 02:2:2、3、5、8 两个卷首页，02:159:5）。
@@ -35,7 +35,7 @@
 - 现有：史記 42（6,412 格：agree 6,324、human 27、text 43、unknown 18）、全唐文 12 册（10,654 格：agree 10,308、human 39、text 277、unknown 30）、脉经册 1（59 页 11,337 格：agree 8,910、human 1,484、text 926、unknown 17；册 2 等 book-text 有文本再出，文件头 `skipped_vols`）。
 
 ## 版本
-- 1.8.0（2026-12-05，CV2）：**新增汉书 01 册 15 页 2d 金标**（硬闸「金标样本 col_exact≥0.95」要）：随机对照 5 页（5、8、112、157、174，37 列全对，checked cut）＋难例 10 页（10、12、24、33、53、61、65、68、79、179；计分 20 列：WYG 12-05 看过的未清列与正文钉列，61:3、61:6 待新包按钉重取先记 needs_fix）；共计分 57 列。**全部 level=ai**（agent 看图，无 Sheldon 人裁），明细 `hanshu/reviews/hs01-gold-1205.json`。页单 `testsets/hanshu/pages.yaml` 1.2.0（原 col-kind 页 53、61、179 加 cut-bench；52、54 仍只有 col-kind）。包 #22063（cv0.10.32-c7-g-e3b0c4-b37-wy8）；bench.json 里 01 册只有 source／pack 记录，**冻结包需 GM2／CV0 另跑 freeze 并重标基线**。
+- 1.8.0（2026-12-05，CV2）：**新增汉书 01 册 15 页 2d 金标**（硬闸「金标样本 col_exact≥0.95」要）：随机对照 5 页（5、8、112、157、174，37 列全对，checked cut）＋难例 10 页（10、12、24、33、53、61、65、68、79、179；计分 20 列：WYG 12-05 看过的未清列与正文钉列，61:3、61:6 后按新包 #22192 取框转 checked）；共计分 59 列。**全部 level=ai**（agent 看图，无 Sheldon 人裁），明细 `hanshu/reviews/hs01-gold-1205.json`。页单 `testsets/hanshu/pages.yaml` 1.2.0（原 col-kind 页 53、61、179 加 cut-bench；52、54 仍只有 col-kind）。包 #22063（cv0.10.32-c7-g-e3b0c4-b37-wy8）；bench.json 里 01 册只有 source／pack 记录，**冻结包需 GM2／CV0 另跑 freeze 并重标基线**。
 - 1.3.1（2026-11-30，CV2）：史記 12 列 checked 金标改 18 条格线（Sheldon cut_check 页逐条核，旧线压字），见 `shiji/reviews/line-fix-1130.json`。
 - 1.3.2（2026-11-30，CV2）：史記 61 列 checked 金标再改 99 条格线（压墨线 81＋现行切线偏差 30，Sheldon cut_check 页逐条核：88 认建议线、11 拖新线），见 `shiji/reviews/line-fix-1130b.json`。新旧金标下同一产物列全对 281→279／310。
 - 1.4.0（2026-11-30，CV2）：新增脉经册 1 剩余 24 页（checked 247＋人钉 4 列）、全唐文 031–058 难例 24 页（checked 152＋人钉 37 列），页单在 `<书>/bench.next.json`，**bench.json 等 v0.10.9 发完再并**；34 列改过框待确认（`status: fixed_pending`，不计分）；脉经册 1 改 16 条格线。详见 metadata.json changelog。
