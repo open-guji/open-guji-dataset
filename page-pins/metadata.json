@@ -1,0 +1,36 @@
+{
+ "name": "page-pins",
+ "version": "0.1.0",
+ "schema_version": 1,
+ "description": "页钉位首末列对不对（页↔整理本半叶），给 guji start page-edges 做召回／查准回归（bench gm1-pins-tool）",
+ "created": "2026-12-06",
+ "status": "可用（样本少，只作回归护栏）",
+ "owner": "GM1",
+ "eval_command": "python scripts/score_page_edges_pins.py <page-edges 结果.tsv> --state <ref_state>",
+ "eval_script": "scripts/score_page_edges_pins.py",
+ "total_samples": 176,
+ "sample_unit": "页（页图 sha＋半叶头）",
+ "coverage": "全唐文 060、057（12-04 人标各 30 页＋12-06 AI 看图）；全唐文 12-06 夜整行偏移 12 页、441 清单抽样 4 页；汉书 01 人标 30 页（无整理本状态，page-edges 不适用）",
+ "sources": [
+  "12-04 sheldon 网站人标",
+  "12-06 GM1 AI 看书影"
+ ],
+ "label_origin_values": [
+  "human",
+  "ai"
+ ],
+ "ref_states": {
+  "pre-fix-1204": "12-04 人标时的整理本",
+  "post-fix-1206": "折口勘误＋重断后",
+  "current-1206n": "12-06 夜现行"
+ },
+ "defects": {
+  "fold_chars": "折口并字／整页列错位",
+  "ref_head_extra_lines": "整理本半叶头多了页上没有的整行",
+  "pack_missing_first_col": "产物包漏页首列（整理本没错）"
+ },
+ "bias": "current-1206n 的 bad 取自脚本自己标出的候选，召回偏高；pre-fix-1204 为随机抽样",
+ "changelog": [
+  "0.1.0（2026-12-06 GM1）：新建。176 条：human 90（ok 82／bad 8）、ai 86（ok 74／bad 12）。"
+ ]
+}
