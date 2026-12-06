@@ -1,6 +1,6 @@
 {
   "name": "cut-bench",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "schema_version": 1,
   "description": "第二步切字整步固定样本集：六书 360 页的字数（L1）与格四边形（L2）金标；按页一个 jsonl，测试集分 random／hard。页单以 testsets/<书>/pages.yaml 为准，bench.json 的 vols.pages 与 splits 是生成物。",
   "created": "2026-11-23",
@@ -65,6 +65,7 @@
     "1.8.0（2026-12-05 CV2）：汉书 01 册 15 页 2d 金标（随机对照 5 页＋难例 10 页，计分 57 列，全部 level=ai）；61:3、61:6 needs_fix 待新包。明细 hanshu/reviews/hs01-gold-1205.json。页单 testsets/hanshu 1.2.0。",
     "1.8.1（2026-12-05 CV2）：汉书 01 册 61:3（7 格）、61:6（4 格）按新包 #22192 取框，1 倍看图全对，needs_fix→checked(cut)，01 册计分 59 列（level=ai）。",
     "1.8.2（2026-12-05 CV2）：汉书 02／26 的 13 列（02:2:1、97:5、142:8、157:7、159:6；26:6:1、62:2、67:7、75:2、119:8、140:2、140:8、151:6）Sheldon 12-05 标注页人核整列对（level=human），checked_level count→cut（26:6:1、26:75:2 原已 cut，补人核记录）；格线未改。明细 hanshu/reviews/hs-linecheck-1205.json。",
-    "1.9.0（2026-12-05 CV2）：**金标变化**——Sheldon 12-05 cut_check 页核对「金标线压墨且旁有净缝」的字间线 117 条：86＋26 条认建议线、5 条拖线（殿本 01:88:3、汉书 26:57:5、26:75:1、史記 42:94:2、朱楓林集 1:53:7，折线取 y 中位数）；涉及殿本 66 列、汉书 21 列、史記 1 列、朱 1 列的相邻两格共用边 y。级别口径：只改线位并打标 linefix_1205，checked_level 不变（整列人看过才升 cut）。明细 <书>/reviews/line-check-1205.json。"
+    "1.9.0（2026-12-05 CV2）：**金标变化**——Sheldon 12-05 cut_check 页核对「金标线压墨且旁有净缝」的字间线 117 条：86＋26 条认建议线、5 条拖线（殿本 01:88:3、汉书 26:57:5、26:75:1、史記 42:94:2、朱楓林集 1:53:7，折线取 y 中位数）；涉及殿本 66 列、汉书 21 列、史記 1 列、朱 1 列的相邻两格共用边 y。级别口径：只改线位并打标 linefix_1205，checked_level 不变（整列人看过才升 cut）。明细 <书>/reviews/line-check-1205.json。",
+    "1.10.0（2026-12-06，GM1）：**金标新增，level=ai**——朱楓林集册 1（无整理本）开书体检 30 页（随机 15＋难例 15，种子 20261206）看过的整列回收：207 列 silver／缺→checked（checked_level count，review.actor_level=ai，无人裁），1 列（91:1）有疑问保持 silver 草稿；原 human／checked 列 53 列原样保留（9:5、9:6、14:1 的格与新包不同，未覆盖）。新增 7 页（12、46、51、54、57、82、91，cut_split none，等 GM2／CV0 freeze）；23 个已冻结页里 14 页去掉 cut_split none，开始计 2d 分，mbj 页单 1.1.0→1.2.0（pages_sha 变，基线请 GM2 重标）。真随机估计请按列 tag `sample_random_health-1206`（15 页）取，不要用 splits.random。键＝页号＋原图 sha256（page_image_sha256 取包 _raw_index）。脚本 build/recover_ungolded.py，明细与口径 mbj/reviews/health-1206.json。"
   ]
 }
