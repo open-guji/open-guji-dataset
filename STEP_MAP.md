@@ -168,3 +168,10 @@
 | Step6 上下文裁决 | 4b |
 | Step7 放行判定（`seed_admit`） | 4c、4d、定字收尾 `char_decide` |
 | Step8 落库与反馈、Step9 结果整理 | guji-manager 第二步、第五步 |
+
+## GM 第一步（新书启动，guji start）的测试集
+这些不属于 cv 四大步的小步，挂在 guji-manager 的「第一步」下，按功能模块放在本仓。
+
+| GM 小步 | 命令 | 分片 | 条数 | 覆盖的书 | 说明 |
+|---|---|---|---|---|---|
+| 1d 页钉位 | `guji start page-edges` | [page-pins](page-pins) | 176 页 | 全唐文 060、057 为主；汉书 01 | 页首末列对整理本半叶首末行；只作 page-edges 召回／查准回归（bench gm1-pins-tool），样本少，label_origin 含 ai |
