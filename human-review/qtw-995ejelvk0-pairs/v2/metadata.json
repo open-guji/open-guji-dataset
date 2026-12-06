@@ -1,0 +1,33 @@
+{
+ "name": "human-review/qtw-995ejelvk0-pairs",
+ "version": "2.0.0",
+ "schema_version": 1,
+ "created": "2026-12-06",
+ "description": "全唐文 隷隸𨽾𨽻 形近字族 Sheldon 人标金标增量（v1 之外新增或改判）；按刻形记字",
+ "total_samples": 180,
+ "sample_unit": "字格",
+ "by_source": {
+  "li-gold-1205": 10,
+  "li-cluster-1206": 148,
+  "li-remix-1206": 22
+ },
+ "by_char": {
+  "隸": 134,
+  "𨽾": 10,
+  "𨽻": 19,
+  "𨽹": 1,
+  "隷": 16
+ },
+ "label_origin": "human",
+ "labeler": "Sheldon",
+ "date_range": [
+  "2026-12-05",
+  "2026-12-06"
+ ],
+ "notes": [
+  "键 (anchor.book, anchor.u)；cell_key_at_labeling 仅参照。",
+  "只含 v1 没有或与 v1 定字不同的格；同格多条取日期最晚（含对 v1 的 8 格改判）。",
+  "聚类页点格剔除的 7 格未标（留待审）；118:72:8:13 暂扣待看图，均不在本集。",
+  "品标来自独立人裁事件，分类器输出未回灌。"
+ ]
+}
