@@ -130,3 +130,5 @@ cv 是 dev 版、册钉旧语料时设 `GUJI_CORPUS_DRIFT=warn`（run.py 已设�
 ## context-rank（4b 排序首选，v0.1.0）
 
 见 [context-rank/README.md](context-rank/README.md)：史記三册 1,639 格（人裁抽样，分层带权重），指标 `b4_rank_top1`；bench id `decide-rank`。
+
+- `ref-gap/`：全唐文 ref_gap 已有人裁 241 格（GM3，12-06，v1），回测字形库首位放行；见其 README。
