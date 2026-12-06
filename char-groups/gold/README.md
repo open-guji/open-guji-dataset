@@ -143,3 +143,6 @@
 - 生成：`python3 scripts/build_cv3_guan_quickpage_1201.py`。
 ## 全唐文 kou 寇𡨥（形近字线，Sheldon 11-27 人裁，2026-12-03 入，v1）
 - `kou/items.jsonl` 460 格（𡨥 401、寇 59），`src=human`，带 `u`、`fold`（册号%5）、`split`（折 0、1＝test：寇 37／𡨥 149；折 2–4＝dev）。冠、他类不是人确认，不入。逐折格数与局限见 `kou/README.md`（寇在折 2、3、4 只有 7、6、9，逐折 test 做不到 ≥10）。
+
+## 全唐文 qiangan 千干（Sheldon 盲标，2026-12-06 入，v1）
+- `qiangan/items.jsonl` 29 格（千 19、干 9、看不清 1），`src=human`，页上不显示 AI 字；q13 本人更正为干。`split` 留空（<30 格）。说明见 `qiangan/README.md`。
