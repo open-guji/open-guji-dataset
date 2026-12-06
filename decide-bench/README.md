@@ -132,3 +132,4 @@ cv 是 dev 版、册钉旧语料时设 `GUJI_CORPUS_DRIFT=warn`（run.py 已设�
 见 [context-rank/README.md](context-rank/README.md)：史記三册 1,639 格（人裁抽样，分层带权重），指标 `b4_rank_top1`；bench id `decide-rank`。
 
 - `ref-gap/`：全唐文 ref_gap 已有人裁 241 格（GM3，12-06，v1），回测字形库首位放行；见其 README。
+- `jys-cross49/`：己已巳跨书人裁 49 格（史記 20、殿本 24、脉经 5；GM3，12-06，v1.0.0），量文意多数票放错率；3 类人裁来源与 AI 票数都在 items 里，见其 README。
