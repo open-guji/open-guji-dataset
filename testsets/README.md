@@ -53,6 +53,6 @@ pages:                      # 一页一行
 - 读：cv `frozen_pack.fetch(索引, 目录)`；核缺页 `testset.check_frozen(pages, 本目录)`。
 - 改了 pages.yaml 的页单，或册的生产包换了，要重打并换索引（旧索引删掉）。第一、二步后的包 CV2 出，第三步后的包 CV3 出。
 
-脉经册 3–6（2026-12-07，GM2）：after-layout 已冻结（cv0.10.36-c3-g1-k2-v01036，30 页，单份索引 a85965e76544，pages_ref testsets/maijing/pages.yaml@1.2.0）；after-cut 待 MJ 存含钉完整包后补。
+脉经册 3–6（2026-12-07，GM2）：after-layout 已冻结（cv0.10.36-c3-g1-k2-v01036，30 页，单份索引 a85965e76544，pages_ref testsets/maijing/pages.yaml@1.2.0）；after-cut 冻自 MJ 整册包 cv0.10.36-c3-g1-k2-v01036-final（含全部本机钉，钉子尚未入中心库账；钉页只跑到 cell_shrink，仅供 cut 类 bench）。
 
 现有（2026-12-01，CV2）：六本书的 after-layout 与 after-cut 都有——脉经 114 页、史記 45 页、全唐文 64 页、汉书 47 页、朱楓林集 55 页、殿本 40 页。史記 42 册是 cv 0.7 的老包，`column_band` 等四步只有 1 页有，记在 `partial_steps`（bench 对没有的页记 skipped）。殿本 01 册的包是 cv 0.7.116 的，整包没有 `column_band`／`column_end`／`column_geometry`／`cut_gate` 这几步（索引 `steps` 里就没有它们）。
