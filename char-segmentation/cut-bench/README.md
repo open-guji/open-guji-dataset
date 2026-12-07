@@ -35,6 +35,7 @@
 - 现有：史記 42（6,412 格：agree 6,324、human 27、text 43、unknown 18）、全唐文 12 册（10,654 格：agree 10,308、human 39、text 277、unknown 30）、脉经册 1（59 页 11,337 格：agree 8,910、human 1,484、text 926、unknown 17；册 2 等 book-text 有文本再出，文件头 `skipped_vols`）。汉书（cut-bench 1.8.1，01／02／26 册计分格 7,625，**全部 `src=unknown`**：汉书还没有 book-text，没有字；`read-3a-page` 能 plan 但没有可计分格，等文本到了重出）。
 
 ## 版本
+- **计分口径（sheldon 12-06 定，cv #2707 已实现）**：`review[]` 里 `actor_level: ai`（无 human）的列入库，但 `cut_bench score` 的主分与出口闸只算非 ai 级；ai 级单独报 `by_actor.ai`（回归集，循环金标不能证明达标）；`--include-ai` 并回。本仓没有自己的计分脚本，统一用 cv 的 `eval/cut_bench`。
 - 1.10.0（2026-12-06，GM1）：朱楓林集册 1 体检 30 页回收 207 列 level=ai（count）；见 metadata.json changelog。脚本 `build/recover_ungolded.py`（无整理本册回收金标的可复用步骤）。
 - 1.9.0（2026-12-05，CV2）：**金标变化**——字间线位核对：殿本 01 册 87 线（66 列）、汉书 28 线（21 列）、史記 1 线、朱楓林集 1 线，Sheldon 12-05 cut_check 页逐条核（86＋26 认建议线，5 条拖线）；只改线位并打标 `linefix_1205`，checked_level 不变。明细 `<书>/reviews/line-check-1205.json`。
 - 1.8.2（2026-12-05，CV2）：汉书 02／26 的 13 列经 Sheldon 12-05 标注页人核（整列对，level=human），checked_level count→cut（11 列升级，26:6:1、26:75:2 原已 cut）；格线未改，明细 `hanshu/reviews/hs-linecheck-1205.json`。人核后 vline_track 关谱系的金标线得证，bench 判开关优劣时这 13 列可信。
