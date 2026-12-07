@@ -1,6 +1,6 @@
 {
   "name": "cut-lattice",
-  "version": "1.3.2",
+  "version": "1.4.0",
   "schema_version": 1,
   "description": "切分多备选（候选切线、挑路）评测集 v1.3：cut-bench 四本书现役切错的列与对照好列，金标切线经 Sheldon 人审确认（L2）；v1.2 加 L3 折线（polylines.jsonl，覆盖文件）；v1.3 史記 49 条直线金标按人审换成实际折线，score.py 加 --actual 按实际切线量",
   "created": "2026-11-25",
@@ -11,14 +11,16 @@
     "shiji": "史記 42（988g3f0wsu）",
     "dianben": "殿本 vol01（siku-zongmu）",
     "qtw": "全唐文 053（995ejelvk0）",
-    "maijing": "脉经 1（99k3i35yww；键里仍写 01，见 1.3.1）"
+    "maijing": "脉经 1（99k3i35yww；键里仍写 01，见 1.3.1）",
+    "hanshu": "汉书（988g89tszv；册 01、02、26）",
+    "mbj": "朱楓林集（98y6h42f41；册 1）"
   },
   "coord": "lines[].page_ends＝raw_page_px@top-right（同 quad_page，[右端点, 左端点]，以此为准）；lines[].y_col＝列图 y（COLUMN_PX，只在 col_img_sha 对得上时直接用）",
   "splits": {
     "tune": "调参集",
     "blind": "盲测集：按 (书, group, 是否夹注) 分层、列键 sha1 排序每层取三分之一；只在定稿和上线前跑"
   },
-  "build": "ai-team domain/CV/A24/cut-lattice-1125/freeze.py，源 ai-team domain/CV/A22/cut-bench/cutset-1125/（提交 025825d5）；v1.1 追加 append_v11.py，源 cutset-1125/v1.1-add.jsonl（ai-team 6fe1b9dd）；v1.2 折线源 ai-team domain/CV/A22/cut-bench/cutset-1125/L3/（预填 prefill_poly.py、三轮人审 review-r1-1126.jsonl 等）；v1.3 折线源 ai-team domain/CV/A22/cut-bench/polyline-1127/（seam_to_gold.py、Sheldon 11-27 审查结果）",
+  "build": "ai-team domain/CV/A24/cut-lattice-1125/freeze.py，源 ai-team domain/CV/A22/cut-bench/cutset-1125/（提交 025825d5）；v1.1 追加 append_v11.py，源 cutset-1125/v1.1-add.jsonl（ai-team 6fe1b9dd）；v1.2 折线源 ai-team domain/CV/A22/cut-bench/cutset-1125/L3/（预填 prefill_poly.py、三轮人审 review-r1-1126.jsonl 等）；v1.3 折线源 ai-team domain/CV/A22/cut-bench/polyline-1127/（seam_to_gold.py、Sheldon 11-27 审查结果）；v1.4.0 汉书、朱楓林集追加：ai-team domain/CV/A22/金标升级-核对切点-2026-12-05/lattice-1207/（lat_prefill.py＋assemble.py，源 cut-bench 1.9.0 金标）",
   "schema_doc": "ai-team domain/CV/A24/切分多备选-schema与benchmark-草案-2026-11-25.md",
   "metrics": [
     {
