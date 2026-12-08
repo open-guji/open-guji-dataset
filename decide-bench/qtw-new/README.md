@@ -9,7 +9,7 @@
 
 共 100 格 active、62 页（有金标的页）。`review`（9）＝包内人裁字与参校本不同、没有推翻痕迹，先不评测，等人看；`disputed`（3）＝事件人裁与包内人裁字不同（046:138:9:11 巿／市、046:4:1:1 篋／篚、046:95:9:13 候／𠋫），等人看。
 
-- **冻结输入**：`bench.yaml`，031＝`cv0.9.4-c80-g-a7720e-k13-qtw031-ms5`，046＝`cv0.9.4-c81-g-350dd9-k13-qtw046-ms7-a3`（各册 main 包，R2，digest 核对）。这两个包早于 3b（`glyph_near`）这一步，包里没有它，所以 `from: glyph_near`：从 3b 起重跑到定字收尾。
+- **冻结输入**：`bench.yaml`，031＝`cv0.9.4-c82-g-a84863-k13-qtw031-v96`（12-08 换成现行 main 包，原 ms5 不能 sync，会挪回旧切分；金标按原图框＋页图 sha 锚定，不用重标），046＝`cv0.9.4-c81-g-350dd9-k13-qtw046-ms7-a3`（各册 main 包，R2，digest 核对）。这两个包早于 3b（`glyph_near`）这一步，包里没有它，所以 `from: glyph_near`：从 3b 起重跑到定字收尾。
 - **锚定**：`anchor.bbox`＝原图框（`raw_page_px@top-right`，cell_shrink 框），`anchor.page_image_sha256`＝页图 sha256（册包 `_raw_index.json`）；全唐文没有 u 账（`u: null`）。评测按框找现行切分里 IoU 最大的格，不按格号。
 - **跑法**：`guji bench run decide --book 995ejelvk0 --arg set=qtw-new [--arg d4=compare]`（cv `eval/benches/decide.py`；只跑有金标的页，页内整页照跑）。`d4_3b_config.json`＝d4=compare 用的 3b 方法配法（全唐文中心库册配置里没挂 3b 方法，不给就两边都是本地现算、对照无意义）；模型在数据目录 `config/groups/`，工作区根下也要有一份。
 - **基线（11-30，cv dev a12664f 本机，关人裁）**：放对 99、放成异体 0、放错字 **0**、拦住·首选对 1、放行率 0.99、缺格 0；4c 漏字 0。d4=compare（配 3b）：现役读 3b 与参照本地现算逐格差异 0／56,131 格，方法格 148/157 读 3b，本地现算 9（都是 3b 没触发），版本不符、无产物、模型缺 0。
