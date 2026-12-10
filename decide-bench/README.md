@@ -11,6 +11,8 @@
 | 新册 | [qtw-new/](qtw-new) | 全唐文 031、046（cv 0.9.4 新册）的人裁金标，起步 100 格，见其 README |
 | 脉经 | [maijing/](maijing) | 脉经第 1 册测试集 1,520 格（从 book-human 人裁冻结，不新标）；decide／decide-gate／decide-groups 对脉经缺省用它，见其 README |
 
+**v0.2.1（2026-12-10，CV4）**：殿本冻结包（small 01；large 02、04）换成补改负槽格号前缀的 `…-ren1-negfix`（`vol0N:…:-N`→`0N:…:-N`，只改格号不重跑，内容同原冻结包；ZM 12-10 同意）。原因：老冻结包 u9384（01:56:8:-1）这类负槽格接不上身份账，bench 被可信门判不可信。金标与 items 不变；殿本三册 digest 变，要重标基线。
+
 ## small（v0.2.0，9,422 格）
 
 | 书 | 册 | 格 | 其中抽审 |
