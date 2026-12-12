@@ -1,6 +1,6 @@
 {
   "name": "cut-bench",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "schema_version": 1,
   "description": "第二步切字整步固定样本集：六书 360 页的字数（L1）与格四边形（L2）金标；按页一个 jsonl，测试集分 random／hard。页单以 testsets/<书>/pages.yaml 为准，bench.json 的 vols.pages 与 splits 是生成物。",
   "created": "2026-11-23",
@@ -14,7 +14,7 @@
     "maijing": "脉经 1（59 页）、2（55 页难例）",
     "hanshu": "汉书（文渊阁写本）26、02",
     "mbj": "朱楓林集（98y6h42f41）册 1（含 12-01 加的回归页 2、5、9、56、86、87、98）",
-    "sanguozhi": "三国志（文渊阁写本）03–07 共 40 页 293 列整列人核（12-11，坏 1），level=human",
+    "sanguozhi": "三国志（文渊阁写本）01–18 册整列人核：12-11 的 03–07 共 293 列（坏 1）＋12-12 @17 档 80 列（0 错），level=human",
     "houhanshu": "後汉书（文渊阁写本）01/02/10/25 共 349 页 398 列整列人核（12-09～12-10，坏 21；三批抽样口径不同，按 stratum 分报），level=human"
   },
   "coord": "raw_page_px@top-right",
@@ -71,6 +71,7 @@
     "1.10.0（2026-12-06，GM1）：**金标新增，level=ai**——朱楓林集册 1（无整理本）开书体检 30 页（随机 15＋难例 15，种子 20261206）看过的整列回收：207 列 silver／缺→checked（checked_level count，review.actor_level=ai，无人裁），1 列（91:1）有疑问保持 silver 草稿；原 human／checked 列 53 列原样保留（9:5、9:6、14:1 的格与新包不同，未覆盖）。新增 7 页（12、46、51、54、57、82、91，cut_split none，等 GM2／CV0 freeze）；23 个已冻结页里 14 页去掉 cut_split none，开始计 2d 分，mbj 页单 1.1.0→1.2.0（pages_sha 变，基线请 GM2 重标）。真随机估计请按列 tag `sample_random_health-1206`（15 页）取，不要用 splits.random。键＝页号＋原图 sha256（page_image_sha256 取包 _raw_index）。脚本 build/recover_ungolded.py，明细与口径 mbj/reviews/health-1206.json。",
     "1.11.0（2026-12-07，MJ）：**金标新增，level=ai**——脉经册 3–6（无整理本）无金标机检 30 页（随机分层 15＋难例 15，种子 20261207）看过的整列回收：351 列→checked（checked_level count，review.actor_level=ai，无人裁），9 列有疑问保持 silver 草稿（4:81:4、5:21:11、5:46:1–3、6:14:8、6:47:4–6）。按终稿所选切分取格（备选列取备选，54 列）。新增 30 页，cut_split 未开，等 GM2／CV0 freeze（bench.json 册 3–6 只有占位 source／pack）。明细 maijing/reviews/health-1207.json；脉经页单 1.1.0→1.2.0。",
     "1.12.0（2026-12-07，CV2）：金标变化——朱楓林集 16 列（cut-lattice 复核页 cutlat-mbj-1207，Sheldon 12-07 col_check 整列核对，蓝框＝金标）：14 列 ok → checked_level count→cut（tag cutlat_1207）；2 列点错已修：1:113:1 第 8／9 格界 1204.7→1246（原线切到「之」尾）、1:82:6 第 7 格「并」改 jiazhu_solo 并收窄到右半，status=fixed_pending（tag refix_lat_1207），待再确认。",
-    "1.13.0（2026-12-11 CV2）：新增 sanguozhi、houhanshu 两书（用户 col_check 整列人核金标，来自 WYG 线 reviews/colcheck-*.jsonl，页 jsonl 按列存格四边形，ok 列 checked_level=cut 计分、bad 列 needs_fix 不计分只记 bad_cells；testsets 加两书页表 1.0.0，splits/testset.yaml 重出）。用途：核 seg-detect／cut-gate／cut_recheck 检出率与误报率（ai-team domain/CV/A22/检测替代人点评估-1211）。bench.json 的 pack 字段後汉书为说明文字，量法按 quad 与 main 包逐格匹配。cv eval/cut_bench.py 还没登记这两书，计分待接。"
+    "1.13.0（2026-12-11 CV2）：新增 sanguozhi、houhanshu 两书（用户 col_check 整列人核金标，来自 WYG 线 reviews/colcheck-*.jsonl，页 jsonl 按列存格四边形，ok 列 checked_level=cut 计分、bad 列 needs_fix 不计分只记 bad_cells；testsets 加两书页表 1.0.0，splits/testset.yaml 重出）。用途：核 seg-detect／cut-gate／cut_recheck 检出率与误报率（ai-team domain/CV/A22/检测替代人点评估-1211）。bench.json 的 pack 字段後汉书为说明文字，量法按 quad 与 main 包逐格匹配。cv eval/cut_bench.py 还没登记这两书，计分待接。",
+    "1.14.0（2026-12-12 CV2）：三国志并入 12-12 @17 档整列人核 80 列（0 错，01–18 册 69 页，多为新页；来自 reviews/colcheck-1212.jsonl，同页已有列合并进原页 jsonl）；testsets/sanguozhi/pages.yaml 升 1.1.0。"
   ]
 }
