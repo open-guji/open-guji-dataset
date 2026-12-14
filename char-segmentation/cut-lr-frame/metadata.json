@@ -1,6 +1,6 @@
 {
   "name": "cut-lr-frame",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "schema_version": 1,
   "description": "2b 之后的字框是否带左右边框（界行／版框竖线）：只判这一件事。190 格人判：frame＝框里带了竖向边框线，clean＝没带。",
   "created": "2026-12-02",
@@ -16,12 +16,13 @@
   "coord": "raw_page_px@top-right，bbox_page＝当时 cv dev 产物的字框",
   "source": "cut-2e-frame 冻结页上 6 书共 3.3 万字框，探测器（页级墨块：细、长、贴框左右边、延伸出框外）标出 142 格疑似带边框＋48 格同页未标出的对照；Sheldon 2026-12-02 看图人判。",
   "counts": {
-    "frame": 55,
-    "clean": 135
+    "frame": 49,
+    "clean": 130
   },
   "note": "挑样偏向探测器标出的格，不是随机抽样：不能据此估整体带框率。口径（Sheldon 12-02）：框内带左右界行／版框竖线，1px 也算 frame。0.1.0 的看图页蓝框压在框边，2–3px 的贴边线看不清；0.2.0 复核了其中 46 格（原图不画框，框外扩 3px 画虚线）。",
   "changelog": [
     "0.1.0（2026-12-02 CV2）：首版 190 格",
-    "0.2.0（2026-12-02 CV2）：Sheldon 复核 46 格（探测器与首轮人判不一致的 30 格＋对照 16 格）：28 格 clean→frame（殿本 27、汉书 1，见 label_r1），1 格 frame→clean（殿本 87:9:13:a，两轮不一致，以复核为准），史記 42:2:1:5、42:2:7:6 维持 clean（网点底子，不是线）。新增字段 label_r1（首轮标签）、rechecked_at、recheck_view、note。"
+    "0.2.0（2026-12-02 CV2）：Sheldon 复核 46 格（探测器与首轮人判不一致的 30 格＋对照 16 格）：28 格 clean→frame（殿本 27、汉书 1，见 label_r1），1 格 frame→clean（殿本 87:9:13:a，两轮不一致，以复核为准），史記 42:2:1:5、42:2:7:6 维持 clean（网点底子，不是线）。新增字段 label_r1（首轮标签）、rechecked_at、recheck_view、note。",
+    "0.3.0（2026-12-14 CV2）：汉书 11 格标 status=retired（旧框已不对应当前切分：26:10 夹注对整框×6、版心列格×2、02:2:5:3 切线已变、02:2:7:3 与 8:10:a 旧框含网点噪声被尺子误判切笔）；v0.11.0 护栏汉书缺样本率 23%（>5% 判 failed）据此清零。bench 只读 status ok／fixed。frame 55→49、clean 135→130（只数有效格；汉书有效 28 格，frame 0 格）。"
   ]
 }
