@@ -35,6 +35,7 @@
 - 现有：史記 42（6,412 格：agree 6,324、human 27、text 43、unknown 18）、全唐文 12 册（10,654 格：agree 10,308、human 39、text 277、unknown 30）、脉经册 1（59 页 11,337 格：agree 8,910、human 1,484、text 926、unknown 17；册 2 等 book-text 有文本再出，文件头 `skipped_vols`）。汉书（cut-bench 1.8.1，01／02／26 册计分格 7,625，**全部 `src=unknown`**：汉书还没有 book-text，没有字；`read-3a-page` 能 plan 但没有可计分格，等文本到了重出）。
 
 ## 版本
+- 1.15.0（2026-12-14，CV3）：补 chars.jsonl：殿本 5,009 格（human 329、agree 4,595、text 78、unknown 7）、後汉书 9,029（agree 6,547、text 32、unknown 2,450：格对不上产物包）、三国志 9,806（agree 7,166、text 32、unknown 2,608）、朱楓林集 4,705（agree 4,338、human 103、text 218、unknown 46）。金标格不变。
 - **计分口径（sheldon 12-06 定，cv #2707 已实现）**：`review[]` 里 `actor_level: ai`（无 human）的列入库，但 `cut_bench score` 的主分与出口闸只算非 ai 级；ai 级单独报 `by_actor.ai`（回归集，循环金标不能证明达标）；`--include-ai` 并回。本仓没有自己的计分脚本，统一用 cv 的 `eval/cut_bench`。
 - 1.12.0（2026-12-07，CV2）：**金标变化**——朱楓林集 16 列 Sheldon 整列核对（cutlat-mbj-1207）：14 列 count→cut，2 列点错已修待再确认（1:113:1 格界、1:82:6「并」格）。见 metadata.json changelog。
 - 1.11.0（2026-12-07，MJ）：脉经册 3–6 无金标机检 30 页回收 351 列 level=ai（count），9 列存疑留草稿；按终稿切分取格；待 GM2／CV0 freeze。见 metadata.json changelog。

@@ -21,7 +21,17 @@ from PIL import Image
 
 BOOKS = {"dianben": ("96mid1ogzk", "g/z/k", lambda v: f"{int(v):03d}"), "shiji": ("988g3f0wsu", "w/s/u", lambda v: str(int(v))),
          "qtw": ("995ejelvk0", "v/k/0", lambda v: f"{int(v):03d}"), "maijing": ("99k3i35yww", "y/w/w", lambda v: str(int(v))),
-         "mbj": ("98y6h42f41", "f/4/1", lambda v: str(int(v))), "hanshu": ("988g89tszv", None, None)}
+         "mbj": ("98y6h42f41", "f/4/1", lambda v: str(int(v))), "hanshu": ("988g89tszv", None, None),
+         "houhanshu": ("988g25ri0x", "i/0/x", lambda v: f"{int(v):02d}"), "sanguozhi": ("988g44mdch", "d/c/h", lambda v: f"{int(v):02d}")}
+
+
+def chapter_file(root: Path, sh: str, bid: str, vf, vol: str) -> Path:
+    """book-text 章文件：先按 BOOKS 的位数，没有再试册名原样、不补零、两位、三位（殿本 11-29 起章号由 001 改成 01）。"""
+    d = root / f"Book/{sh}/{bid}/default"
+    for name in dict.fromkeys((vf(vol), vol, str(int(vol)), f"{int(vol):02d}", f"{int(vol):03d}")):
+        if (d / f"{name}.char.json").is_file():
+            return d / f"{name}.char.json"
+    return d / f"{vf(vol)}.char.json"
 ROOT = Path(__file__).resolve().parent.parent
 CB = ROOT / "char-segmentation" / "cut-bench"
 
@@ -71,17 +81,18 @@ def main():
             for p in ps:
                 pages[(vol, int(p))] = split
     rows, stat = [], Counter()
-    bt_cache = {}
+    bt_cache, anchors, n_bound = {}, {}, 0
     for (vol, page), split in sorted(pages.items(), key=lambda x: (x[0][0], x[0][1])):
         if vol not in bt_cache:
             bt_cache[vol] = {}
             if sh:
-                f = Path(a.book_text) / f"Book/{sh}/{bid}/default/{vf(vol)}.char.json"
+                f = chapter_file(Path(a.book_text), sh, bid, vf, vol)
                 if f.is_file():
                     for p in json.loads(f.read_text(encoding="utf-8"))["pages"]:
                         for c in p["columns"]:
                             for x in c["cells"]:
                                 bt_cache[vol][x["u"]] = (x.get("c"), x["a"])
+                                anchors.setdefault(vol, {})[str(x["a"])] = x["u"]
         bt = bt_cache[vol]
         img = Path(a.raw) / vol / f"{page}.png"
         sha = hashlib.sha256(img.read_bytes()).hexdigest()
@@ -115,6 +126,10 @@ def main():
                 bi = iou(tb, geo[best["id"]]) if best and best["id"] in geo else 0
                 pk = best if bi >= 0.5 else None
                 u = cell.get("u")
+                if u is None and pk:
+                    # 金标格没挂 u（后汉书、三国志整列人核时没绑号）：经匹配上的产物格位（<册>:页:列:位[:sub]）查 book-text 锚点补绑
+                    u = anchors.get(vol, {}).get(pk["id"].split(":", 1)[1])
+                    n_bound += u is not None
                 ch = bt.get(u, (None, None))[0] if u is not None else None
                 pch = pk.get("char") if pk and pk.get("admit") else None
                 rch = ref.get(pk["id"]) if pk else None
@@ -153,7 +168,7 @@ def main():
                       "space": "page_image_px@top-left", "n": len(rows), "by_src": dict(stat),
                       "pages_ref": bench.get("pages_ref"), "pages_sha": bench.get("pages_sha"), "skipped_vols": sorted(skip),
                       "note": "主键 page_image_sha256＋bbox_xywh；col／slot／sub 只备查（核线位后会变）。主指标只算 src∈{human,agree}，严格按码位（Sheldon 2026-11-30 定，不折叠异体）；src=hold 是待定的异体组，暂不计分。",
-                      "agree_audit": audit, "overrides": n_ov}}
+                      "agree_audit": audit, "overrides": n_ov, "u_bound_via_pack": n_bound}}
     print(a.book, len(rows), dict(stat), "by tier", dict(Counter((r["tier"], r["src"]) for r in rows)), "by split", dict(Counter(r["split"] for r in rows)))
     if a.write:
         with open(gd / "chars.jsonl", "w", encoding="utf-8") as fh:

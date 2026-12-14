@@ -1,6 +1,6 @@
 {
   "name": "cut-bench",
-  "version": "1.14.0",
+  "version": "1.15.0",
   "schema_version": 1,
   "description": "第二步切字整步固定样本集：六书 360 页的字数（L1）与格四边形（L2）金标；按页一个 jsonl，测试集分 random／hard。页单以 testsets/<书>/pages.yaml 为准，bench.json 的 vols.pages 与 splits 是生成物。",
   "created": "2026-11-23",
@@ -72,6 +72,7 @@
     "1.11.0（2026-12-07，MJ）：**金标新增，level=ai**——脉经册 3–6（无整理本）无金标机检 30 页（随机分层 15＋难例 15，种子 20261207）看过的整列回收：351 列→checked（checked_level count，review.actor_level=ai，无人裁），9 列有疑问保持 silver 草稿（4:81:4、5:21:11、5:46:1–3、6:14:8、6:47:4–6）。按终稿所选切分取格（备选列取备选，54 列）。新增 30 页，cut_split 未开，等 GM2／CV0 freeze（bench.json 册 3–6 只有占位 source／pack）。明细 maijing/reviews/health-1207.json；脉经页单 1.1.0→1.2.0。",
     "1.12.0（2026-12-07，CV2）：金标变化——朱楓林集 16 列（cut-lattice 复核页 cutlat-mbj-1207，Sheldon 12-07 col_check 整列核对，蓝框＝金标）：14 列 ok → checked_level count→cut（tag cutlat_1207）；2 列点错已修：1:113:1 第 8／9 格界 1204.7→1246（原线切到「之」尾）、1:82:6 第 7 格「并」改 jiazhu_solo 并收窄到右半，status=fixed_pending（tag refix_lat_1207），待再确认。",
     "1.13.0（2026-12-11 CV2）：新增 sanguozhi、houhanshu 两书（用户 col_check 整列人核金标，来自 WYG 线 reviews/colcheck-*.jsonl，页 jsonl 按列存格四边形，ok 列 checked_level=cut 计分、bad 列 needs_fix 不计分只记 bad_cells；testsets 加两书页表 1.0.0，splits/testset.yaml 重出）。用途：核 seg-detect／cut-gate／cut_recheck 检出率与误报率（ai-team domain/CV/A22/检测替代人点评估-1211）。bench.json 的 pack 字段後汉书为说明文字，量法按 quad 与 main 包逐格匹配。cv eval/cut_bench.py 还没登记这两书，计分待接。",
-    "1.14.0（2026-12-12 CV2）：三国志并入 12-12 @17 档整列人核 80 列（0 错，01–18 册 69 页，多为新页；来自 reviews/colcheck-1212.jsonl，同页已有列合并进原页 jsonl）；testsets/sanguozhi/pages.yaml 升 1.1.0。"
+    "1.14.0（2026-12-12 CV2）：三国志并入 12-12 @17 档整列人核 80 列（0 错，01–18 册 69 页，多为新页；来自 reviews/colcheck-1212.jsonl，同页已有列合并进原页 jsonl）；testsets/sanguozhi/pages.yaml 升 1.1.0。",
+    "1.15.0（2026-12-14 CV3）：补殿本、後汉书、三国志、朱楓林集 chars.jsonl（字金标，金标格不变）；build_cut_bench_chars 加後汉书/三国志、章号多种补位、u 经产物包锚点补绑。v0.11.0 read-3a-page 这四书缺 chars.jsonl 无 result.json"
   ]
 }
