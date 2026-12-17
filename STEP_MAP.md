@@ -53,6 +53,8 @@
 | 2d 字间切分 | `row_segment`（现代 `row_segment_runs`、自由版式 `cell_cut`） | [cut-lattice](cut-lattice) **主集** | 165 列 | 脉经 57、史記 44、全唐文 44、殿本 20 | 切分多备选：现役切错列＋好列对照；好列误换、错放必须为 0（4a 挑路也用） |
 | | | [char-segmentation/cut-bench](char-segmentation/cut-bench) | 155 页 1384 列 | 史記、全唐文、殿本、脉经 | 第二步整步固定样本：字数（L1）、格四边形（L2），测试集分 random／hard（cv `eval/cut_bench.py`） |
 | | | [char-segmentation/book-columns](char-segmentation/book-columns) | 32 列 | 脉经 | 各书切分难列整列人定格表，按书分子目录 |
+| | | [char-segmentation/colcheck-user-gold-1216-1217](char-segmentation/colcheck-user-gold-1216-1217) | 132 列（21 错列 59 错格） | 汉书、后汉书、脉经2 | 整列抽查人核金标：含汉书／脉经2 两份无偏随机基线（估放行漏）、环墨分层、CLIP-only、汉书并格／格高离群；格几何用物理坐标（Agent 12-17） |
+| | | [char-segmentation/xts12-segcause-user-1216](char-segmentation/xts12-segcause-user-1216) | 36 页 | 新唐書 册12 | 整页型嫌疑人核：32 页切对了、4 页特殊页型（表格类），0 页真切错（Agent 12-16） |
 | | | [char-segmentation/column-counts](char-segmentation/column-counts) | 14,987 列 | 殿本 vol01–10 | 逐列字数（双源一致） |
 | | | [char-segmentation/touching-cuts-rev5](char-segmentation/touching-cuts-rev5) | 603 | 殿本（现行图源 rev5） | 粘连格线的理想切点；**殿本用这份** |
 | | | [char-segmentation/touching-cuts](char-segmentation/touching-cuts) | 1,803 | 殿本（旧图 CADAL）、北行 | 同上，殿本条目坐标在旧图上，北行仍可用 |
