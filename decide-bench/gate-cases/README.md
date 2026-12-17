@@ -23,3 +23,8 @@ channel（事故通道／批次）、human、written、expect（block_or_review�
 `qtw-newvol-audit.jsonl`（`tools/split_qtw_audit.py` 生成，211 行）：qtw-new v0.2.0 的放行抽查。`category=wrong_admit_audit`（199 格，金标＝`human`，不放行或放行字＝金标；含抽查点错经复核机器字对的 4 格）；`category=audit_bad_char`（12 格＝送审点错 9＋终判放行错 3，`written`＝机器错字，要求不放行或放行字≠错字）。`channel`＝抽样时的通道（送审格写「送审(未放行)」，它们不是放行通道）。终判放行错 3 格（031:40:3:16 七→匕、046:83:4:20a 干→千、046:139:3:11 氏→氐）带 `known_exception`，修后移除。decide-guards 读本文件时另出 `channel_audit`（按通道的 抽到／放行对／放行错／送审／Wilson 95% 上限）。
 ## 2026-12-01 殿本 `dianben-gold.jsonl`（CV4）
 `wrong_admit_gold` 类：人确认的金标字（`human`），不放行不算错，放行就必须＝金标字（宮宫同字）。现有殿本 06 册官宫 43 格（官 38、宫 5），来源见 `char-groups/gold/README.md` 「殿本 06 官宫 guan v2」。读取方式：cv `eval/decide_bench/guards_check.py`（PR 见 cv 仓 `cv4/guard-guan-gold`）。回归例按 u 或格号找格；册名用 11-29 改名后的 `06`。
+
+## incidents-1217.jsonl（CV4，2026-12-17，修复准入门的回归格）
+12-17 复盘（ai-team `domain/CV/CV4/定字事故台账/`）起，每个定字事故修复要带一个回归格，用 `anchor`（页号、框、页图 sha256；格号只备查）锁定。本文件按事故累加；取锚用 `tools/anchor_cells.py`。
+- v1（2 格）：`hs_reannotate_regress`——汉书整重标后放行字退步（CV3 复盘 #11：跼→躅、筐篋互换），汉书 28:104:3:15（躅）、29:96:8:15（篋）。`expect=block_or_review`：不得自动放行成 `written` 字。`human` 空、`label_origin=silver_prev_release`：金标字未经人点，需人核后补；本版只锁「不得放行」这一条。cut_pack 是取框的包（cv0.11.18，job27629／job27630-a5）；两格在该包里都是 `ref_hint_dissent` 待审，即修复已生效。
+- 其余事故（脉经 2:17:1 嵌套键、三国志 02:20:8、史記 08 u21030／20 u22263、全唐文戶、脉经 2:26:12:18 等）锚待补，见台账。
