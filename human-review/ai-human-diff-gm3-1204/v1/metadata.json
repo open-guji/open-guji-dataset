@@ -1,6 +1,6 @@
 {
  "name": "human-review/ai-human-diff-gm3-1204",
- "version": "1.0.0",
+ "version": "1.0.1",
  "schema_version": 1,
  "created": "2026-12-05",
  "description": "中心库 events 里 AI 判字与人裁不同的 72 格（GM3 12-04 候选），GM2 补 u＋页图 bbox＋页图 sha 并看图定真值；归一批次 22 格已剔除",
@@ -34,5 +34,13 @@
   "siku:vol60:u17764",
   "siku:vol82:u10641"
  ],
- "build_command": "python scripts/build_gm2_ai_human_diff_gm3_1204.py --book-text <book-text 检出> --out human-review/ai-human-diff-gm3-1204/v1"
+ "build_command": "python scripts/build_gm2_ai_human_diff_gm3_1204.py --book-text <book-text 检出> --out human-review/ai-human-diff-gm3-1204/v1",
+ "changelog": [
+  {
+   "version": "1.0.1",
+   "date": "2026-12-22",
+   "by": "CV3",
+   "note": "史記 03 u31244 expected 湯→蕩（看原图、文意、用户 12-05 网站均为蕩）"
+  }
+ ]
 }

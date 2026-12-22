@@ -9,3 +9,6 @@
 - `gm4_u_only_1129.tsv`：436 条的 u、字、事件 id；`tags` 含 `gm4_u_only_1129`，换钉后检查这些格是否按 u 绑上、终字＝人裁字。
 - 已知局限：人裁并非全对（见 human-rulings README）；`human_by_cell.tsv` 的格号随切分变，不是真源，u 才是。
 **重建**：`python scripts/build_shiji_decide_multi_1130.py <ai-team domain/史記/bench取数-2026-11-29/u2cell>`。
+
+## 1.0.1（2026-12-22）
+随 human-rulings 0.1.3：SJ批量落定层中 label_origin 改 ai 的格不能当独立真人真值，算分按 stratum 分开报；改字 3 格（02 u47673 傳→𫝊、03 u31244 湯→蕩、02 u46411 己→已），human_by_cell.tsv 同步 2 行。

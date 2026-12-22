@@ -1,6 +1,6 @@
 {
   "name": "decide-bench/human-rulings/988g3f0wsu",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "schema_version": 1,
   "description": "史記（文淵閣本，988g3f0wsu）全部真人逐格裁定的定字金标：每格一条人裁字，按字格永久编号 u 和原图坐标锚定，不挂格号",
   "created": "2026-11-29",
@@ -18,7 +18,8 @@
   },
   "source": "ai-team domain/史記/史記人裁真值表-2026-11-29.tsv（12,221 条人裁事件，同格多事件已合并成 11,805 格）＋ 中心库事件 anchor＋book-text dev b6cc0a5cfc 的 char.json／cord.json",
   "label_origin_values": [
-    "human"
+    "human",
+    "ai"
   ],
   "provenance_fields": [
     "source_events",
@@ -40,6 +41,12 @@
       "date": "2026-12-02",
       "by": "GM2",
       "note": "01 u7853 用户改判「部」，status 改 superseded，新字见 human-review/sj-u7853-1202/v1"
+    },
+    {
+      "version": "0.1.3",
+      "date": "2026-12-22",
+      "by": "CV3",
+      "note": "2026-12-22（CV3，按 SJ 核查 ai-team domain/SJ/hr-label-1222/ 与 CV4 复核）：①改来源 323 格：stratum=SJ批量落定(AI看图) 里 SJ-settle-1127*／SJ-circle-1127* 批 381 格中 321 格 label_origin human→ai（源事件 level=ai、无用户确认）；另 03 u25949、u47432 两格（SJ-fix-nobox-1127b，用户旧裁 u 指错格，字由 SJ 看图加文意定）也改 ai。②保持 human 的 59 格：同 u 后来有用户本人网站/标注页裁定且字相同，source_events 换成用户事件。③保持 human 但出处是转述：06 u10775 曰、26 u26933 己（SJ 按用户口头更正代写，submitted_by 写 Sheldon，无本人点选事件）。④改字 3 格：02 u47673 傳→𫝊（evt_H-web-02-2026-12-05-0151_000004，用户 12-05 网站两次点𫝊）；03 u31244 湯→蕩（evt_H-web-03-2026-12-05-0206_000001，用户 12-05 网站最新裁定，CV3 12-22 看原图亦为蕩，文意『遂滅蕩社』）；02 u46411 己→已（evt_SJ-restore-human-1126_000001 与原人裁 evt_char-review-sj-r1_001243 均为已，原写己为构建错误）。stratum 不变、行不删。**算分请按 stratum 分开报；SJ批量落定里 label_origin=ai 的格不能当独立真人真值。**"
     }
   ]
 }
