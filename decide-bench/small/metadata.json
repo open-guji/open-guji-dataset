@@ -10,7 +10,8 @@
   "books": {"988g3f0wsu": "史記 03", "995ejelvk0": "全唐文 004", "siku-zongmu": "殿本（四库总目） vol01"},
   "build": "ai-team domain/CV/A24/decide-bench/：select_gold.py（殿本加 --bind 用 cv 绑定表）→ stratify.py → build_review.py＋guji-manager review-pages gold_sample（check）→ apply_review.py → build_shard.py",
   "provenance_fields": ["source_events", "label_origin", "stratum", "history"],
-  "label_origin_values": ["human", "human_audit"],
+  "label_origin_values": ["human", "human_audit", "ai"],
+  "label_origin_note": "ai：2026-12-22 CV0 更正，原标 human 实为 AI 裁决（label_origin_fix 记原值与批次）；评测报「全部」和「去掉 ai」两个数",
   "selection": "只收：人在网页／artifact 上裁过且＝参校本（cls=agree_ref）、≠参校本但明确推翻（override_ref）、dataset 已有（dataset）。看图会话与代写的不收。stratum=抽审·分层 是按放行／拦住规则分层挑的难例（每条规则都有例子），不是随机样本，不能估全册错率",
   "metrics": [
     {"name": "wrong_admit", "target": "0", "description": "放行且字错（异体选形不同另计 variant_admit，不算错字）"},
