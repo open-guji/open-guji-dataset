@@ -1,0 +1,20 @@
+{
+ "name": "page-split",
+ "version": "0.1.0",
+ "schema_version": 1,
+ "description": "文渊阁整开影印图（一页上下两开、每开左右两半叶）拆半叶的金标：中缝要落在版心上、上下框要裁进图。给拆页（1a）与拆页后检查做回归",
+ "created": "2026-12-22",
+ "status": "可用（样本少，只作回归护栏）",
+ "owner": "CV0",
+ "eval_command": "python scripts/score_page_split.py --remote",
+ "eval_script": "scripts/score_page_split.py",
+ "build_script": "scripts/build_page_split_1222.py",
+ "total_samples": 59,
+ "sample_unit": "开（gutter_off／control）或半叶（frame_bottom_missing）",
+ "kinds": {"gutter_off": "中缝没落在版心上（14 开）", "frame_bottom_missing": "下框没裁进图（15 半叶）", "control": "拆对了的开（汉书、新唐书各 15）"},
+ "coverage": "汉书 988g89tszv、新唐书 988g2xjmdl（已开 01/02/12/24/45 册）",
+ "coordinate_frame": "raw_page_px@top-left：Commons DjVu 整页原尺寸像素（ddjvu 原尺寸解码），左上原点；crop 写 [x0,y0,x1,y1]",
+ "label_origin_values": ["human", "ai"],
+ "sources": ["12-22 Sheldon 版面金标补标页点选＋会话里说「中缝切错」（3 开）", "12-22 CV0 全书扫描＋看图（其余，待用户抽看）"],
+ "related": "ai-team 全书整理/二十四史/拆页中缝偏-汉书新唐书-CV0-1222/；Jira GUJI-806"
+}

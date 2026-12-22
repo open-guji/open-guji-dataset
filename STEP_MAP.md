@@ -24,6 +24,7 @@
 | 小步 | Step id | 分片 | 条数 | 覆盖的书 | 说明 |
 |---|---|---|---|---|---|
 | 1a 页面预检 | `page_survey`、`invert_detect` | 无独立分片 | — | — | 异常页、反色带只送审，人点头即算数；页型判别见 1b 闸 |
+| | | [page-split](page-split) | 59 | 汉书、新唐书 | 拆半叶：中缝在版心、上下框裁全；评测 scripts/score_page_split.py --remote；12-22 起 |
 | 1b 版框界行 | `border_detect`（现代 `line_detect`、自由版式 `block_detect`） | [layout](layout) **主集** | 79 页 | 殿本 47、史記 11、全唐文 10、脉经 11 | 第 1 大步几何金标（直线、边框、界行、页型、行列数），`python -m open_guji_cv.eval.layout_bench` 读它 |
 | | | [border-detection/column-split](border-detection/column-split) | 60 | 殿本 | 界行是不是都落在字缝上 |
 | | | [border-detection/head-raise-presence](border-detection/head-raise-presence) | 117 | 殿本 | 页顶有没有抬头 |
@@ -148,7 +149,7 @@
 
 ## 缺口一览（对照 cv 验收标准 S12）
 
-- **没有任何分片的小步**：1a、1c、3e、识字收尾、定字 gate（4c 只有起步分片，缺 seal／occluded／seg_bad）。
+- **没有任何分片的小步**：1c、3e、识字收尾、定字 gate（4c 只有起步分片，缺 seal／occluded／seg_bad）。
 - **只有殿本的小步**：1b 闸·页型、3b（字组主集；3b 整体 bench3b 已有三书）、4b。验收标准要求「写明覆盖了哪几部书、缺哪部」，补别的书时在上表「覆盖的书」一列改掉。
 - 金标锚定：殿本两次换图源后，`touching-cuts` 等按旧图列图坐标记的分片对不上现行图，现行图用 `-rev5` 等迁移过的版本；新分片一律锚在原图页面坐标或字块指纹上（见 [README](README.md)「统一金标信封」）。
 
