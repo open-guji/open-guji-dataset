@@ -1,6 +1,6 @@
 {
  "name": "decide-bench/shiji-multi",
- "version": "1.0.1",
+ "version": "1.0.2",
  "created": "2026-11-30",
  "owner": "CV4",
  "source": "decide-bench/human-rulings/988g3f0wsu v0.1.0（不新增标注）",
@@ -41,6 +41,12 @@
    "date": "2026-12-22",
    "by": "CV3",
    "note": "随 human-rulings 0.1.3 同 id 的 26 格更新（label_origin／source_events／字）：其中改字 02 u47673 傳→𫝊、03 u31244 湯→蕩（02 u46411 己→已，human_by_cell.tsv 本就是已）；human_by_cell.tsv 同步改 02:190:3:3b、03:138:1:20 两行。SJ批量落定(AI看图)层里 label_origin=ai 的格不能当独立真人真值，算分按 stratum 分开报。"
+  },
+  {
+   "version": "1.0.2",
+   "date": "2026-12-22",
+   "by": "CV3",
+   "note": "随 human-rulings 0.1.4：己已巳 5 格 items 同步（02 u46411、02 u21177 字改己、label_origin ai），human_by_cell.tsv 02:77:3:5a、02:184:6:13b 改己；1.0.1 里 02 u46411 已的改动作废。"
   }
  ]
 }
