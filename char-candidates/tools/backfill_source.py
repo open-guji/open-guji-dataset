@@ -4,6 +4,7 @@
 档位：真人／真人·第③类／模型／模型档·匿名提交／不明（含查不到、字不一致、已撤库）。"""
 import argparse, csv, json, re, collections, pathlib
 HERE = pathlib.Path(__file__).resolve().parent.parent
+BATCHES = HERE.parent / 'human-review/model-batches/v1/batches.tsv'
 CENSUS = pathlib.Path('/home/user/ai-team/domain/GM/GM2/human-census-1222/level=human但非用户本人点-批次清单.tsv')
 HUMAN_OVERRIDE = {'H-vol01-user-1020', 'SJ-3a-1130', 'SJ-unrec-1130', 'ZM-sheldon-pages-20261202', 'ZM-sheldon-pages-20261202b',
                   'zm-human-gongguan-20261201', 'zm-human-bc22-20261203', 'H-newchar-1201-f8', 'ZM-sheldon-8wyu8Vzu-1203'}
@@ -15,13 +16,18 @@ def census():
         m[(r['ws'], r['批次'])] = (r['来源档'], r['提交人'])
     return m
 
+NAMES = {}
+for _r in csv.DictReader(open(BATCHES, encoding='utf-8'), delimiter='\t'): NAMES[_r['批次']] = _r['来源档']
+
 def tier(ws, batch, cen):
+    """档位按 GM2 名单 v1（human-review/model-batches/v1/batches.tsv）：模型／待查批次；其余真人（第③类单标）。"""
     if not batch: return '不明'
     if batch in HUMAN_OVERRIDE: return '真人'
+    n = NAMES.get(batch)
+    if n == '模型': return '模型'
+    if n == '待查': return '待查批次'
     k = cen.get((ws, batch))
-    if not k: return '真人'
-    if k[0] == '不明': return '真人·第③类'
-    return '模型档·匿名提交' if k[1].startswith('anon:') else '模型'
+    return '真人·第③类' if k and k[0] == '不明' else '真人'
 
 def load_store(d):
     adm, ev = {}, set()

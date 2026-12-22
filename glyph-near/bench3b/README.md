@@ -95,4 +95,4 @@ book_knn、near_knn 不读校准表；殿本 cnn_small:gong 已有正式表。
 - 改为直接写 `chars: [之, 矣]`（方法、模型、触发不变，`pair_shape` 照跑）；不经登记表，也就不守 handling.methods。题目、格、标签都没动。
 
 ## 来源（gold_src，1.2.0，2026-12-22）
-cells.jsonl.gz 里每个金标格的 `label.gold_src`＝`model`／`human`／`unknown`（cv `eval/gold_origin.classify`，名单暂用 GM2 普查批次清单，GM2 的 `human-review/model-batches/v1/batches.tsv` 到位后重跑）。unified.jsonl 来的格按它的 batch/event 字段判，大多没有这两个字段，故多为 unknown；`seed_admit:human`（放行通道人裁）的格查字形库 admissions 的 evidence，字不一致或已撤库＝unknown。金标字未改。模型写的格清单见 `gold_src_model_cells.tsv`。生成脚本 `tools/backfill_gold_src.py`。
+cells.jsonl.gz 里每个金标格的 `label.gold_src`＝`model`／`human`／`unknown`（cv `eval/gold_origin.classify`，名单＝GM2 `human-review/model-batches/v1/batches.tsv`（来源档＝模型者算 model；＝待查者暂算 human，另列 `待查批次` 数，脚本输出））。unified.jsonl 来的格按它的 batch/event 字段判，大多没有这两个字段，故多为 unknown；`seed_admit:human`（放行通道人裁）的格查字形库 admissions 的 evidence，字不一致或已撤库＝unknown。金标字未改。模型写的格清单见 `gold_src_model_cells.tsv`。生成脚本 `tools/backfill_gold_src.py`。

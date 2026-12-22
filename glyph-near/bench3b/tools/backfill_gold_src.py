@@ -19,6 +19,9 @@ for s in a.store:
         x = json.loads(l); adm[x['instance_id']] = x
     ev = {json.loads(l)['instance_id'] for l in open(pathlib.Path(d) / 'evictions.jsonl', encoding='utf-8')}
     stores[w] = (adm, ev)
+import csv
+PEND = {r['批次'] for r in csv.DictReader(open(a.names, encoding='utf-8'), delimiter='\t') if r['来源档'] == '待查'}
+def pend(rec): return any(x in PEND or (re.match(r'^evt_(.+)_\d+$', x) and re.match(r'^evt_(.+)_\d+$', x).group(1) in PEND) for x in __import__('open_guji_cv.eval.gold_origin', fromlist=['source_values']).source_values(rec))
 rep = []; out = collections.Counter(); models = []
 for book in ('96mid1ogzk', '988g3f0wsu', '995ejelvk0'):
     for vd in sorted((root / book).iterdir()):
@@ -33,6 +36,7 @@ for book in ('96mid1ogzk', '988g3f0wsu', '995ejelvk0'):
                 u = uni.get(r['id'])
                 v = classify(u, mb) if u else 'unknown'
                 how = 'unified'
+                if v == 'human' and u and pend(u): out[(book, vd.name, 'pending', '待查批次')] += 1
             else:
                 adm, ev = stores[book]; vol = re.sub(r'\D', '', vd.name)
                 cands = [f'v2:{vd.name}:{r["id"].split(":",1)[1]}', f'v2:vol{int(vol):02d}:{r["id"].split(":",1)[1]}', f'v2:{vol}:{r["id"].split(":",1)[1]}']
@@ -42,6 +46,7 @@ for book in ('96mid1ogzk', '988g3f0wsu', '995ejelvk0'):
                     e = json.loads(x['evidence']) if isinstance(x['evidence'], str) else (x['evidence'] or {})
                     rec = {k: e[k] for k in ('batch', 'event') if e.get(k)}
                     v = classify(rec, mb) if rec else 'unknown'
+                    if v == 'human' and rec and pend(rec): out[(book, vd.name, 'pending', '待查批次')] += 1
             lb['gold_src'] = v; out[(book, vd.name, how, v)] += 1
             if v == 'model': models.append((book, vd.name, r['id'], lb.get('gold_char'), src))
         with gzip.open(p, 'wt', encoding='utf-8') as f: f.write(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows))
