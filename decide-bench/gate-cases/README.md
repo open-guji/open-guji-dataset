@@ -28,3 +28,6 @@ channel（事故通道／批次）、human、written、expect（block_or_review�
 12-17 复盘（ai-team `domain/CV/CV4/定字事故台账/`）起，每个定字事故修复要带一个回归格，用 `anchor`（页号、框、页图 sha256；格号只备查）锁定。本文件按事故累加；取锚用 `tools/anchor_cells.py`。
 - v1（2 格）：`hs_reannotate_regress`——汉书整重标后放行字退步（CV3 复盘 #11：跼→躅、筐篋互换），汉书 28:104:3:15（躅）、29:96:8:15（篋）。`expect=block_or_review`：不得自动放行成 `written` 字。`human` 空、`label_origin=silver_prev_release`：金标字未经人点，需人核后补；本版只锁「不得放行」这一条。cut_pack 是取框的包（cv0.11.18，job27629／job27630-a5）；两格在该包里都是 `ref_hint_dissent` 待审，即修复已生效。
 - 其余事故（脉经 2:17:1 嵌套键、三国志 02:20:8、史記 08 u21030／20 u22263、全唐文戶、脉经 2:26:12:18 等）锚待补，见台账。
+
+## 2026-12-22 shiji-incidents 两格同步 human-rulings（CV4）
+02:184:6:13b human 已→己（按文意，SJ 12-22 定，来源非用户裁定，用户 11-27 点已、已挂网站待审）；03:138:1:20 human 湯→蕩（用户 12-05 网站裁定，human-rulings 0.1.3）。与 human-rulings 0.1.4、shiji-multi 1.0.2 字一致。03:138:1:20 的 known_exception 仍在（bench 读的史記 03 main 包仍是旧产物）。
