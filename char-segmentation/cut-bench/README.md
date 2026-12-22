@@ -35,6 +35,7 @@
 - 现有：史記 42（6,412 格：agree 6,324、human 27、text 43、unknown 18）、全唐文 12 册（10,654 格：agree 10,308、human 39、text 277、unknown 30）、脉经册 1（59 页 11,337 格：agree 8,910、human 1,484、text 926、unknown 17；册 2 等 book-text 有文本再出，文件头 `skipped_vols`）。汉书（cut-bench 1.8.1，01／02／26 册计分格 7,625，**全部 `src=unknown`**：汉书还没有 book-text，没有字；`read-3a-page` 能 plan 但没有可计分格，等文本到了重出）。
 
 ## 版本
+- 1.16.7（2026-12-22，CV2）：後汉书 10 册 58 页原图被重裁（底边补 61px），bench.json 该页 sha 改指现行图，坐标不动；全部 8 书页 sha 已对现行页表核过。
 - 1.16.5（2026-12-22，CV2）：更正 1.16.3 理由——後汉书 25 册 25、63、64 页原图后来被换过，25:63:5 金标画在旧图上；bench.json 这三页 sha 改指现行原图，坐标不变。
 - 1.16.6（2026-12-22，CV3）：金标不变。houhanshu/chars.jsonl 补进 450 行（金标在 1.14.0 之后新增、chars 没重建的格，分布在 01/02/10/25 册十几列；agree 407、text 15、unknown 28），已有行逐字节不变。01/02/10 用 12-14 main 包（cv0.10.73 t2）、25 册用 t3-a3，book-text 仍 be405aaa，与表头一致。未动：10 册第 58 页（第 3、4 列共 84 行）图 sha 仍是旧图 79671f…，现行原图已换成 641b6b…，bench.json 没跟，build_cut_bench_chars 对这页仍报 sha 不符，等 CV2 核对。
 - 1.16.3（2026-12-22，CV2）：**金标变化**——後汉书 25:63:5（格线整体偏离原图字 40–60px，改为现行包切分）、25:33:8（末格只有版框线，改 blank），review 追加 actor_level=ai 更正记录（不进主分）；chars.jsonl 未动，25:63:5 的 21 行需 CV3 重跑。起因：SCADA 预警後汉书 cut-2d lost_cols=1。

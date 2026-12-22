@@ -1,6 +1,6 @@
 {
   "name": "cut-bench",
-  "version": "1.16.6",
+  "version": "1.16.7",
   "schema_version": 1,
   "description": "第二步切字整步固定样本集：六书 360 页的字数（L1）与格四边形（L2）金标；按页一个 jsonl，测试集分 random／hard。页单以 testsets/<书>/pages.yaml 为准，bench.json 的 vols.pages 与 splits 是生成物。",
   "created": "2026-11-23",
@@ -80,6 +80,7 @@
     "1.16.3（2026-12-22，CV2）：**金标变化**——後汉书 2 列（SCADA 预警 cut-2d lost_cols=1 追查）：25:63:5 格线整体偏离原图字 40–60px（旧包当时点对只核了字数；现行包 1 倍原图逐格看与字对齐），格线改为现行包 row_segment 的 21 格；25:33:8 末格(slot 21)只有版框线、无字，kind 改 blank。两列 review 追加 actor_level=ai 的更正记录，按 12-06 口径不进主分（进 by_actor.ai）。chars.jsonl 未动：25:63:5 的 21 行 col/slot 与新格对不上（旧格错位一字，如 slot2 标「於」实为「聞」），需 CV3 重跑 build_cut_bench_chars。",
     "1.16.4（2026-12-22，CV3）：金标不变。houhanshu/chars.jsonl 只重做 25:63:5（21 行，按 12-20 main 包 cv0.11.29 job29792-a4 与现行原图重新对位；该列 book-text 缺「奏」，文本整列错位一字，凡有字的 12 行标 src=hold 暂不计分，pack_char＝ref_char 为图上字）并去掉 25:33:8 末格（blank）那一行，其余行逐字节不变。注意：bench.json 里 25 册第 25、63、64 页的 page_image_sha256 仍是旧图，现行原图已换，build_cut_bench_chars 对这三页会报 sha 不符，需 CV2 核对。",
     "1.16.5（2026-12-22，CV2，应 CV3 查出）：**更正 1.16.3 的理由**——後汉书 25 册第 25、63、64 页原图后来被换过（bench.json 里 sha 仍是旧图），25:63:5 金标是画在旧图上的，不是当年点错；格线仍按现行包改（1 倍原图核过），review 更正记录已改写。bench.json 里这三页的 page_image_sha256 改指现行原图（25、64 页金标在现行包上逐列全对、25 页新旧包格线逐格相同，坐标不变）；63 页只有 25:63:5 一列金标，已改。",
-    "1.16.6（2026-12-22，CV3）：金标不变。houhanshu/chars.jsonl 补进 450 行（金标在 1.14.0 之后新增、chars 没重建的格，分布在 01/02/10/25 册十几列；agree 407、text 15、unknown 28），已有行逐字节不变。01/02/10 用 12-14 main 包（cv0.10.73 t2）、25 册用 t3-a3，book-text 仍 be405aaa，与表头一致。未动：10 册第 58 页（第 3、4 列共 84 行）图 sha 仍是旧图 79671f…，现行原图已换成 641b6b…，bench.json 没跟，build_cut_bench_chars 对这页仍报 sha 不符，等 CV2 核对。"
+    "1.16.6（2026-12-22，CV3）：金标不变。houhanshu/chars.jsonl 补进 450 行（金标在 1.14.0 之后新增、chars 没重建的格，分布在 01/02/10/25 册十几列；agree 407、text 15、unknown 28），已有行逐字节不变。01/02/10 用 12-14 main 包（cv0.10.73 t2）、25 册用 t3-a3，book-text 仍 be405aaa，与表头一致。未动：10 册第 58 页（第 3、4 列共 84 行）图 sha 仍是旧图 79671f…，现行原图已换成 641b6b…，bench.json 没跟，build_cut_bench_chars 对这页仍报 sha 不符，等 CV2 核对。",
+    "1.16.7（2026-12-22，CV2，应 CV3 查出）：後汉书 10 册第 58 页原图 12-15 被 WYG 重裁（页表 r001→r002：底边补 61px 含下框线，高 2668→2729，左上原点与宽不变；模板匹配旧图在新图 (0,0) 处相关 0.99999），bench.json 里该页 page_image_sha256 仍是旧图 79671f98，改指现行图 641b6b06。金标 10:58:3、10:58:4 画在旧图上、坐标在新图上有效（两列在现行包上 col_exact 仍 1.0），只改 sha，坐标不动。已把 cut-bench 全部 8 书 47 册页 sha 对现行页表核过一遍（含本次共 1 页不符，其余全符）。"
   ]
 }
