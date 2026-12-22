@@ -26,7 +26,7 @@ def main():
     for f in glob.glob(f"{a.tables}/988g*_??.json"):
         t = json.load(open(f)); T[(t["book_id"], t["vol"])] = {p["seq"]: p for p in t["pages"]}
     rinfo = {(r["book"], r["vol"], r["seq"]): r for r in R}
-    TS = "2026-12-22T21:30:00Z"
+    TS = "2026-12-22"
     out, used = [], set()
     def anchor(b, v, seq):
         p = T[(b, v)][seq]; sid = p["src"].split(":")[1]
@@ -51,8 +51,7 @@ def main():
                                  "old_crop": {"right": xyxy(cr["old"]), "left": xyxy(cl["old"])},
                                  "new_crop": {"right": xyxy(cr["new"]), "left": xyxy(cl["new"])}},
                     "label_origin": "human" if hum else "ai",
-                    **({"source": {"artifact": ART, "collection": "verdicts", "doc_id": hum[1], "clicked_at": hum[0],
-                                   "user_message": "cmsg_01LJQkRjHrVrqgzpNDYhZDwoArn5bxHL18vU3YzCKmBeSP"}} if hum else
+                    **({"source": {"artifact": ART, "collection": "verdicts", "doc_id": hum[1], "clicked_at": hum[0]}} if hum else
                        {"review": "待用户抽看", "source": {"by": "CV0 版心检测＋看图", "ts": TS}}),
                     "status": "active", "history": [{"change": "created", "ts": TS, "why": "12-22 汉书/新唐书拆页中缝偏（GUJI-806）"}],
                     "note": "拆线应在版心两线中线；旧拆线取版框左右边中点"})

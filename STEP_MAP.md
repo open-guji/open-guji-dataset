@@ -23,7 +23,8 @@
 
 | 小步 | Step id | 分片 | 条数 | 覆盖的书 | 说明 |
 |---|---|---|---|---|---|
-| 1a 页面预检 | `page_survey`、`invert_detect`；整开拆半叶（mk_splits／guji source spreads） | `page-split/`（拆半叶：中缝在版心、上下框裁全） | `scripts/score_page_split.py --remote` | 59 条（14 中缝偏＋15 下框缺＋30 对照） | 异常页、反色带只送审，人点头即算数；页型判别见 1b 闸；拆页金标 12-22 起 |
+| 1a 页面预检 | `page_survey`、`invert_detect` | 无独立分片 | — | — | 异常页、反色带只送审，人点头即算数；页型判别见 1b 闸 |
+| | | [page-split](page-split) | 59 | 汉书、新唐书 | 拆半叶：中缝在版心、上下框裁全；评测 scripts/score_page_split.py --remote；12-22 起 |
 | 1b 版框界行 | `border_detect`（现代 `line_detect`、自由版式 `block_detect`） | [layout](layout) **主集** | 79 页 | 殿本 47、史記 11、全唐文 10、脉经 11 | 第 1 大步几何金标（直线、边框、界行、页型、行列数），`python -m open_guji_cv.eval.layout_bench` 读它 |
 | | | [border-detection/column-split](border-detection/column-split) | 60 | 殿本 | 界行是不是都落在字缝上 |
 | | | [border-detection/head-raise-presence](border-detection/head-raise-presence) | 117 | 殿本 | 页顶有没有抬头 |
