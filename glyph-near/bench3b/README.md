@@ -93,3 +93,6 @@ book_knn、near_knn 不读校准表；殿本 cnn_small:gong 已有正式表。
 ## 2026-11-30 史記 zy 组改写 chars（CV3）
 - 之矣 2026-11-29 移出 cv 形近字组登记表（cv #2199，自 v0.10.1 起），`bench.json` 史記 `zy` 仍写 `ref: p:之矣`，cv ≥0.10.1 跑 `read-3b-near`／`read-3e-vis` 史記时登记表查不到组而崩（manager v0.7.41 发版护栏 #18678／#18688）。
 - 改为直接写 `chars: [之, 矣]`（方法、模型、触发不变，`pair_shape` 照跑）；不经登记表，也就不守 handling.methods。题目、格、标签都没动。
+
+## 来源（gold_src，1.2.0，2026-12-22）
+cells.jsonl.gz 里每个金标格的 `label.gold_src`＝`model`／`human`／`unknown`（cv `eval/gold_origin.classify`，名单暂用 GM2 普查批次清单，GM2 的 `human-review/model-batches/v1/batches.tsv` 到位后重跑）。unified.jsonl 来的格按它的 batch/event 字段判，大多没有这两个字段，故多为 unknown；`seed_admit:human`（放行通道人裁）的格查字形库 admissions 的 evidence，字不一致或已撤库＝unknown。金标字未改。模型写的格清单见 `gold_src_model_cells.tsv`。生成脚本 `tools/backfill_gold_src.py`。
