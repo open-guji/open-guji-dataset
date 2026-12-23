@@ -9,8 +9,8 @@ status 不是 draft/needs_fix/fixed_pending/stale/uncertain/retired/void（void�
 import collections, glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BOOKS = ['殿本', '史記', '汉书', '全唐文', '脈經', '朱楓林集', '北行']
-IDS = [('988g89tszv', '汉书'), ('98y6h42f41', '朱楓林集'), ('988g7gsqhd', '北行'), ('99k3i35yww', '脈經'),
+BOOKS = ['殿本', '史記', '汉书', '三国志', '后汉书', '全唐文', '脈經', '朱楓林集', '北行']
+IDS = [('988g89tszv', '汉书'), ('988g44mdch', '三国志'), ('988g25ri0x', '后汉书'), ('98y6h42f41', '朱楓林集'), ('988g7gsqhd', '北行'), ('99k3i35yww', '脈經'),
        ('995ejelvk0', '全唐文'), ('988g3f0wsu', '史記'), ('96mid1ogzk', '殿本')]
 CUTBENCH_DIR = {'dianben': '殿本', 'shiji': '史記', 'hanshu': '汉书', 'qtw': '全唐文', 'maijing': '脈經', 'mbj': '朱楓林集'}
 NOT_GOLD_ORIGIN = re.compile(r'^(silver|ai|ai_vision|ai_audit|align|vision|synth|model_visual)$')
@@ -49,7 +49,7 @@ STEPS = [
     ('定字收尾', ['decide-bench/small', 'decide-bench/large', 'decide-bench/human-rulings/*', 'decide-bench/human-gold-1130/*',
               'decide-bench/book-human/*', 'decide-bench/book-human/*/*', 'decide-bench/shiji-multi/*', 'decide-bench/qtw-new',
               'rough-bench', 'decide-bench/new-books-1201/*', 'human-review/dz-pages-1202/v4',
-              'human-review/sj-pick26-1202/*']),
+              'human-review/sj-pick26-1202/*', 'decide-bench/sanshi-gold-1222']),
 ]
 
 
@@ -58,7 +58,7 @@ def book_of(text, default):
     for k, n in IDS:
         if k in t:
             return n
-    for k, n in [('史記', '史記'), ('全唐文', '全唐文'), ('脈經', '脈經'), ('脉经', '脈經'), ('汉书', '汉书'), ('漢書', '汉书'),
+    for k, n in [('史記', '史記'), ('全唐文', '全唐文'), ('脈經', '脈經'), ('脉经', '脈經'), ('后汉书', '后汉书'), ('後漢書', '后汉书'), ('三国志', '三国志'), ('三國志', '三国志'), ('汉书', '汉书'), ('漢書', '汉书'),
                  ('朱楓林', '朱楓林集'), ('北行', '北行')]:
         if k in text:
             return n
@@ -170,6 +170,9 @@ def main():
 
 # 已知缺口（bench 层面；人工维护，CV0 标注调度）
 GAPS = [
+    ('2026-12-22', '汉书／三国志／后汉书', '三史放行字抽样金标 decide-bench/sanshi-gold-1222 1.0.0（#423），每书 104 格共 312 格，计入「定字收尾」。'
+     '注意：其中 292 格是用户看着机器字、没点红就算对的（快审页全对），有锚定偏差（倾向认同机器字），不宜单独拿来量机器准确率；'
+     '其余 20 格是逐格选字（详细页 15、旧盲选 5）。后汉书 05:25:6:10 熹、05:51:1:1a 平 用户注「切分錯」，字对，已转 CV2 作切分样本。'),
     ('2026-12-02', '脈經', '定字测试集已冻结（decide-bench/maijing v1.0.0，#319，册 1 59 页 1,520 格，全取自人裁）。仍缺：'
      '①形近组：12-02 形近簇页＋选字页补 274 格（decide-bench/maijing/near-1202，maijing 1.1.1），15 组里 9 组到 30 格；'
      '仍缺 hou 20、yz 18、liang 13、wj 2、ci 1、mz 1，第 1 册未标格已用完，要第 2 册出页；文意组 jys、ry、wm 走大模型不上页；'
