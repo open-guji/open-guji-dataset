@@ -1,0 +1,17 @@
+{
+ "name": "decide-bench/sanshi-gold-1222",
+ "version": "1.0.0",
+ "schema_version": 1,
+ "created": "2026-12-22",
+ "description": "三史（三国志、汉书、后汉书）放行字抽样金标：每书 104 格，Sheldon 在快审页（全对点错）和详细页上的人裁，共 312 格",
+ "total_samples": 312,
+ "sample_unit": "字格",
+ "status_counts": {"active": 312},
+ "label_origin_counts": {"human": 312},
+ "label_how_counts": {"quick_ok_after_section_done": 291, "quick_click_ok": 1, "detail_pick": 15, "old_blind_pick": 5},
+ "machine_vs_human_counts": {"same": 305, "variant": 6, "other": 1},
+ "per_book": {"988g44mdch（三国志）": 104, "988g89tszv（汉书）": 104, "988g25ri0x（后汉书）": 104},
+ "labeler": "Sheldon",
+ "date_range": "2026-12-22..2026-12-22",
+ "build_command": "python3 source/build_sanshi_gold_1222.py decide-bench/sanshi-gold-1222/source decide-bench/sanshi-gold-1222"
+}
