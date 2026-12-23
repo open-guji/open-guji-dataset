@@ -46,6 +46,14 @@ def book(v):
         cache[v] = (cells, pages)
     return cache[v]
 
+def _not_gold(ev):          # 整簇点选入库（evidence.not_gold=true）不能当逐格金标（GM2 2026-12-23）
+    try:
+        return json.loads(ev).get("not_gold") in (True, "true")
+    except (ValueError, AttributeError, TypeError):
+        return False
+
+
+rows = [r for r in rows if not _not_gold(r[2])]
 items = []
 for iid, label, ev, at in rows:
     try:

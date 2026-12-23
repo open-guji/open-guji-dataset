@@ -49,6 +49,14 @@ def main():
     lab = {iid: ch for iid, ch in con.execute(
         "SELECT e.instance_id, g.char FROM exemplars e JOIN glyphs g ON g.glyph_id=e.glyph_id")}
     prov = {iid: p for iid, p in con.execute("SELECT instance_id, provenance FROM admissions")}
+    # 整簇点选入库（evidence.not_gold=true）不能当逐格金标（GM2 2026-12-23）：这样的实例不当查询题；作候选参照照旧
+    not_gold = set()
+    for iid, ev in con.execute("SELECT instance_id, evidence FROM admissions WHERE evidence LIKE '%not_gold%'"):
+        try:
+            if json.loads(ev).get("not_gold") in (True, "true"):
+                not_gold.add(iid)
+        except (ValueError, AttributeError, TypeError):
+            pass
     src_meta = json.loads((src / f"meta_{a.book}.json").read_text(encoding="utf-8"))
     layer_of = {}
     for ln in (src / f"pairs_{a.book}.tsv").read_text(encoding="utf-8").splitlines()[1:]:
@@ -61,6 +69,9 @@ def main():
         qid, held, knn, prt = ln.rstrip("\n").split("\t")
         if qid not in lab:
             drop["query_evicted"] += 1
+            continue
+        if qid in not_gold:
+            drop["query_not_gold"] = drop.get("query_not_gold", 0) + 1
             continue
         if fold(lab[qid]) != fold(held):
             drop["query_relabeled"] += 1
