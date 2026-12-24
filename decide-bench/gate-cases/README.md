@@ -9,6 +9,7 @@ channel（事故通道／批次）、human、written、expect（block_or_review�
 ## mj-incidents.jsonl（脉经 1，CV4，2026-11-30，v1：11 格）
 脉经 1 的 decide 放错字回归例与对照。每行除上面的字段外带 `vol`、`group`（形近组）、`anchor`（`page`、`bbox`＝`raw_page_px@top-right`、`page_image_sha256`＝册包 `_raw_index.json` 里该页原图 sha256、`page_image_bytes`、`cut_pack`＝取框的冻结包 `…-v01-ren1`）；脉经没有 u 账（`u: null`），格号只备查，重切分后按 `anchor.bbox`＋页图 sha 找格。
 - `wrong_admit_ref_lane`（2）、`wrong_admit_context`（1）：金标 `human`，机器曾放成 `written`。要求**不放行，或放行字＝金标**（`block_or_review`）。1:24:11:13 千→干 是 11-29 decide-groups 脉经 wrong_admit=1 的那格（zy，match_ref，整理本「干」文意也通）；另两格是组外放错。
+- 12-24 追加 5:33:4:3b（u 13184，`wrong_admit_ref_lane`，第 5 册新切法下框）：金标按看图＋文意定「卿」（`label_origin=ai_vision_context`，不是人裁），机器按整理本放「脚」。脉经 2–6 册有 u 账，这条带 u。
 - `keep_admit`（8）：`review_img_need=["*"]` 回放（11-29）里由放对变送审的 8 格。开了对位通道看图把关的书，报这几格放行是否保住；被拦**不算错**（宁可送审），只在 `cases.keep_admit.lost` 里列出。
 - 用法：`decide-groups` 抽样时，这些例所在页固定入选（cv `decide_bench/run.py`），避免缺省抽 25 页漏掉；`decide-guards` 在 `--book 99k3i35yww` 下读本文件。注意读**含人裁的现行包**时这些格是人裁字、必然通过，真正量放错要读关人裁重跑的产物（decide／decide-groups）。
 
