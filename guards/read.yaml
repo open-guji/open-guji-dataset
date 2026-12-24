@@ -32,6 +32,13 @@ guards:
   - {bench: read-3a-e2e, ws: 96mid1ogzk, eval: match_bench,       book: 殿本,   set: char-clustering/samples/004-siku-v2-human, metric: novel 误放, dir: max, baseline: 1, limit: 2, lib: 96mid1ogzk}
   - {bench: read-3a-e2e, ws: 988g3f0wsu, eval: match_bench_shiji, book: 史記,   set: char-clustering/samples/005-shiji-human,   metric: novel 误放, dir: max, baseline: 0, limit: 1, lib: 988g3f0wsu, since: "12-01 册 02 配置、现行库（g30＋11-30 订正）"}
   - {bench: read-3a-e2e, ws: 995ejelvk0, eval: match_bench_qtw,   book: 全唐文, set: char-clustering/samples/006-qtw-human,     metric: novel 误放, dir: max, baseline: 0, limit: 1, lib: 995ejelvk0}
+  # 全部格口径（CV0 12-24 错格口径更正）：上面的行是 clean_pop（去掉 hard_pair 与体检标记格），这三行算全部格。基线为 12-24 cv dev＋现行配置实测，限值与上面同书同幅度，不放宽。
+  - {bench: read-3a-e2e, ws: 96mid1ogzk, eval: match_bench,       book: 殿本,   set: char-clustering/samples/004-siku-v2-human, metric: 全部格 same 精度, dir: min, baseline: 97.77, limit: 97.2, lib: 96mid1ogzk, since: "12-24 全部格口径"}
+  - {bench: read-3a-e2e, ws: 988g3f0wsu, eval: match_bench_shiji, book: 史記,   set: char-clustering/samples/005-shiji-human,   metric: 全部格 same 精度, dir: min, baseline: 99.69, limit: 99.1, lib: 988g3f0wsu, since: "12-24 全部格口径"}
+  - {bench: read-3a-e2e, ws: 995ejelvk0, eval: match_bench_qtw,   book: 全唐文, set: char-clustering/samples/006-qtw-human,     metric: 全部格 same 精度, dir: min, baseline: 99.87, limit: 99.3, lib: 995ejelvk0, since: "12-24 全部格口径"}
+  - {bench: read-3a-e2e, ws: 96mid1ogzk, eval: match_bench,       book: 殿本,   set: char-clustering/samples/004-siku-v2-human, metric: 全部格 novel 误放, dir: max, baseline: 5, limit: 2, lib: 96mid1ogzk, since: "12-24 全部格口径；与 clean 口径同值，同样红"}
+  - {bench: read-3a-e2e, ws: 988g3f0wsu, eval: match_bench_shiji, book: 史記,   set: char-clustering/samples/005-shiji-human,   metric: 全部格 novel 误放, dir: max, baseline: 0, limit: 1, lib: 988g3f0wsu, since: "12-24 全部格口径"}
+  - {bench: read-3a-e2e, ws: 995ejelvk0, eval: match_bench_qtw,   book: 全唐文, set: char-clustering/samples/006-qtw-human,     metric: 全部格 novel 误放, dir: max, baseline: 0, limit: 1, lib: 995ejelvk0, since: "12-24 全部格口径"}
 
   # ── 3a A5 退化：真实残损格被误放成别的字 ──
   - {bench: read-3a-damaged, ws: 96mid1ogzk, eval: match_pool,       book: 殿本, set: glyph-match/damaged-siku-v2, metric: 误放, dir: max, baseline: 9, limit: 11}
