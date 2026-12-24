@@ -1,0 +1,101 @@
+{
+ "id": "005-shiji-human",
+ "source": "988g3f0wsu",
+ "source_item": "988g3f0wsu",
+ "book": "988g3f0wsu",
+ "created": "2026-11-05",
+ "description": "988g3f0wsu 中心库人裁冻结：5a 分片 3001 实例 / 1263 字；5b rare.jsonl 1415 条",
+ "tags": [
+  "human",
+  "central-db",
+  "988g3f0wsu"
+ ],
+ "sampling": "admissions.provenance='human'，本书自有刻例；5a 按整页抽到 3000（seed 7），5b 全收（unseen=本书人裁 ≤2 例；oov=不在 CNN r5 类表）",
+ "bias": "人裁字位是审查流程挑出来的待审格，比全书随机字难；数不能当全书准确率读",
+ "known_limitation": "人裁有噪声，体检标出的 397 个实例带 selfcheck_flag，评测时分层或剔除",
+ "glyph_db_sha256": "7708b36e19e69e4ef3ba22c7e4a555a1b96c5fefab68b8c8a3cd1c5dcb9b4065",
+ "build_command": "python scripts/build_book_human_shards.py",
+ "stats": {
+  "n_human_total": 3539,
+  "n_instances": 3001,
+  "n_chars": 1263,
+  "n_pages": 694,
+  "n_hard_pairs": 76,
+  "hard_pairs_by_origin": {
+   "near_form": 16,
+   "ink_extreme": 60
+  },
+  "tiers": {
+   "clean": 3001
+  },
+  "rare": {
+   "n": 1415,
+   "n_chars": 737,
+   "unseen": 966,
+   "oov": 720
+  },
+  "n_selfcheck_flagged": 397
+ },
+ "relabels": {
+  "date": "2026-11-30",
+  "by": "Sheldon（审阅页逐格看图，金标与 3a 答案打散不标来源）",
+  "note": "只改 expected.json 的 char；rare.jsonl、book_count、stats 未重算；中心库该刻例的标签另由史記 Project 订正",
+  "items": [
+   {
+    "id": "v2:01:141:5:16",
+    "from": "冡",
+    "to": "冢"
+   },
+   {
+    "id": "v2:01:32:2:9",
+    "from": "告",
+    "to": "竣"
+   },
+   {
+    "id": "v2:01:74:2:14",
+    "from": "竟",
+    "to": "莧"
+   },
+   {
+    "id": "v2:01:97:2:4",
+    "from": "𣏌",
+    "to": "杞"
+   },
+   {
+    "id": "v2:02:173:8:10a",
+    "from": "從",
+    "to": "徔"
+   },
+   {
+    "id": "v2:02:20:5:13a",
+    "from": "寜",
+    "to": "寧"
+   },
+   {
+    "id": "v2:03:135:6:17b",
+    "from": "䧺",
+    "to": "雄"
+   },
+   {
+    "id": "v2:03:153:2:17b",
+    "from": "氾",
+    "to": "汜"
+   },
+   {
+    "id": "v2:03:228:6:11",
+    "from": "隠",
+    "to": "𨼆"
+   },
+   {
+    "id": "v2:03:51:3:10a",
+    "from": "姫",
+    "to": "姬"
+   },
+   {
+    "id": "v2:04:89:5:4",
+    "from": "傳",
+    "to": "縛"
+   }
+  ]
+ }
+}
