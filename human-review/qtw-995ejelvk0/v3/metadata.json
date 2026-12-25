@@ -1,0 +1,29 @@
+{
+ "name": "human-review/qtw-995ejelvk0",
+ "version": "3.0.0",
+ "schema_version": 1,
+ "created": "2026-12-25",
+ "description": "全唐文（995ejelvk0）2026-11-04/05 Sheldon 审页点选的定字（散单确认、两字待定、字形补样本、r9b 统一字形审页，claude-newchar-review 十一批）。v1、v2 不动。",
+ "total_samples": 1494,
+ "sample_unit": "字格",
+ "status_counts": {
+  "active": 1493,
+  "stale": 1
+ },
+ "labeled_via": {
+  "artifact_click:新字确认页（无组散单）": 156,
+  "artifact_click:字形补样本页": 138,
+  "artifact_click:r9b 统一字形审页": 1110,
+  "artifact_click:新字确认页（M2 两字待定）": 90
+ },
+ "label_origin": "human",
+ "labeler": "Sheldon",
+ "date_range": [
+  "2026-11-04",
+  "2026-11-05"
+ ],
+ "notes": [
+  "逐格对账见 click-reconciliation.tsv；重绑副本不重复计数。",
+  "stale 1 格：013:u137 乂，12-03 已被 Sheldon 重裁为 文。"
+ ]
+}
