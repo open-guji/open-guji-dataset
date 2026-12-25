@@ -1,0 +1,11 @@
+# 史記：书线看图／按文意自判却记成 human 的格（SJ 12-25 自查，已挂网站待审等用户点）。点完按结果加回，加回时把本行删掉并在提交里写结果。
+# 评测／训练／考题一律先剔除。键：册＋u（库刻例号只作对照）。
+册	u	库刻例号	字	处理
+03	25949	v2:03:111:7:12	大	已查评测集：decide-bench（human-rulings/988g3f0wsu、shiji-multi/v1）有，归 CV4；3a 各集无
+03	47432	v2:03:212:5:12	人	同上
+04	1862	v2:04:10:2:19b（另 18a、19a）	垣	已查：数据集里没有这些号
+04	1870	v2:04:10:3:6a	垣	已查：数据集里没有这些号
+01	11047	v2:01:136:2:5	六	已从 char-clustering/samples/005-shiji-human 与 -r1224、glyph-match/pairs-shiji（16 对）、damaged-shiji（2 个候选）剔除；decide-bench（small、human-rulings、final-small、dyn1126）仍有，归 CV4
+40	?	v2:40:97:5:2b	迅	human-review/sj-pick26-1202 的审阅页里有（页面素材，不是金标）
+37	33274	（不在库）175:8:5	一	已查：数据集里没有
+30	70	（不在库）2:7:10	十	只在 char-segmentation/cut-errors（切分错例）里，不是字金标

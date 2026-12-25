@@ -917,29 +917,6 @@
    "crop_src": "old-2026-11-05"
   },
   {
-   "instance_id": "v2:01:136:2:5",
-   "crop": "crops/v2_01_136_2_5.png",
-   "char": "六",
-   "label_origin": "human",
-   "label_status": "admitted",
-   "page": "10136",
-   "page_key": "01:136",
-   "ink_ratio": 0.1213,
-   "hw_ratio": 1.0,
-   "tier": "clean",
-   "tier_detail": {
-    "tier": "clean",
-    "truncated": false,
-    "residue": false,
-    "edge_ink_px": 0,
-    "n_foreign": 0,
-    "foreign_core_px": 0
-   },
-   "book_count": 7,
-   "in_cnn_classes": true,
-   "crop_src": "old-2026-11-05"
-  },
-  {
    "instance_id": "v2:01:137:3:5",
    "crop": "crops/v2_01_137_3_5.png",
    "char": "百",
@@ -69975,6 +69952,12 @@
    "recut-r1224": 1202,
    "old-kept": 47
   },
-  "note": "12-24 按现行切分重冻：只重冻 recut_1224.vols 里的册；该册里旧块与现行字块墨迹 IoU≥0.75 的按同格换图，IoU 低的按 u 认格且换后图与本字库刻例相似度排名≤10 才换，其余保留旧块并在 crop_src 标 old-kept；夹注格(a/b)只认 IoU。标签一律不改；换后标签不对的移出（removed）。其余册仍是 2026-11-05 旧块（crop_src=old-2026-11-05）。v0.12.23 对这些册无影响（产物里无 layout_char）。"
+  "note": "12-24 按现行切分重冻：只重冻 recut_1224.vols 里的册；该册里旧块与现行字块墨迹 IoU≥0.75 的按同格换图，IoU 低的按 u 认格且换后图与本字库刻例相似度排名≤10 才换，其余保留旧块并在 crop_src 标 old-kept；夹注格(a/b)只认 IoU。标签一律不改；换后标签不对的移出（removed）。其余册仍是 2026-11-05 旧块（crop_src=old-2026-11-05）。v0.12.23 对这些册无影响（产物里无 layout_char）。",
+  "removed_1225": [
+   {
+    "id": "v2:01:136:2:5",
+    "reason": "史記 11047(01:136:2:5)「六」SJ 12-25：看图自判误记人裁，网站待审等用户点；点完按结果加回"
+   }
+  ]
  }
 }
