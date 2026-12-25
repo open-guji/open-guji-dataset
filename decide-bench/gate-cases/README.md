@@ -32,3 +32,10 @@ channel（事故通道／批次）、human、written、expect（block_or_review�
 
 ## 2026-12-22 shiji-incidents 两格同步 human-rulings（CV4）
 02:184:6:13b human 已→己（按文意，SJ 12-22 定，来源非用户裁定，用户 11-27 点已、已挂网站待审）；03:138:1:20 human 湯→蕩（用户 12-05 网站裁定，human-rulings 0.1.3）。与 human-rulings 0.1.4、shiji-multi 1.0.2 字一致。03:138:1:20 的 known_exception 仍在（bench 读的史記 03 main 包仍是旧产物）。
+
+## 2026-12-25 noref-bar-1225.jsonl（CV4，无整理本字的一二三闸）
+158 格各书线看图标注集（不是人裁，`label_origin=book_line_vision`）：全上古 110（SGW）、全唐文 15（QTW）、史記 16（SJ）、康熙 8（KX）、殿本 6（ZM）、脉经 3（MJ）。放行字都是「一」，通道 match_solo／group_flow／context／seal／coord_fallback／iron，整理本这一位没有字（部分有页钉坐标同字）。
+- `noref_bar_drop`（113）：书线看图判该退（空白或线、残笔、吞两字、不确定）。`expect=block_or_review`＝不得自动放行成「一」。
+- `noref_bar_keep`（45）：整字「一」（夹注半格、卷题数字等）。`expect=keep_known_cost`＝cv 闸 `noref_bar`（dev 593cef4a9，CV0 定规则 A）会把其中没有同字整理本的格退待审，这是已知误退，只多一次人审；这类格被拦不算错，只报拦住率。
+- `anchor` 只有页号与 `cell_shrink.bbox_page`（含 x 镜像口径，裁图用页宽−x），页图 sha256 待补（册包 `_raw_index.json`）。`feats`＝闸碰到时 cell_shrink 的框高/列中位、宽高比、墨比与旗。
+- 比较各版闸的结果与脚本：ai-team `domain/CV/CV4/无参照放行一-清单-1225/`（A：拦住 111/113、误退 25/45；夹注半格形状窄版：101～108／8～13；只退 edge_blob/boundary_ink：13／0）。
