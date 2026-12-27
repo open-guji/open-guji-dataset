@@ -23,6 +23,7 @@ STEPS = [
     ('1a 页面预检', ['page-survey']),
     ('1b 版框界行', ['layout', 'border-detection/*']),
     ('1b 闸·页型', ['page-type']),
+    ('1b／2d 表格页', ['table/*']),
     ('1c 印章', ['seal-box']),
     ('2a 拉直', ['page-geometry', 'char-segmentation/column-warp']),
     ('2b 字带左右边', ['char-segmentation/band-ink', 'char-segmentation/side-rule', 'char-segmentation/cut-lr-frame']),
@@ -170,6 +171,8 @@ def main():
 
 # 已知缺口（bench 层面；人工维护，CV0 标注调度）
 GAPS = [
+    ('2026-12-27', '史記', '表格页分片 table 起步：08 册 109–112 四页（454 字、144 格），看图录的、用户看过预览说很准，但没逐字校，label_origin=vision，所以上表记 0。'
+     '仍缺：虚线年表、合并格、双行注、别的书。'),
     ('2026-12-22', '汉书／三国志／后汉书', '三史放行字抽样金标 decide-bench/sanshi-gold-1222 1.0.0（#423），每书 104 格共 312 格，计入「定字收尾」。'
      '注意：其中 292 格是用户看着机器字、没点红就算对的（快审页全对），有锚定偏差（倾向认同机器字），不宜单独拿来量机器准确率；'
      '其余 20 格是逐格选字（详细页 15、旧盲选 5）。后汉书 05:25:6:10 熹、05:51:1:1a 平 用户注「切分錯」，字对，已转 CV2 作切分样本。'),
