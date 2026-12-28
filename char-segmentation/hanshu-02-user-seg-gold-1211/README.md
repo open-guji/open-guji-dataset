@@ -11,6 +11,6 @@
 切分 bench / cut-gate 评测可直接读 `column_pin` 作列级 gold，`cell_verdict(seg_wrong)` 作格级负例。钉前后的叠框图与草稿在汉书 02 书仓 `reports/02/segpins-1210/`。
 
 ## 说明
-- 标注人：Sheldon（会员票 member:KPMPK8HK）点选，钉子由 WYG02 按其点选的格出叠框图后量取边界。
+- 标注人：Sheldon（会员票 member:会员甲）点选，钉子由 WYG02 按其点选的格出叠框图后量取边界。
 - col_check（后汉书）与汉书其他册的标注不在这里，由各线各自汇总。
 - 汉书 02 的人裁字级结果（核对页、形近字组）不在本目录，在书仓 feedback 事件批次里。
