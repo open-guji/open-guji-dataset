@@ -12,6 +12,8 @@
 | 脉经 | [maijing/](maijing) | 脉经第 1 册测试集 1,520 格（从 book-human 人裁冻结，不新标）；decide／decide-gate／decide-groups 对脉经缺省用它，见其 README |
 | 三史 | [sanshi-gold-1222/](sanshi-gold-1222) | 三国志、汉书、后汉书放行字抽样金标，各 104 格共 312 格（Sheldon 快审页＋详细页人裁，1.0.0，12-22）；见其 README，含锚定偏差说明 |
 
+**v0.2.2（2026-12-28，CV4）**：原殿本三个 `…-ren1-negfix` 冻结包（small `01` `cv0.7.90-c19-g24-m2-r16-v0790-ren1-negfix`、large `02` `cv0.7.70-c19-g24-m2-r14var-a2-ren1-negfix`、`04` `cv0.7.70-c23-g24-m2-r14var-ren1-negfix`）已不在 R2 `main`/`exp`，导致 `decide` bench（`#32246`/`#32340`）拉包失败；换钉到 R2 `main-ptr` 现役包（`01`/`02` `cv0.7.116-c21-g24-m2-rename-negfix`、`04` `cv0.7.116-c25-g24-m2-rename-negfix`）。金标与 items 不变，需重标基线。
+
 **v0.2.1（2026-12-10，CV4）**：殿本冻结包（small 01；large 02、04）换成补改负槽格号前缀的 `…-ren1-negfix`（`vol0N:…:-N`→`0N:…:-N`，只改格号不重跑，内容同原冻结包；ZM 12-10 同意）。原因：老冻结包 u9384（01:56:8:-1）这类负槽格接不上身份账，bench 被可信门判不可信。金标与 items 不变；殿本三册 digest 变，要重标基线。
 
 ## small（v0.2.0，9,422 格）
