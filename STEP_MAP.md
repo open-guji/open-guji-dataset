@@ -32,7 +32,7 @@
 | | | [border-detection/bottom-offset](border-detection/bottom-offset) | 187 | 殿本 vol02、vol03 | 下版框偏移 |
 | | | [border-detection/vline-polyline](border-detection/vline-polyline) | 3 页 | 殿本 | 界行三段折线逐段人裁 |
 | | | [border-detection/samples](border-detection/samples) | 14 | 殿本 | 早期整页边框金标 |
-| | | [table](table) | 4 页 | 史記 08 | 表格页的横竖线、单元格（132 段横线、144 格）；看图录的，没逐字校（`vision`，12-27 起）；cv bench `table-grid` |
+| | | [table](table) | 165 页（另有 1494 页备选） | 史記 08–14、汉书 05–11 | 表格页的横竖线、单元格；逐格与维基参校、机器独立认字核过，没核上的格不计分（`vision`，12-28 扩）；cv bench `table-grid` |
 | 1b 闸·页型 | `border_detect_gate` | [page-type](page-type) | 460 页 | 殿本（vol01、vol02 全册＋各册抽样） | 八种页型 → 套不套刻本网格 |
 | 1c 印章 | `seal_detect` | 无 | — | — | 缺：印章框 IoU、漏认压字的金标（bench 登记表 L2） |
 
@@ -54,7 +54,7 @@
 | 列几何、出口闸 | `column_geometry`、`cut_gate` | [char-segmentation/cut-bench](char-segmentation/cut-bench) | 155 页 1384 列 | 史記、全唐文、殿本、脉经 | 以 2d 列全对为真值量闸的检出率、误报率（cv `eval/cut_bench.py gate`，CV2 11-28） |
 | 2d 字间切分 | `row_segment`（现代 `row_segment_runs`、自由版式 `cell_cut`） | [cut-lattice](cut-lattice) **主集** | 165 列 | 脉经 57、史記 44、全唐文 44、殿本 20 | 切分多备选：现役切错列＋好列对照；好列误换、错放必须为 0（4a 挑路也用） |
 | | | [char-segmentation/cut-bench](char-segmentation/cut-bench) | 155 页 1384 列 | 史記、全唐文、殿本、脉经 | 第二步整步固定样本：字数（L1）、格四边形（L2），测试集分 random／hard（cv `eval/cut_bench.py`） |
-| | | [table](table) | 4 页 454 字 | 史記 08 | 表格单元格内切字：短行、格内空行、正文与注；cv bench `table-cut`；识字的 bench 还没有 |
+| | | [table](table) | 165 页 1.6 万字（另有 1494 页 14 万字备选） | 史記 08–14、汉书 05–11 | 表格单元格内切字：短行、格内空行、横写、居中大字、正文与注；cv bench `table-cut`；识字的 bench 还没有 |
 | | | [char-segmentation/book-columns](char-segmentation/book-columns) | 32 列 | 脉经 | 各书切分难列整列人定格表，按书分子目录 |
 | | | [char-segmentation/colcheck-user-gold-1216-1217](char-segmentation/colcheck-user-gold-1216-1217) | 132 列（21 错列 59 错格） | 汉书、后汉书、脉经2 | 整列抽查人核金标：含汉书／脉经2 两份无偏随机基线（估放行漏）、环墨分层、CLIP-only、汉书并格／格高离群；格几何用物理坐标（Agent 12-17） |
 | | | [char-segmentation/xts12-segcause-user-1216](char-segmentation/xts12-segcause-user-1216) | 36 页 | 新唐書 册12 | 整页型嫌疑人核：32 页切对了、4 页特殊页型（表格类），0 页真切错（Agent 12-16） |
