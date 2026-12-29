@@ -17,7 +17,7 @@ cv 管线分四大步（2026-11-22 起；小步 11-25 至 11-28 拆成独立 Ste
 | 大步 | 小步（Step id） | 主集 | 覆盖的书 |
 |---|---|---|---|
 | **1 版面** `layout` | 1a 页面预检（`page_survey`、`invert_detect`） | 无 | — |
-| | 1b 版框界行（`border_detect`）＋页型闸 | [layout](layout)、[border-detection](border-detection)、[page-type](page-type)、[table](table)（表格页） | 殿本为主；史記、全唐文、脉经各 10 页上下；表格页只有史記 4 页 |
+| | 1b 版框界行（`border_detect`）＋页型闸 | [layout](layout)、[border-detection](border-detection)、[page-type](page-type)、[table](table)（表格页） | 殿本为主；史記、全唐文、脉经各 10 页上下；表格页史記、汉书 165 页 |
 | | 1c 印章（`seal_detect`） | 无 | — |
 | **2 切字** `cut` | 2a 拉直（`column_warp`） | [page-geometry](page-geometry) | 殿本 |
 | | 2b 字带左右边（`column_band`） | [char-segmentation/side-rule](char-segmentation/side-rule) | 殿本 |

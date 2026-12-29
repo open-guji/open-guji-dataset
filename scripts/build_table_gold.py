@@ -51,7 +51,7 @@ def convert(char: dict, cord: dict, src: dict, sha: dict[str, str]) -> list[dict
             assert col["col"] == col["tab"] * 1_000_000 + s * 10_000 + t * 100 + n, col["col"]
             got = lines.setdefault((col["tab"], s, t), {})
             assert n == len(got) + 1, f"{page} 页 {col['pos']} 短行号不连续"
-            got[n] = [_char(x, boxes) for x in col["cells"]]
+            got[n] = {"kind": "", "chars": [_char(x, boxes) for x in col["cells"]], **{k: col[k] for k in ("dir", "rot", "seg") if col.get(k)}}
         tables, cells = [], []
         for tc, tk in zip(pc.get("tables", []), pk.get("tables", []), strict=True):
             tab = tc["tab"]
@@ -64,7 +64,7 @@ def convert(char: dict, cord: dict, src: dict, sha: dict[str, str]) -> list[dict
             for c in tk["cells"]:
                 ls = lines.pop((tab, *c["at"]), {})
                 cells.append({"tab": tab, "at": c["at"], "box": c["box"],
-                              "lines": [{"kind": _kind(v), "chars": v} for _, v in sorted(ls.items())]})
+                              "lines": [{**v, "kind": _kind(v["chars"])} for _, v in sorted(ls.items())]})
         assert not lines, f"{page} 页有字的格在 cord 里没有格框：{sorted(lines)}"
         cells.sort(key=lambda c: (c["tab"], *c["at"]))
         cv = pk["canvas"]
@@ -105,7 +105,7 @@ def main() -> int:
         if o:
             r["history"] = o["history"]
         out[r["id"]] = r
-    text = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out.values())
+    text = "".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n" for r in out.values())
     if a.check:
         same = a.out.exists() and a.out.read_text(encoding="utf-8") == text
         print("一致" if same else "不一致")
