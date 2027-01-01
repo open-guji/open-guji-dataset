@@ -172,6 +172,11 @@
     "root_cause": "四个缺陷共同点：残留不贴图块边缘时 remove_edge_specks 够不着（只删贴边组件）；与旧切分上的 024（界行内缩 7px 漏网）同根因"
    },
    "note": "上游 502fa04（逐带围栏）重跑后样本全换，不可直接相比"
+  },
+  {
+   "date": "2027-01-01",
+   "pipeline_version": "cv dev 4211c44e8",
+   "note": "重冻 004、015、027：2026-09-16 用户定 SAUVOLA_K 0.2→0.10 后输出整体挪 1 像素左右，逐张看图字形不变，金标一直没跟着冻。030 转 known_defect（见该样本 defect）。"
   }
  ],
  "known_limitation": [
@@ -234,7 +239,7 @@
   }
  ],
  "status_distribution": {
-  "verified": 31,
-  "known_defect": 1
+  "verified": 30,
+  "known_defect": 2
  }
 }
